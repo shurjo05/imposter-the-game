@@ -1,0 +1,121 @@
+word_a,word_b,category,difficulty,concept_tags
+Coffee date,Dinner date,Dating and relationships,easy,date-plans
+Movie night,Museum date,Dating and relationships,easy,date-plans
+Mini golf,Ice skating,Dating and relationships,easy,date-plans
+Picnic,Cooking class,Dating and relationships,easy,date-plans
+Double date,Blind date,Dating and relationships,easy,date-plans
+Sunset walk,Breakfast in bed,Dating and relationships,easy,date-plans
+Flowers,Chocolates,Dating and relationships,easy,love-tokens
+Promise ring,Friendship bracelet,Dating and relationships,easy,love-tokens
+Love letter,Playlist,Dating and relationships,easy,love-tokens
+Stuffed animal,Framed photo,Dating and relationships,easy,love-tokens
+Matching tattoos,Matching sweaters,Dating and relationships,easy,love-tokens
+Handmade card,Store-bought bouquet,Dating and relationships,easy,love-tokens
+Hand squeeze,Forehead kiss,Dating and relationships,easy,getting-close
+Kiss,High five,Dating and relationships,easy,getting-close
+Holding hands,Linking arms,Dating and relationships,easy,getting-close
+Eye contact,Wave,Dating and relationships,easy,getting-close
+Slow dance,Karaoke duet,Dating and relationships,easy,getting-close
+Cuddling,Piggyback ride,Dating and relationships,easy,getting-close
+First date,Wedding day,Dating and relationships,easy,milestones
+Engagement,Anniversary,Dating and relationships,easy,milestones
+Breakup,Proposal,Dating and relationships,easy,milestones
+First kiss,First argument,Dating and relationships,easy,milestones
+Moving in,Meeting the parents,Dating and relationships,easy,milestones
+Honeymoon,Family vacation,Dating and relationships,easy,milestones
+Swipe right,Unmatch,Dating and relationships,easy,digital-dating
+Video date,Voice call,Dating and relationships,easy,digital-dating
+Couple selfie,Group photo,Dating and relationships,easy,digital-dating
+Dating profile,Wedding website,Dating and relationships,easy,digital-dating
+DM,Love note,Dating and relationships,easy,digital-dating
+Blocking,Following,Dating and relationships,easy,digital-dating
+Ex,Fiancé,Dating and relationships,easy,social-roles
+Roommate,Spouse,Dating and relationships,easy,social-roles
+Crush,Best friend,Dating and relationships,easy,social-roles
+Matchmaker,Wedding planner,Dating and relationships,easy,social-roles
+Bridesmaid,Flower girl,Dating and relationships,easy,social-roles
+Wedding guest,Plus-one,Dating and relationships,easy,social-roles
+Tinder,Hinge,Dating and relationships,medium,apps-and-matches
+Bumble,Speed dating,Dating and relationships,medium,apps-and-matches
+Bio,Icebreaker,Dating and relationships,medium,apps-and-matches
+Match,Friend request,Dating and relationships,medium,apps-and-matches
+Profile prompt,Pickup line,Dating and relationships,medium,apps-and-matches
+Group shot,Mirror selfie,Dating and relationships,medium,apps-and-matches
+Talking stage,First few dates,Dating and relationships,medium,early-stages
+Set-up,Chance encounter,Dating and relationships,medium,early-stages
+Class crush,Work crush,Dating and relationships,medium,early-stages
+Study date,Lunch date,Dating and relationships,medium,early-stages
+Nervous laughter,Awkward silence,Dating and relationships,medium,early-stages
+Asking out,Asking for a number,Dating and relationships,medium,early-stages
+Good morning text,Goodnight call,Dating and relationships,medium,staying-connected
+Daily check-in,Weekly date night,Dating and relationships,medium,staying-connected
+Shared calendar,Shared journal,Dating and relationships,medium,staying-connected
+Video message,Voice memo,Dating and relationships,medium,staying-connected
+Care package,Surprise visit,Dating and relationships,medium,staying-connected
+Long-distance couple,Weekend couple,Dating and relationships,medium,staying-connected
+Meeting the roommates,Meeting the siblings,Dating and relationships,medium,meet-the-circle
+Dinner with friends,Family dinner,Dating and relationships,medium,meet-the-circle
+Group hang,Double date,Dating and relationships,medium,meet-the-circle
+Mutual friend,Childhood friend,Dating and relationships,medium,meet-the-circle
+Third wheel,Wingman,Dating and relationships,medium,meet-the-circle
+Introducing a date,Announcing a relationship,Dating and relationships,medium,meet-the-circle
+Splitting the bill,Taking turns paying,Dating and relationships,medium,date-decisions
+Dressing up,Matching outfits,Dating and relationships,medium,date-decisions
+Reservations,Walk-in date,Dating and relationships,medium,date-decisions
+Homemade dinner,Takeout night,Dating and relationships,medium,date-decisions
+Activity date,Conversation date,Dating and relationships,medium,date-decisions
+Day trip,Weekend getaway,Dating and relationships,medium,date-decisions
+Alone time,Space after a fight,Dating and relationships,medium,relationship-boundaries
+Private relationship,Secret relationship,Dating and relationships,medium,relationship-boundaries
+Compromise,Sacrifice,Dating and relationships,medium,relationship-boundaries
+Dealbreaker,Pet peeve,Dating and relationships,medium,relationship-boundaries
+Boundary,Ultimatum,Dating and relationships,medium,relationship-boundaries
+Jealousy,Protectiveness,Dating and relationships,medium,relationship-boundaries
+Ghosting,Slow fade,Dating and relationships,medium,breakups
+Moving on,Rebounding,Dating and relationships,medium,breakups
+Closure,Second chance,Dating and relationships,medium,breakups
+Taking a break,Breaking up,Dating and relationships,medium,breakups
+Unfollowing,Muting an ex,Dating and relationships,medium,breakups
+Exchanging belongings,Deleting old photos,Dating and relationships,medium,breakups
+Compliment,Thank-you note,Dating and relationships,medium,thoughtful-gestures
+Love song,Anniversary toast,Dating and relationships,medium,thoughtful-gestures
+Remembering a birthday,Remembering a coffee order,Dating and relationships,medium,thoughtful-gestures
+Surprise party,Surprise date,Dating and relationships,medium,thoughtful-gestures
+Running an errand,Doing a chore together,Dating and relationships,medium,thoughtful-gestures
+Apology gift,Just-because gift,Dating and relationships,medium,thoughtful-gestures
+Eloping,Destination wedding,Dating and relationships,medium,future-plans
+Joint account,Shared lease,Dating and relationships,medium,future-plans
+Engagement party,Bridal shower,Dating and relationships,medium,future-plans
+Vows,Proposal speech,Dating and relationships,medium,future-plans
+Wedding band,Engagement ring,Dating and relationships,medium,future-plans
+Moving cities,Moving in together,Dating and relationships,medium,future-plans
+Flirting,Being friendly,Dating and relationships,hard,reading-signals
+Chemistry,Compatibility,Dating and relationships,hard,reading-signals
+Eye contact,Staring,Dating and relationships,hard,reading-signals
+Curiosity,Interest,Dating and relationships,hard,reading-signals
+Mixed signals,Playing it cool,Dating and relationships,hard,reading-signals
+Compliment,Flattery,Dating and relationships,hard,reading-signals
+Exclusive,Official,Dating and relationships,hard,relationship-status
+Dating,Courting,Dating and relationships,hard,relationship-status
+Situationship,Casual relationship,Dating and relationships,hard,relationship-status
+Secret admirer,Quiet crush,Dating and relationships,hard,relationship-status
+Rekindled romance,On-again relationship,Dating and relationships,hard,relationship-status
+Exes on good terms,Friends after a breakup,Dating and relationships,hard,relationship-status
+Vulnerability,Honesty,Dating and relationships,hard,deep-conversations
+Reassurance,Validation,Dating and relationships,hard,deep-conversations
+Checking in,Checking up,Dating and relationships,hard,deep-conversations
+Advice,Comfort,Dating and relationships,hard,deep-conversations
+Hard conversation,Argument,Dating and relationships,hard,deep-conversations
+Listening,Agreeing,Dating and relationships,hard,deep-conversations
+Comfort zone,Familiar routine,Dating and relationships,hard,patterns
+Comfort,Complacency,Dating and relationships,hard,patterns
+Independence,Emotional distance,Dating and relationships,hard,patterns
+Patience,Waiting around,Dating and relationships,hard,patterns
+Privacy,Secrecy,Dating and relationships,hard,patterns
+Attachment,Affection,Dating and relationships,hard,patterns
+First impression,Lasting impression,Dating and relationships,hard,romantic-memory
+Infatuation,Admiration,Dating and relationships,hard,romantic-memory
+Missing someone,Feeling lonely,Dating and relationships,hard,romantic-memory
+Fond memory,Lingering feelings,Dating and relationships,hard,romantic-memory
+Inside joke,Pet name,Dating and relationships,hard,romantic-memory
+Sentimental gift,Meaningful apology,Dating and relationships,hard,romantic-memory

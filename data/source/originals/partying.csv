@@ -1,0 +1,121 @@
+word_a,word_b,category,difficulty,concept_tags
+Pool party,Bonfire,Partying,easy,party-settings
+Rooftop bar,Basement party,Partying,easy,party-settings
+Costume party,Pajama party,Partying,easy,party-settings
+Backyard cookout,Dinner party,Partying,easy,party-settings
+Dance club,Karaoke bar,Partying,easy,party-settings
+Picnic blanket,Beer garden table,Partying,easy,party-settings
+Keg,Punch bowl,Partying,easy,drink-station
+Shot glass,Beer mug,Partying,easy,drink-station
+Ice bucket,Cooler,Partying,easy,drink-station
+Bottle opener,Corkscrew,Partying,easy,drink-station
+Mocktail,Beer,Partying,easy,drink-station
+Garnish,Umbrella straw,Partying,easy,drink-station
+Disco ball,Fog machine,Partying,easy,decorating
+Streamers,Fairy lights,Partying,easy,decorating
+Banner,Balloon arch,Partying,easy,decorating
+Glow stick,Sparkler,Partying,easy,decorating
+Party hat,Masquerade mask,Partying,easy,decorating
+Confetti cannon,Bubble machine,Partying,easy,decorating
+Beer pong,Charades,Partying,easy,activities
+Limbo,Musical chairs,Partying,easy,activities
+Karaoke,Dance battle,Partying,easy,activities
+Photo booth,Dance floor,Partying,easy,activities
+Costume contest,Trivia night,Partying,easy,activities
+Card game,Darts,Partying,easy,activities
+Host,Bouncer,Partying,easy,party-people
+Bartender,DJ,Partying,easy,party-people
+Designated driver,Dance partner,Partying,easy,party-people
+Guest of honor,Party crasher,Partying,easy,party-people
+Early bird,Last guest,Partying,easy,party-people
+Photographer,MC,Partying,easy,party-people
+Cleanup,Setup,Partying,easy,afterward
+Hangover,Food poisoning,Partying,easy,afterward
+Lost jacket,Lost phone,Partying,easy,afterward
+Leftover cake,Empty bottles,Partying,easy,afterward
+Morning after,Night before,Partying,easy,afterward
+Taxi ride,Walk home,Partying,easy,afterward
+Frat party,House party,Partying,medium,house-parties
+Kickback,Block party,Partying,medium,house-parties
+Apartment party,Dorm party,Partying,medium,house-parties
+Potluck,Catered dinner,Partying,medium,house-parties
+Housewarming,Birthday bash,Partying,medium,house-parties
+Theme party,Costume ball,Partying,medium,house-parties
+Bar crawl,Club hopping,Partying,medium,night-out
+Pregame,Happy hour,Partying,medium,night-out
+Afterparty,Late-night diner run,Partying,medium,night-out
+Guest list,Ticketed entry,Partying,medium,night-out
+Cover charge,Minimum spend,Partying,medium,night-out
+Last call,Closing time,Partying,medium,night-out
+Margarita,Daiquiri,Partying,medium,mixed-drinks
+Gin and tonic,Vodka soda,Partying,medium,mixed-drinks
+Mojito,Moscow mule,Partying,medium,mixed-drinks
+Sangria,Fruit punch,Partying,medium,mixed-drinks
+Jello shot,Gummy candy,Partying,medium,mixed-drinks
+Hard seltzer,Light beer,Partying,medium,mixed-drinks
+Chips and dip,Cheese board,Partying,medium,snack-table
+Pizza rolls,Bagel bites,Partying,medium,snack-table
+Sliders,Hot wings,Partying,medium,snack-table
+Sheet cake,Cupcake tower,Partying,medium,snack-table
+Party mix,Trail mix,Partying,medium,snack-table
+Veggie tray,Fruit platter,Partying,medium,snack-table
+Flip cup,Beer pong,Partying,medium,games
+Truth or dare,Never have I ever,Partying,medium,games
+Kings,Spin the bottle,Partying,medium,games
+Dance-off,Lip sync battle,Partying,medium,games
+Icebreaker game,Name game,Partying,medium,games
+Murder mystery,Escape room party,Partying,medium,games
+Song request,Dedication,Partying,medium,music-duty
+Party playlist,DJ set,Partying,medium,music-duty
+Bass drop,Beat switch,Partying,medium,music-duty
+Dance circle,Conga line,Partying,medium,music-duty
+Slow song,Closing song,Partying,medium,music-duty
+Line dance,Group choreography,Partying,medium,music-duty
+Group invite,Personal invite,Partying,medium,inviting
+RSVP,Head count,Partying,medium,inviting
+Party flyer,Save-the-date,Partying,medium,inviting
+Open invite,Plus-one,Partying,medium,inviting
+Dress code,Party theme,Partying,medium,inviting
+Venue address,Meetup point,Partying,medium,inviting
+Open bar,Cash bar,Partying,medium,bar-service
+Bar tab,Drink ticket,Partying,medium,bar-service
+Bartender,Barback,Partying,medium,bar-service
+House special,Drink of the day,Partying,medium,bar-service
+Beer bucket,Beer tower,Partying,medium,bar-service
+Round of drinks,Toast,Partying,medium,bar-service
+Coat check,Bag check,Partying,medium,party-logistics
+Snack run,Ice run,Partying,medium,party-logistics
+Ride share,Carpool,Partying,medium,party-logistics
+Noise complaint,Quiet hours,Partying,medium,party-logistics
+Wristband,Hand stamp,Partying,medium,party-logistics
+Party favor,Door prize,Partying,medium,party-logistics
+Life of the party,Social butterfly,Partying,hard,social-energy
+Wallflower,People watcher,Partying,hard,social-energy
+Crowd pleaser,Conversation starter,Partying,hard,social-energy
+Making rounds,Mingling,Partying,hard,social-energy
+Breaking the ice,Introducing friends,Partying,hard,social-energy
+Awkward lull,Party winding down,Partying,hard,social-energy
+Fashionably late,Surprise entrance,Partying,hard,night-out-timing
+Leaving early,Irish goodbye,Partying,hard,night-out-timing
+Pre-party,Opening reception,Partying,hard,night-out-timing
+Warm-up set,Opening act,Partying,hard,night-out-timing
+Second wind,Late-night energy,Partying,hard,night-out-timing
+Late arrival,Drop-in guest,Partying,hard,night-out-timing
+Host,Organizer,Partying,hard,guest-list
+Co-host,Helper,Partying,hard,guest-list
+Regular,Invited guest,Partying,hard,guest-list
+Tagalong,Plus-one,Partying,hard,guest-list
+VIP,Guest of honor,Partying,hard,guest-list
+Invite-only,Friends of friends,Partying,hard,guest-list
+Signature cocktail,House cocktail,Partying,hard,bar-details
+Garnish,Rim salt,Partying,hard,bar-details
+Drink token,Comped drink,Partying,hard,bar-details
+Last pour,Nightcap,Partying,hard,bar-details
+Virgin mojito,Mint lemonade,Partying,hard,bar-details
+House wine,Well drink,Partying,hard,bar-details
+Candid shot,Photo booth strip,Partying,hard,party-memories
+Party story,Party rumor,Partying,hard,party-memories
+Birthday wish,Birthday toast,Partying,hard,party-memories
+Party anthem,Group sing-along,Partying,hard,party-memories
+Morning recap,Group chat debrief,Partying,hard,party-memories
+Keepsake cup,Souvenir wristband,Partying,hard,party-memories

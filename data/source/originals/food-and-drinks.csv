@@ -1,0 +1,121 @@
+word_a,word_b,category,difficulty,concept_tags
+Pancake,Omelet,Food and drinks,easy,breakfast-foods
+Cereal,Oatmeal,Food and drinks,easy,breakfast-foods
+Bacon,Sausage,Food and drinks,easy,breakfast-foods
+Bagel,Croissant,Food and drinks,easy,breakfast-foods
+Hash browns,Toast,Food and drinks,easy,breakfast-foods
+Waffle,French toast,Food and drinks,easy,breakfast-foods
+Popcorn,Pretzels,Food and drinks,easy,snacks
+Chips,Crackers,Food and drinks,easy,snacks
+Raisins,Peanuts,Food and drinks,easy,snacks
+Granola bar,Brownie,Food and drinks,easy,snacks
+Nachos,Fries,Food and drinks,easy,snacks
+Gummy bears,Jelly beans,Food and drinks,easy,snacks
+Lemonade,Iced tea,Food and drinks,easy,cold-drinks
+Cola,Orange soda,Food and drinks,easy,cold-drinks
+Milkshake,Smoothie,Food and drinks,easy,cold-drinks
+Apple juice,Hot cider,Food and drinks,easy,cold-drinks
+Cold brew,Chocolate milk,Food and drinks,easy,cold-drinks
+Coconut water,Sports drink,Food and drinks,easy,cold-drinks
+Banana,Pineapple,Food and drinks,easy,produce
+Broccoli,Cauliflower,Food and drinks,easy,produce
+Carrot,Radish,Food and drinks,easy,produce
+Lemon,Lime,Food and drinks,easy,produce
+Cherry,Grape,Food and drinks,easy,produce
+Peach,Pear,Food and drinks,easy,produce
+Pizza,Lasagna,Food and drinks,easy,hot-meals
+Dumpling,Spring roll,Food and drinks,easy,hot-meals
+Hot dog,Hamburger,Food and drinks,easy,hot-meals
+Chili,Chicken soup,Food and drinks,easy,hot-meals
+Taco,Burrito,Food and drinks,easy,hot-meals
+Sushi,Poke bowl,Food and drinks,easy,hot-meals
+Donut,Cupcake,Food and drinks,easy,desserts
+Ice cream,Cake,Food and drinks,easy,desserts
+Fudge,Toffee,Food and drinks,easy,desserts
+Cookie,Muffin,Food and drinks,easy,desserts
+Churro,Funnel cake,Food and drinks,easy,desserts
+Fruit salad,Parfait,Food and drinks,easy,desserts
+Latte,Cappuccino,Food and drinks,medium,coffee-counter
+Espresso,Drip coffee,Food and drinks,medium,coffee-counter
+Mocha,Hot chocolate,Food and drinks,medium,coffee-counter
+Iced coffee,Frappuccino,Food and drinks,medium,coffee-counter
+Matcha,Green tea,Food and drinks,medium,coffee-counter
+Coffee creamer,Condensed milk,Food and drinks,medium,coffee-counter
+Penne,Spaghetti,Food and drinks,medium,pasta-night
+Ravioli,Tortellini,Food and drinks,medium,pasta-night
+Pesto,Alfredo sauce,Food and drinks,medium,pasta-night
+Parmesan,Mozzarella,Food and drinks,medium,pasta-night
+Meatball,Meatloaf,Food and drinks,medium,pasta-night
+Garlic bread,Breadstick,Food and drinks,medium,pasta-night
+Hummus,Guacamole,Food and drinks,medium,spread-and-dip
+Salsa,Pico de gallo,Food and drinks,medium,spread-and-dip
+Jam,Honey,Food and drinks,medium,spread-and-dip
+Cream cheese,Butter,Food and drinks,medium,spread-and-dip
+Peanut butter,Nutella,Food and drinks,medium,spread-and-dip
+Ranch,Blue cheese dressing,Food and drinks,medium,spread-and-dip
+Brown sugar,Maple syrup,Food and drinks,medium,baking
+Flour,Cornstarch,Food and drinks,medium,baking
+Baking soda,Yeast,Food and drinks,medium,baking
+Frosting,Whipped cream,Food and drinks,medium,baking
+Pie crust,Puff pastry,Food and drinks,medium,baking
+Chocolate chips,Cocoa powder,Food and drinks,medium,baking
+Panini,Grilled cheese,Food and drinks,medium,sandwich-shop
+Sub,Wrap,Food and drinks,medium,sandwich-shop
+Mustard,Mayonnaise,Food and drinks,medium,sandwich-shop
+Salami,Pepperoni,Food and drinks,medium,sandwich-shop
+Coleslaw,Potato salad,Food and drinks,medium,sandwich-shop
+Pickle,Olive,Food and drinks,medium,sandwich-shop
+Falafel,Kebab,Food and drinks,medium,street-eats
+Bao,Dumpling,Food and drinks,medium,street-eats
+Gyro,Shawarma,Food and drinks,medium,street-eats
+Quesadilla,Empanada,Food and drinks,medium,street-eats
+Corndog,Chicken tender,Food and drinks,medium,street-eats
+Fish taco,Shrimp taco,Food and drinks,medium,street-eats
+Sorbet,Gelato,Food and drinks,medium,frozen-treats
+Frozen yogurt,Soft serve,Food and drinks,medium,frozen-treats
+Ice pop,Ice cream sandwich,Food and drinks,medium,frozen-treats
+Slushie,Snow cone,Food and drinks,medium,frozen-treats
+Sundae,Banana split,Food and drinks,medium,frozen-treats
+Waffle cone,Waffle bowl,Food and drinks,medium,frozen-treats
+Ramen,Pho,Food and drinks,medium,soup-and-stew
+Bisque,Chowder,Food and drinks,medium,soup-and-stew
+Miso soup,Hot and sour soup,Food and drinks,medium,soup-and-stew
+Stew,Curry,Food and drinks,medium,soup-and-stew
+Broth,Gravy,Food and drinks,medium,soup-and-stew
+Croutons,Oyster crackers,Food and drinks,medium,soup-and-stew
+Mango,Papaya,Food and drinks,medium,fruit-basket
+Blueberry,Blackberry,Food and drinks,medium,fruit-basket
+Apricot,Nectarine,Food and drinks,medium,fruit-basket
+Cantaloupe,Honeydew,Food and drinks,medium,fruit-basket
+Clementine,Grapefruit,Food and drinks,medium,fruit-basket
+Pomegranate,Passion fruit,Food and drinks,medium,fruit-basket
+Roasting,Broiling,Food and drinks,hard,kitchen-methods
+Simmering,Boiling,Food and drinks,hard,kitchen-methods
+Marinating,Brining,Food and drinks,hard,kitchen-methods
+Searing,Grilling,Food and drinks,hard,kitchen-methods
+Sifting,Straining,Food and drinks,hard,kitchen-methods
+Whisking,Beating,Food and drinks,hard,kitchen-methods
+Crunchy,Crispy,Food and drinks,hard,texture
+Chewy,Gummy,Food and drinks,hard,texture
+Flaky,Crumbly,Food and drinks,hard,texture
+Creamy,Buttery,Food and drinks,hard,texture
+Fizzy,Foamy,Food and drinks,hard,texture
+Juicy,Syrupy,Food and drinks,hard,texture
+Flat white,Latte,Food and drinks,hard,cafe-orders
+Americano,Long black coffee,Food and drinks,hard,cafe-orders
+Half-and-half,Whole milk,Food and drinks,hard,cafe-orders
+Sweet tea,Arnold Palmer,Food and drinks,hard,cafe-orders
+Iced latte,Iced macchiato,Food and drinks,hard,cafe-orders
+Chai latte,London fog,Food and drinks,hard,cafe-orders
+Scone,Biscuit,Food and drinks,hard,bakery-case
+Shortbread,Sugar cookie,Food and drinks,hard,bakery-case
+Cheesecake,Custard tart,Food and drinks,hard,bakery-case
+Brioche,Challah,Food and drinks,hard,bakery-case
+Blondie,Cookie bar,Food and drinks,hard,bakery-case
+Eclair,Cream puff,Food and drinks,hard,bakery-case
+Jasmine rice,Basmati rice,Food and drinks,hard,pantry-staples
+Black beans,Pinto beans,Food and drinks,hard,pantry-staples
+Rolled oats,Steel-cut oats,Food and drinks,hard,pantry-staples
+Soy sauce,Teriyaki sauce,Food and drinks,hard,pantry-staples
+Stock,Broth,Food and drinks,hard,pantry-staples
+Vanilla extract,Vanilla bean,Food and drinks,hard,pantry-staples

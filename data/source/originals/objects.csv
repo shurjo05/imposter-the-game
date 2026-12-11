@@ -1,0 +1,121 @@
+word_a,word_b,category,difficulty,concept_tags
+Hammer,Wrench,Objects,easy,hand-tools
+Screwdriver,Drill,Objects,easy,hand-tools
+Saw,Axe,Objects,easy,hand-tools
+Shovel,Rake,Objects,easy,hand-tools
+Ladder,Step stool,Objects,easy,hand-tools
+Nail,Screw,Objects,easy,hand-tools
+Pencil,Paintbrush,Objects,easy,school-supplies
+Ruler,Protractor,Objects,easy,school-supplies
+Stapler,Hole punch,Objects,easy,school-supplies
+Eraser,Whiteout,Objects,easy,school-supplies
+Binder,Clipboard,Objects,easy,school-supplies
+Scissors,Box cutter,Objects,easy,school-supplies
+Fork,Chopsticks,Objects,easy,kitchen-drawer
+Ladle,Spatula,Objects,easy,kitchen-drawer
+Peeler,Grater,Objects,easy,kitchen-drawer
+Tongs,Oven mitt,Objects,easy,kitchen-drawer
+Colander,Mixing bowl,Objects,easy,kitchen-drawer
+Measuring cup,Kitchen scale,Objects,easy,kitchen-drawer
+Pillow,Blanket,Objects,easy,bed-and-bath
+Towel,Bathrobe,Objects,easy,bed-and-bath
+Comb,Hair dryer,Objects,easy,bed-and-bath
+Toothbrush,Razor,Objects,easy,bed-and-bath
+Shower curtain,Bath mat,Objects,easy,bed-and-bath
+Mirror,Window,Objects,easy,bed-and-bath
+Scarf,Necktie,Objects,easy,outfit-extras
+Belt,Suspenders,Objects,easy,outfit-extras
+Beanie,Visor,Objects,easy,outfit-extras
+Watch,Bracelet,Objects,easy,outfit-extras
+Earring,Nose ring,Objects,easy,outfit-extras
+Gloves,Mittens,Objects,easy,outfit-extras
+Backpack,Briefcase,Objects,easy,on-the-go
+Wallet,Lanyard,Objects,easy,on-the-go
+Flashlight,Candle,Objects,easy,on-the-go
+Thermos,Lunch box,Objects,easy,on-the-go
+Key,Padlock,Objects,easy,on-the-go
+Tent,Sleeping bag,Objects,easy,on-the-go
+Paper clip,Binder clip,Objects,medium,fasteners
+Rubber band,Zip tie,Objects,medium,fasteners
+Velcro,Zipper,Objects,medium,fasteners
+Buckle,Clasp,Objects,medium,fasteners
+Safety pin,Sewing needle,Objects,medium,fasteners
+Magnet,Suction cup,Objects,medium,fasteners
+Hanger,Coat hook,Objects,medium,closet
+Dresser,Wardrobe,Objects,medium,closet
+Shoe rack,Cubby,Objects,medium,closet
+Hamper,Laundry basket,Objects,medium,closet
+Garment bag,Dust cover,Objects,medium,closet
+Jewelry box,Makeup bag,Objects,medium,closet
+Floor lamp,Desk lamp,Objects,medium,home-lighting
+Lantern,Torch,Objects,medium,home-lighting
+Blinds,Curtains,Objects,medium,home-lighting
+Lampshade,Light diffuser,Objects,medium,home-lighting
+String lights,Neon sign,Objects,medium,home-lighting
+Skylight,Chandelier,Objects,medium,home-lighting
+Notebook,Legal pad,Objects,medium,desk-items
+Sticky note,Index card,Objects,medium,desk-items
+Bookend,Paperweight,Objects,medium,desk-items
+Envelope,Folder,Objects,medium,desk-items
+Stamp,Sticker,Objects,medium,desk-items
+Mouse pad,Desk organizer,Objects,medium,desk-items
+Skillet,Wok,Objects,medium,cookware
+Dutch oven,Slow cooker,Objects,medium,cookware
+Sheet pan,Casserole dish,Objects,medium,cookware
+Kettle,Teapot,Objects,medium,cookware
+Rolling pin,Pasta roller,Objects,medium,cookware
+Trivet,Coaster,Objects,medium,cookware
+Broom,Dust mop,Objects,medium,cleaning-gear
+Sponge,Scrub brush,Objects,medium,cleaning-gear
+Feather duster,Lint roller,Objects,medium,cleaning-gear
+Spray bottle,Watering can,Objects,medium,cleaning-gear
+Plunger,Drain snake,Objects,medium,cleaning-gear
+Dishcloth,Paper towel,Objects,medium,cleaning-gear
+Duffel bag,Carry-on,Objects,medium,travel-gear
+Travel pillow,Neck brace,Objects,medium,travel-gear
+Compass,Sundial,Objects,medium,travel-gear
+Carabiner,Key ring,Objects,medium,travel-gear
+Rain poncho,Windbreaker,Objects,medium,travel-gear
+Cooler,Picnic basket,Objects,medium,travel-gear
+Recliner,Rocking chair,Objects,medium,living-room
+Ottoman,Footstool,Objects,medium,living-room
+Coffee table,End table,Objects,medium,living-room
+Bookshelf,Display case,Objects,medium,living-room
+Area rug,Wall hanging,Objects,medium,living-room
+Beanbag,Floor cushion,Objects,medium,living-room
+Tweezers,Nail clippers,Objects,medium,personal-care
+Curling iron,Flat iron,Objects,medium,personal-care
+Bar soap,Body wash,Objects,medium,personal-care
+Hair tie,Headband,Objects,medium,personal-care
+Loofah,Washcloth,Objects,medium,personal-care
+Perfume bottle,Essential oil diffuser,Objects,medium,personal-care
+Button,Snap fastener,Objects,hard,fabric-details
+Cuff,Hem,Objects,hard,fabric-details
+Drawstring,Elastic waistband,Objects,hard,fabric-details
+Lining,Slipcover,Objects,hard,fabric-details
+Patch,Appliqué,Objects,hard,fabric-details
+Seam,Pleat,Objects,hard,fabric-details
+Pitcher,Carafe,Objects,hard,containers
+Tin,Canister,Objects,hard,containers
+Vial,Test tube,Objects,hard,containers
+Flask,Canteen,Objects,hard,containers
+Mug,Teacup,Objects,hard,containers
+Jar,Bottle,Objects,hard,containers
+Wall hook,Picture hanger,Objects,hard,hardware
+Washer,Gasket,Objects,hard,hardware
+Hinge,Joint,Objects,hard,hardware
+Bolt,Rivet,Objects,hard,hardware
+Wing nut,Hex nut,Objects,hard,hardware
+Anchor,Bracket,Objects,hard,hardware
+Placemat,Table runner,Objects,hard,table-settings
+Charger plate,Serving platter,Objects,hard,table-settings
+Saucer,Coaster,Objects,hard,table-settings
+Napkin,Dish towel,Objects,hard,table-settings
+Salad fork,Dessert fork,Objects,hard,table-settings
+Goblet,Wine glass,Objects,hard,table-settings
+Tracing paper,Parchment paper,Objects,hard,paper-goods
+Graph paper,Dot grid paper,Objects,hard,paper-goods
+Bookmark,Page flag,Objects,hard,paper-goods
+Notecard,Postcard,Objects,hard,paper-goods
+Journal,Sketchbook,Objects,hard,paper-goods
+Portfolio,Accordion folder,Objects,hard,paper-goods

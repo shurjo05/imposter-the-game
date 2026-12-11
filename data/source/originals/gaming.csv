@@ -1,0 +1,121 @@
+word_a,word_b,category,difficulty,concept_tags
+Minecraft,Tetris,Gaming,easy,game-shelves
+Mario Kart,Gran Turismo,Gaming,easy,game-shelves
+FIFA,NBA 2K,Gaming,easy,game-shelves
+Just Dance,Guitar Hero,Gaming,easy,game-shelves
+The Sims,SimCity,Gaming,easy,game-shelves
+Pokémon Go,Geocaching,Gaming,easy,game-shelves
+Chess,Checkers,Gaming,easy,tabletop
+Monopoly,Risk,Gaming,easy,tabletop
+Jenga,Connect Four,Gaming,easy,tabletop
+Uno,Go Fish,Gaming,easy,tabletop
+Scrabble,Pictionary,Gaming,easy,tabletop
+Bingo,Trivia,Gaming,easy,tabletop
+Controller,Keyboard,Gaming,easy,player-gear
+Gaming chair,Racing seat,Gaming,easy,player-gear
+VR headset,3D glasses,Gaming,easy,player-gear
+Arcade cabinet,Pinball machine,Gaming,easy,player-gear
+Game cartridge,Game disc,Gaming,easy,player-gear
+Dance pad,Balance board,Gaming,easy,player-gear
+Wizard,Knight,Gaming,easy,fantasy-roles
+Healer,Archer,Gaming,easy,fantasy-roles
+Dragon,Giant,Gaming,easy,fantasy-roles
+Zombie,Skeleton,Gaming,easy,fantasy-roles
+Sword,Staff,Gaming,easy,fantasy-roles
+Health potion,Shield,Gaming,easy,fantasy-roles
+Jump,Crouch,Gaming,easy,play-actions
+Build,Demolish,Gaming,easy,play-actions
+Aim,Dodge,Gaming,easy,play-actions
+Fish,Mine,Gaming,easy,play-actions
+Reload,Heal,Gaming,easy,play-actions
+Sneak,Sprint,Gaming,easy,play-actions
+Dungeon,Castle,Gaming,easy,game-worlds
+Space station,Pirate ship,Gaming,easy,game-worlds
+Racetrack,Obstacle course,Gaming,easy,game-worlds
+Boss room,Treasure room,Gaming,easy,game-worlds
+Starting village,Final fortress,Gaming,easy,game-worlds
+Desert level,Ice level,Gaming,easy,game-worlds
+Fortnite,Apex Legends,Gaming,medium,game-shelves
+Valorant,Counter-Strike,Gaming,medium,game-shelves
+Overwatch,Team Fortress 2,Gaming,medium,game-shelves
+Stardew Valley,Animal Crossing,Gaming,medium,game-shelves
+Terraria,Minecraft,Gaming,medium,game-shelves
+Rock Band,Guitar Hero,Gaming,medium,game-shelves
+Among Us,Werewolf,Gaming,medium,party-games
+Charades,Heads Up,Gaming,medium,party-games
+Drawful,Gartic Phone,Gaming,medium,party-games
+Codenames,Taboo,Gaming,medium,party-games
+Scattergories,Wordle,Gaming,medium,party-games
+Twister,Musical chairs,Gaming,medium,party-games
+Battle royale,Deathmatch,Gaming,medium,game-modes
+Co-op,Teams,Gaming,medium,game-modes
+Campaign,Arcade mode,Gaming,medium,game-modes
+Survival mode,Hardcore mode,Gaming,medium,game-modes
+Ranked match,Tournament,Gaming,medium,game-modes
+Practice range,Tutorial,Gaming,medium,game-modes
+Checkpoint,Save point,Gaming,medium,game-progress
+Level up,Power-up,Gaming,medium,game-progress
+Achievement,High score,Gaming,medium,game-progress
+Side quest,Daily challenge,Gaming,medium,game-progress
+Unlockable,Collectible,Gaming,medium,game-progress
+Skill tree,Upgrade shop,Gaming,medium,game-progress
+Tank,Support,Gaming,medium,player-roles
+Sniper,Scout,Gaming,medium,player-roles
+Party leader,Guild leader,Gaming,medium,player-roles
+Spectator,Commentator,Gaming,medium,player-roles
+NPC,Bot,Gaming,medium,player-roles
+Teammate,Ally,Gaming,medium,player-roles
+Minimap,Radar,Gaming,medium,maps
+Spawn point,Checkpoint,Gaming,medium,maps
+Secret room,Hidden passage,Gaming,medium,maps
+Hub world,Lobby,Gaming,medium,maps
+Shortcut,Fast travel,Gaming,medium,maps
+Safe zone,Base camp,Gaming,medium,maps
+Parry,Dodge roll,Gaming,medium,combat-timing
+Combo,Finisher,Gaming,medium,combat-timing
+Stun,Slow,Gaming,medium,combat-timing
+Cooldown,Reload time,Gaming,medium,combat-timing
+Critical hit,Headshot,Gaming,medium,combat-timing
+Ambush,Flank,Gaming,medium,combat-timing
+Loadout,Inventory,Gaming,medium,equipment
+Starter weapon,Training weapon,Gaming,medium,equipment
+Loot box,Treasure chest,Gaming,medium,equipment
+Skin,Costume,Gaming,medium,equipment
+Armor,Extra life,Gaming,medium,equipment
+Power-up,Buff,Gaming,medium,equipment
+Dice,Spinner,Gaming,medium,tabletop-tools
+Game token,Pawn,Gaming,medium,tabletop-tools
+Scorecard,Leaderboard,Gaming,medium,tabletop-tools
+Rulebook,Strategy guide,Gaming,medium,tabletop-tools
+Draw pile,Discard pile,Gaming,medium,tabletop-tools
+Board game expansion,Downloadable content,Gaming,medium,tabletop-tools
+Tie,Stalemate,Gaming,hard,match-results
+Comeback,Upset,Gaming,hard,match-results
+Win streak,Perfect record,Gaming,hard,match-results
+Personal best,World record,Gaming,hard,match-results
+Forfeit,Surrender vote,Gaming,hard,match-results
+Elimination,Knockout round,Gaming,hard,match-results
+Speedrun,Time trial,Gaming,hard,play-styles
+Completionist,Collector,Gaming,hard,play-styles
+Camping,Guarding,Gaming,hard,play-styles
+Grinding,Farming,Gaming,hard,play-styles
+Exploring,Scouting,Gaming,hard,play-styles
+Solo queue,Single-player,Gaming,hard,play-styles
+Bonus round,Bonus level,Gaming,hard,game-rewards
+Badge,Trophy,Gaming,hard,game-rewards
+Experience points,Skill points,Gaming,hard,game-rewards
+Rare drop,Secret reward,Gaming,hard,game-rewards
+Quest reward,Bounty,Gaming,hard,game-rewards
+Season pass,Battle pass,Gaming,hard,game-rewards
+Ping,Map marker,Gaming,hard,multiplayer
+Party invite,Friend request,Gaming,hard,multiplayer
+Team chat,Voice lobby,Gaming,hard,multiplayer
+Matchmaking,Team draft,Gaming,hard,multiplayer
+Private match,Custom game,Gaming,hard,multiplayer
+Player rank,Player level,Gaming,hard,multiplayer
+Remake,Remaster,Gaming,hard,game-design
+Sequel,Expansion pack,Gaming,hard,game-design
+Demo,Early access,Gaming,hard,game-design
+Sandbox,Open world,Gaming,hard,game-design
+Cutscene,Scripted event,Gaming,hard,game-design
+Difficulty setting,Handicap,Gaming,hard,game-design

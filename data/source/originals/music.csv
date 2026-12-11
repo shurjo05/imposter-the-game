@@ -1,0 +1,121 @@
+word_a,word_b,category,difficulty,concept_tags
+Guitar,Piano,Music,easy,instruments
+Violin,Flute,Music,easy,instruments
+Trumpet,Drum,Music,easy,instruments
+Harp,Accordion,Music,easy,instruments
+Saxophone,Trombone,Music,easy,instruments
+Tambourine,Triangle,Music,easy,instruments
+Singer,Drummer,Music,easy,music-makers
+DJ,Conductor,Music,easy,music-makers
+Choir,Orchestra,Music,easy,music-makers
+Rapper,Opera singer,Music,easy,music-makers
+Street performer,Concert pianist,Music,easy,music-makers
+Soloist,Duet,Music,easy,music-makers
+Vinyl record,Cassette tape,Music,easy,listening
+Jukebox,Radio,Music,easy,listening
+Boom box,Record player,Music,easy,listening
+Headphones,Earbuds,Music,easy,listening
+Music video,Sheet music,Music,easy,listening
+Lullaby,Dance track,Music,easy,listening
+Concert,Parade,Music,easy,stage-shows
+Karaoke,Open mic,Music,easy,stage-shows
+Recital,Music festival,Music,easy,stage-shows
+Marching band,String quartet,Music,easy,stage-shows
+Soundcheck,Encore,Music,easy,stage-shows
+Mosh pit,Seated audience,Music,easy,stage-shows
+Country,Disco,Music,easy,styles
+Reggae,Heavy metal,Music,easy,styles
+Jazz,Classical,Music,easy,styles
+Punk,Folk,Music,easy,styles
+Salsa,Ballet music,Music,easy,styles
+Gospel,Techno,Music,easy,styles
+Whistling,Humming,Music,easy,singing
+Rapping,Beatboxing,Music,easy,singing
+Scream,Falsetto,Music,easy,singing
+Clapping,Stomping,Music,easy,singing
+Chant,Serenade,Music,easy,singing
+Solo,Chorus,Music,easy,singing
+Ukulele,Mandolin,Music,medium,strings
+Cello,Double bass,Music,medium,strings
+Banjo,Acoustic guitar,Music,medium,strings
+Viola,Violin,Music,medium,strings
+Bass guitar,Electric guitar,Music,medium,strings
+Harp,Sitar,Music,medium,strings
+Keyboard,Synthesizer,Music,medium,keys-and-winds
+Organ,Piano,Music,medium,keys-and-winds
+Clarinet,Oboe,Music,medium,keys-and-winds
+Recorder,Flute,Music,medium,keys-and-winds
+French horn,Tuba,Music,medium,keys-and-winds
+Harmonica,Melodica,Music,medium,keys-and-winds
+Snare drum,Bass drum,Music,medium,percussion
+Cymbals,Gong,Music,medium,percussion
+Bongos,Congas,Music,medium,percussion
+Xylophone,Steel drum,Music,medium,percussion
+Cowbell,Woodblock,Music,medium,percussion
+Maracas,Tambourine,Music,medium,percussion
+Opening act,Headliner,Music,medium,on-tour
+Roadie,Stagehand,Music,medium,on-tour
+Set list,Concert program,Music,medium,on-tour
+Tour bus,Band van,Music,medium,on-tour
+Festival pass,Backstage pass,Music,medium,on-tour
+Merch booth,Record shop,Music,medium,on-tour
+Verse,Bridge,Music,medium,song-parts
+Chorus,Hook,Music,medium,song-parts
+Intro,Outro,Music,medium,song-parts
+Melody,Bass line,Music,medium,song-parts
+Beat,Riff,Music,medium,song-parts
+Key change,Tempo change,Music,medium,song-parts
+Demo,Studio recording,Music,medium,studio-work
+Remix,Cover version,Music,medium,studio-work
+Sample,Loop,Music,medium,studio-work
+Vocal booth,Rehearsal room,Music,medium,studio-work
+Producer,Sound engineer,Music,medium,studio-work
+Mixing board,Turntable,Music,medium,studio-work
+Single,EP,Music,medium,release-types
+Album,Compilation,Music,medium,release-types
+Greatest hits,Live album,Music,medium,release-types
+Mixtape,Playlist,Music,medium,release-types
+Deluxe edition,Anniversary edition,Music,medium,release-types
+Debut album,Comeback album,Music,medium,release-types
+Amplifier,Loudspeaker,Music,medium,venue-sounds
+Feedback,Distortion,Music,medium,venue-sounds
+Echo,Reverb,Music,medium,venue-sounds
+Microphone stand,Music stand,Music,medium,venue-sounds
+Monitor speaker,Earpiece,Music,medium,venue-sounds
+Acoustic set,Unplugged rehearsal,Music,medium,venue-sounds
+Cover band,Tribute band,Music,medium,music-communities
+Choir director,Voice teacher,Music,medium,music-communities
+Fan club,Street team,Music,medium,music-communities
+House band,Opening act,Music,medium,music-communities
+Songwriter,Lyricist,Music,medium,music-communities
+Session musician,Touring musician,Music,medium,music-communities
+Tempo,Rhythm,Music,hard,rhythmic-feel
+Downbeat,Backbeat,Music,hard,rhythmic-feel
+Syncopation,Offbeat clapping,Music,hard,rhythmic-feel
+Waltz,Slow dance,Music,hard,rhythmic-feel
+Drum fill,Drum solo,Music,hard,rhythmic-feel
+Count-in,Metronome,Music,hard,rhythmic-feel
+Harmony,Backing vocals,Music,hard,vocal-performance
+Vibrato,Pitch bend,Music,hard,vocal-performance
+Duet,Call and response,Music,hard,vocal-performance
+Lip sync,Playback singing,Music,hard,vocal-performance
+Falsetto,Head voice,Music,hard,vocal-performance
+Freestyle,Scat singing,Music,hard,vocal-performance
+Arrangement,Orchestration,Music,hard,making-songs
+Chord,Musical key,Music,hard,making-songs
+Refrain,Repeated lyric,Music,hard,making-songs
+Acoustic cover,Stripped-down original,Music,hard,making-songs
+Mashup,Medley,Music,hard,making-songs
+Song credit,Writing credit,Music,hard,making-songs
+Surprise guest,Surprise set,Music,hard,fan-experience
+Deep cut,Fan favorite,Music,hard,fan-experience
+Earworm,Hit single,Music,hard,fan-experience
+Sing-along,Crowd chant,Music,hard,fan-experience
+Album leak,Early release,Music,hard,fan-experience
+Listening party,Record release show,Music,hard,fan-experience
+Stage name,Band name,Music,hard,performer-identity
+Frontman,Lead vocalist,Music,hard,performer-identity
+Featured artist,Guest vocalist,Music,hard,performer-identity
+Resident DJ,House musician,Music,hard,performer-identity
+Independent artist,Unsigned artist,Music,hard,performer-identity
+One-hit wonder,Breakout artist,Music,hard,performer-identity

@@ -1,0 +1,121 @@
+word_a,word_b,category,difficulty,concept_tags
+Laptop,Tablet,Technology,easy,devices
+Smartwatch,Smartphone,Technology,easy,devices
+Printer,Scanner,Technology,easy,devices
+Mouse,Keyboard,Technology,easy,devices
+Projector,Monitor,Technology,easy,devices
+Webcam,Microphone,Technology,easy,devices
+Wi-Fi,Bluetooth,Technology,easy,connections
+Charging cable,Power bank,Technology,easy,connections
+Headphones,Speaker,Technology,easy,connections
+Satellite,Cell tower,Technology,easy,connections
+SIM card,Memory card,Technology,easy,connections
+Earbuds,Earplugs,Technology,easy,connections
+Email,Phone call,Technology,easy,online-life
+Website,App,Technology,easy,online-life
+Search engine,Encyclopedia,Technology,easy,online-life
+Text message,Voice note,Technology,easy,online-life
+Livestream,Photo album,Technology,easy,online-life
+Video call,Podcast,Technology,easy,online-life
+Robot vacuum,Dishwasher,Technology,easy,home-tech
+Smart bulb,Smart plug,Technology,easy,home-tech
+Digital clock,Sundial,Technology,easy,home-tech
+Doorbell camera,Baby monitor,Technology,easy,home-tech
+Thermostat,Smoke detector,Technology,easy,home-tech
+TV remote,Game controller,Technology,easy,home-tech
+Touchscreen,Trackpad,Technology,easy,inputs
+Stylus,Finger,Technology,easy,inputs
+Fingerprint reader,Face unlock,Technology,easy,inputs
+QR code,Barcode,Technology,easy,inputs
+Joystick,Steering wheel,Technology,easy,inputs
+Power button,Volume knob,Technology,easy,inputs
+GIF,Photograph,Technology,easy,digital-media
+E-book,Audiobook,Technology,easy,digital-media
+Playlist,Radio station,Technology,easy,digital-media
+Screenshot,Screen recording,Technology,easy,digital-media
+Emoji,Sticker,Technology,easy,digital-media
+Slideshow,Video clip,Technology,easy,digital-media
+Airplane mode,Do not disturb,Technology,medium,phone-features
+Flashlight,Camera flash,Technology,medium,phone-features
+Lock screen,Home screen,Technology,medium,phone-features
+Alarm,Timer,Technology,medium,phone-features
+Vibration,Ringtone,Technology,medium,phone-features
+Portrait mode,Night mode,Technology,medium,phone-features
+Tab,Window,Technology,medium,web-browsing
+Bookmark,Shortcut,Technology,medium,web-browsing
+Browser history,Search history,Technology,medium,web-browsing
+Refresh,Restart,Technology,medium,web-browsing
+Address bar,Search bar,Technology,medium,web-browsing
+Pop-up,Banner ad,Technology,medium,web-browsing
+Group chat,Email thread,Technology,medium,message-tools
+Reaction,Reply,Technology,medium,message-tools
+Forward,Share,Technology,medium,message-tools
+Attachment,Link,Technology,medium,message-tools
+Read receipt,Typing indicator,Technology,medium,message-tools
+Mute,Block,Technology,medium,message-tools
+Password,PIN,Technology,medium,account-access
+Username,Display name,Technology,medium,account-access
+Backup code,Verification code,Technology,medium,account-access
+Password manager,Keychain,Technology,medium,account-access
+Sign in,Check in,Technology,medium,account-access
+Authenticator app,Text verification,Technology,medium,account-access
+Flash drive,External hard drive,Technology,medium,storage
+Cloud storage,Local storage,Technology,medium,storage
+Backup,Archive,Technology,medium,storage
+Trash folder,Spam folder,Technology,medium,storage
+Upload,Sync,Technology,medium,storage
+Download,Stream,Technology,medium,storage
+Podcast,Audiobook,Technology,medium,audio-tech
+Noise cancellation,Soundproofing,Technology,medium,audio-tech
+Volume,Mic gain,Technology,medium,audio-tech
+Voice assistant,Chatbot,Technology,medium,audio-tech
+Mute button,Pause button,Technology,medium,audio-tech
+Wired headset,Wireless headset,Technology,medium,audio-tech
+Spreadsheet,Database,Technology,medium,office-tech
+Document,Slide deck,Technology,medium,office-tech
+Template,Preset,Technology,medium,office-tech
+Autocorrect,Autocomplete,Technology,medium,office-tech
+Copy and paste,Drag and drop,Technology,medium,office-tech
+PDF,Scanned image,Technology,medium,office-tech
+Router,Modem,Technology,medium,hardware
+CPU,Graphics card,Technology,medium,hardware
+Cooling fan,Heat sink,Technology,medium,hardware
+USB port,HDMI port,Technology,medium,hardware
+Tower PC,All-in-one computer,Technology,medium,hardware
+Laser printer,Inkjet printer,Technology,medium,hardware
+Crop,Resize,Technology,medium,image-tools
+Filter,Color correction,Technology,medium,image-tools
+Zoom,Enlarge,Technology,medium,image-tools
+Brightness,Contrast,Technology,medium,image-tools
+Thumbnail,Preview,Technology,medium,image-tools
+Animation,Time-lapse,Technology,medium,image-tools
+Dark mode,Night shift,Technology,hard,app-settings
+Silent mode,Focus mode,Technology,hard,app-settings
+Permission,Preference,Technology,hard,app-settings
+Notification,Reminder,Technology,hard,app-settings
+Default,Favorite,Technology,hard,app-settings
+Log out,Switch account,Technology,hard,app-settings
+Duplicate,Backup,Technology,hard,digital-copies
+Version history,Undo history,Technology,hard,digital-copies
+Export,Save as,Technology,hard,digital-copies
+Share link,Invite link,Technology,hard,digital-copies
+Screen mirroring,Casting,Technology,hard,digital-copies
+Cache,Offline copy,Technology,hard,digital-copies
+Subscription,Membership,Technology,hard,web-services
+Free trial,Freemium,Technology,hard,web-services
+Profile,Account,Technology,hard,web-services
+Follower,Subscriber,Technology,hard,web-services
+Feed,Timeline,Technology,hard,web-services
+Recommendation,Search result,Technology,hard,web-services
+Tap,Click,Technology,hard,human-interface
+Swipe,Scroll,Technology,hard,human-interface
+Long press,Right click,Technology,hard,human-interface
+Tooltip,Hint text,Technology,hard,human-interface
+Toggle,Checkbox,Technology,hard,human-interface
+Slider,Volume dial,Technology,hard,human-interface
+Lag,Buffering,Technology,hard,network-experience
+Bandwidth,Data cap,Technology,hard,network-experience
+Reception,Coverage,Technology,hard,network-experience
+Disconnect,Time out,Technology,hard,network-experience
+Hotspot,Tethering,Technology,hard,network-experience
+Latency,Load time,Technology,hard,network-experience

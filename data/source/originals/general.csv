@@ -1,0 +1,122 @@
+word_a,word_b,category,difficulty,concept_tags
+Rain,Snow,General,easy,weather
+Fog,Smoke,General,easy,weather
+Hail,Sleet,General,easy,weather
+Thunder,Fireworks,General,easy,weather
+Rainbow,Lightning,General,easy,weather
+Breeze,Gust,General,easy,weather
+Bath,Shower,General,easy,routines
+Nap,All-nighter,General,easy,routines
+Breakfast,Dinner,General,easy,routines
+Sunrise,Sunset,General,easy,routines
+Brushing,Flossing,General,easy,routines
+Laundry,Dishes,General,easy,routines
+Bicycle,Skateboard,General,easy,getting-around
+Ferry,Train,General,easy,getting-around
+Road trip,Cruise,General,easy,getting-around
+Stairs,Elevator,General,easy,getting-around
+Running,Swimming,General,easy,getting-around
+Taxi,Bus,General,easy,getting-around
+Birthday,Graduation,General,easy,celebrations
+Parade,Carnival,General,easy,celebrations
+Cake cutting,Ribbon cutting,General,easy,celebrations
+Confetti,Balloons,General,easy,celebrations
+Speech,Toast,General,easy,celebrations
+Wrapping paper,Gift bag,General,easy,celebrations
+Whisper,Shout,General,easy,communication
+Handshake,Hug,General,easy,communication
+Postcard,Phone call,General,easy,communication
+Nod,Wave,General,easy,communication
+Signature,Fingerprint,General,easy,communication
+Map,Directions,General,easy,communication
+Cash,Card,General,easy,daily-choices
+Reading,Writing,General,easy,daily-choices
+Packing,Unpacking,General,easy,daily-choices
+Shopping,Cooking,General,easy,daily-choices
+Alarm clock,Rooster,General,easy,daily-choices
+Sunglasses,Umbrella,General,easy,daily-choices
+Drizzle,Mist,General,medium,weather
+Heat wave,Drought,General,medium,weather
+Puddle,Pond,General,medium,weather
+Shadow,Reflection,General,medium,weather
+Frost,Dew,General,medium,weather
+Blizzard,Sandstorm,General,medium,weather
+Forecast,Prediction,General,medium,weather
+Commute,Errand,General,medium,travel-habits
+Detour,Shortcut,General,medium,travel-habits
+Layover,Pit stop,General,medium,travel-habits
+Souvenir,Keepsake,General,medium,travel-habits
+Itinerary,Checklist,General,medium,travel-habits
+Suitcase,Moving box,General,medium,travel-habits
+Window seat,Aisle seat,General,medium,travel-habits
+Borrowing,Renting,General,medium,small-exchanges
+Trade,Donation,General,medium,small-exchanges
+Tip,Commission,General,medium,small-exchanges
+Coupon,Gift card,General,medium,small-exchanges
+Refund,Rebate,General,medium,small-exchanges
+Receipt,Invoice,General,medium,small-exchanges
+Bid,Offer,General,medium,small-exchanges
+Echo,Feedback,General,medium,everyday-sounds
+Hum,Buzz,General,medium,everyday-sounds
+Clap,Snap,General,medium,everyday-sounds
+Rustle,Rattle,General,medium,everyday-sounds
+Chime,Whistle,General,medium,everyday-sounds
+Tap,Knock,General,medium,everyday-sounds
+Giggle,Hiccup,General,medium,everyday-sounds
+Picnic,Barbecue,General,medium,group-activities
+Hike,Nature walk,General,medium,group-activities
+Contest,Raffle,General,medium,group-activities
+Auction,Yard sale,General,medium,group-activities
+Tour,Scavenger hunt,General,medium,group-activities
+Reunion,Homecoming,General,medium,group-activities
+Festival,Fair,General,medium,group-activities
+Deadline,Appointment,General,medium,timekeeping
+Anniversary,Holiday,General,medium,timekeeping
+Calendar,Planner,General,medium,timekeeping
+Countdown,Stopwatch,General,medium,timekeeping
+Season,Semester,General,medium,timekeeping
+Weekend,Day off,General,medium,timekeeping
+Bedtime,Curfew,General,medium,timekeeping
+Tidying,Deep cleaning,General,medium,household-routines
+Vacuuming,Sweeping,General,medium,household-routines
+Sorting,Folding,General,medium,household-routines
+Ironing,Steaming,General,medium,household-routines
+Repair,Replacement,General,medium,household-routines
+Painting,Wallpapering,General,medium,household-routines
+Decluttering,Moving out,General,medium,household-routines
+Polka dots,Freckles,General,medium,visual-details
+Plaid,Stripes,General,medium,visual-details
+Glitter,Sequins,General,medium,visual-details
+Silhouette,Outline,General,medium,visual-details
+Stain,Smudge,General,medium,visual-details
+Crack,Scratch,General,medium,visual-details
+Wink,Blink,General,hard,social-cues
+Smile,Smirk,General,hard,social-cues
+Sigh,Yawn,General,hard,social-cues
+Teasing,Sarcasm,General,hard,social-cues
+Hint,Clue,General,hard,social-cues
+Praise,Flattery,General,hard,social-cues
+Guess,Estimate,General,hard,little-decisions
+Habit,Ritual,General,hard,little-decisions
+Plan,Promise,General,hard,little-decisions
+Option,Backup,General,hard,little-decisions
+Rule,Guideline,General,hard,little-decisions
+Favor,Good deed,General,hard,little-decisions
+Diary,Memoir,General,hard,kept-records
+List,Inventory,General,hard,kept-records
+Photo album,Scrapbook,General,hard,kept-records
+Autograph,Signature,General,hard,kept-records
+Draft,Sketch,General,hard,kept-records
+Label,Caption,General,hard,kept-records
+Lost,Misplaced,General,hard,ordinary-mixups
+Waiting,Lingering,General,hard,ordinary-mixups
+Early,On time,General,hard,ordinary-mixups
+Quiet,Silent,General,hard,ordinary-mixups
+Lucky,Prepared,General,hard,ordinary-mixups
+Forgotten,Overlooked,General,hard,ordinary-mixups
+Surprise,Coincidence,General,hard,everyday-events
+Interruption,Distraction,General,hard,everyday-events
+Delay,Postponement,General,hard,everyday-events
+Invitation,Announcement,General,hard,everyday-events
+Tradition,Custom,General,hard,everyday-events
+Milestone,Record,General,hard,everyday-events
