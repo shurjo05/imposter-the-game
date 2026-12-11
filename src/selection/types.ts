@@ -32,6 +32,12 @@ export interface SelectionFilters {
   difficulties: Difficulty[];
   libraryIds: string[];
   includeAdult: boolean;
+  /**
+   * Topics switched off inside a specific library: libraryId -> normalized category keys.
+   * Lets a player keep a library on while hiding e.g. its Desi culture pairs. Optional for
+   * backward compatibility with settings saved before this existed.
+   */
+  excludedTopics?: Record<string, string[]>;
 }
 
 export interface SelectionConfig {

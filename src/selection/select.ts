@@ -123,10 +123,16 @@ export function selectPair(params: SelectPairParams): SelectionResult {
   const cats = new Set(filters.categories.map(normalizeCategory));
   const allCats = cats.size === 0;
   const diffs = new Set<Difficulty>(filters.difficulties);
+  const excluded = new Map<string, Set<string>>();
+  for (const [libId, topics] of Object.entries(filters.excludedTopics ?? {})) {
+    if (topics.length > 0) excluded.set(libId, new Set(topics.map(normalizeCategory)));
+  }
   const eligible: number[] = [];
   for (let i = 0; i < idx.size; i++) {
-    if (!libs.has(idx.libraryIds[i] as string)) continue;
+    const libId = idx.libraryIds[i] as string;
+    if (!libs.has(libId)) continue;
     const cat = idx.categories[i] as string;
+    if (excluded.get(libId)?.has(cat)) continue;
     if (cat === ADULT_CATEGORY_KEY) {
       if (!filters.includeAdult || !(allCats || cats.has(cat))) continue;
     } else if (!allCats && !cats.has(cat)) continue;
