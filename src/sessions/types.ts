@@ -1,4 +1,4 @@
-import type { Faction, Winner, PairSnapshot, EliminationEvent, MrWhiteGuess, GameSettings } from '../core/game/types';
+import type { DuelOutcome, Faction, Winner, PairSnapshot, EliminationEvent, MrWhiteGuess, GameSettings, PlayerRole, RoleType } from '../core/game/types';
 
 export interface PlayerProfile {
   id: string;
@@ -11,9 +11,20 @@ export interface ScoringConfig {
   civilianWin: number;
   undercoverWin: number;
   mrWhiteWin: number;
+  /** Older saved configurations omit these two fields. */
+  duelistWin?: number;
+  duelistLoss?: number;
 }
 
-export const DEFAULT_SCORING: ScoringConfig = { civilianWin: 2, undercoverWin: 3, mrWhiteWin: 5 };
+const duelDefaults = { duelistWin: 2, duelistLoss: -2 };
+export const DEFAULT_SCORING: ScoringConfig = {
+  civilianWin: 2, undercoverWin: 3, mrWhiteWin: 5, ...duelDefaults,
+};
+
+export function withScoringDefaults(cfg: ScoringConfig): Required<ScoringConfig> {
+  return { ...cfg, duelistWin: cfg.duelistWin ?? duelDefaults.duelistWin,
+    duelistLoss: cfg.duelistLoss ?? duelDefaults.duelistLoss };
+}
 
 export interface Session {
   id: string;
@@ -28,13 +39,15 @@ export interface Session {
 export type GameStatus = 'completed' | 'draw' | 'abandoned';
 
 export interface GameRecordPlayer {
+  role?: PlayerRole;
+  partnerId?: string;
   profileId: string;
   name: string; // snapshot
   faction: Faction;
   word: string | null;
   eliminatedAtOrder: number | null;
   basePoints: number;
-  /** Phase 2 special-role adjustments; empty in Phase 1. */
+  /** Signed adjustments to the faction score. */
   adjustments: { reason: string; points: number }[];
   totalPoints: number;
   won: boolean;
@@ -42,6 +55,9 @@ export interface GameRecordPlayer {
 
 /** Immutable once written. One per gameId. */
 export interface GameRecord {
+  activeRoles?: RoleType[];
+  duelOutcome?: DuelOutcome;
+  memePerformers?: string[];
   gameId: string;
   sessionId: string | null;
   startedAt: string;
@@ -73,6 +89,10 @@ export interface FactionStats {
 }
 
 export interface PlayerStats {
+  duelWins: number;
+  duelLosses: number;
+  roleCounts: Record<PlayerRole, number>;
+  adjustmentPoints: number;
   profileId: string;
   points: number;
   games: number;

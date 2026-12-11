@@ -94,12 +94,22 @@ export function playerStats(
   let games = 0;
   let wins = 0;
   let timesEliminatedFirst = 0;
+  const roleCounts: PlayerStats['roleCounts'] = { lover: 0, revenger: 0, ghost: 0, duelist: 0 };
+  let duelWins = 0;
+  let duelLosses = 0;
+  let adjustmentPoints = 0;
 
   const perSession = new Map<string, { r: GameRecord; idx: number; won: boolean }[]>();
   for (const { r, idx } of inScope) {
     const me = r.players.find((p) => p.profileId === profileId);
     if (!me) continue;
     points += me.totalPoints;
+    if (me.role) roleCounts[me.role]++;
+    for (const adjustment of me.adjustments) {
+      adjustmentPoints += adjustment.points;
+      if (adjustment.reason === 'duelist_win') duelWins++;
+      if (adjustment.reason === 'duelist_loss') duelLosses++;
+    }
     games += 1;
     if (me.won) wins += 1;
     const f = byFaction[me.faction];
@@ -143,6 +153,10 @@ export function playerStats(
     wins,
     winRate: rate(wins, games),
     byFaction,
+    roleCounts,
+    duelWins,
+    duelLosses,
+    adjustmentPoints,
     timesEliminatedFirst,
     currentStreak,
     longestStreak,

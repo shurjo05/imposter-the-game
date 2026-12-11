@@ -1,7 +1,7 @@
 import type { GameState } from '../core/game/types';
 import { CompetitiveError } from './errors';
 import type { CompetitiveData, GameRecord, GameRecordPlayer, GameStatus, ScoringConfig } from './types';
-import { DEFAULT_SCORING } from './types';
+import { DEFAULT_SCORING, withScoringDefaults } from './types';
 
 /** Base points per profile. Every member of the winning faction scores, eliminated or not. Draw/abandoned: 0. */
 export function computeScores(state: GameState, scoring: ScoringConfig): Record<string, number> {
@@ -31,34 +31,45 @@ export function finalizeGame(data: CompetitiveData, state: GameState, now: strin
   if (!abandoned && state.phase.kind !== 'finished') throw new CompetitiveError('Game is not over.');
 
   const session = state.sessionId ? data.sessions.find((s) => s.id === state.sessionId) : undefined;
-  const scoring = { ...(session ? session.scoring : DEFAULT_SCORING) };
+  const scoring = withScoringDefaults(session?.scoring ?? DEFAULT_SCORING);
   const scores = computeScores(state, scoring);
   const winner = abandoned ? null : state.winner;
   const status: GameStatus = abandoned ? 'abandoned' : winner === 'draw' ? 'draw' : 'completed';
 
   const players: GameRecordPlayer[] = state.players.map((p) => {
     const base = scores[p.profileId] ?? 0;
+    const adjustments: GameRecordPlayer['adjustments'] = [];
+    const duel = state.duelOutcome;
+    if (!abandoned && duel && 'winnerId' in duel) {
+      if (p.profileId === duel.winnerId) adjustments.push({ reason: 'duelist_win', points: scoring.duelistWin });
+      if (p.profileId === duel.loserId) adjustments.push({ reason: 'duelist_loss', points: scoring.duelistLoss });
+    }
     return {
       profileId: p.profileId,
       name: p.name,
       faction: p.faction,
       word: p.word,
       eliminatedAtOrder: p.eliminatedAtOrder,
+      ...(p.role && { role: p.role }),
+      ...(p.partnerId !== undefined && { partnerId: p.partnerId }),
       basePoints: base,
-      adjustments: [],
-      totalPoints: base,
+      adjustments,
+      totalPoints: adjustments.reduce((total, a) => total + a.points, base),
       won: winner !== null && winner !== 'draw' && p.faction === winner,
     };
   });
 
   const record: GameRecord = {
+    activeRoles: [...state.activeRoles],
+    ...(state.duelOutcome && { duelOutcome: { ...state.duelOutcome } }),
+    memePerformers: [...state.memePerformers],
     gameId: state.gameId,
     sessionId: state.sessionId,
     startedAt: state.startedAt,
     finishedAt: state.finishedAt ?? now,
     status,
     winner,
-    settings: { ...state.settings },
+    settings: structuredClone(state.settings),
     pair: { ...state.pair },
     players,
     eliminations: state.eliminations.map((e) => ({ ...e })),

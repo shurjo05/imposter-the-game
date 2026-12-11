@@ -1,6 +1,7 @@
 import type { Rng } from '../rng';
 import { shuffle } from '../rng';
 import { GAME_STATE_SCHEMA_VERSION } from './helpers';
+import { assignRoles, planRoles } from './roles';
 import type { Difficulty } from '../../words/types';
 import type { Faction, GamePlayer, GameSettings, GameState } from './types';
 import { GameRuleError } from './types';
@@ -64,12 +65,18 @@ export function createGame(input: CreateGameInput): GameState {
     };
   });
 
+  const { roles } = planRoles(players.length, settings.specialRoles, rng);
+  assignRoles(gamePlayers, roles, rng);
   return {
     schemaVersion: GAME_STATE_SCHEMA_VERSION,
+    activeRoles: roles,
+    memePerformerId: null,
+    memePerformers: [],
+    revengerUsed: false,
     gameId: input.gameId,
     sessionId: input.sessionId,
     startedAt: input.now,
-    settings: { ...settings },
+    settings: settings.specialRoles ? structuredClone(settings) : { ...settings },
     pair: {
       pairId: pair.pairId,
       civilianWord,

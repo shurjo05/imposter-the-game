@@ -1,7 +1,7 @@
 import type { Rng } from '../rng';
-import { findPlayer } from './helpers';
-import { completePending, enqueuePending, finishGame, pickStartingPlayer, resolvePending } from './resolution';
-import type { EliminationEvent, GameAction, GameState } from './types';
+import { alivePlayers, findPlayer } from './helpers';
+import { finishGame, resolveElimination, resolvePending, startDiscussion } from './resolution';
+import type { GameAction, GameState, PendingAction } from './types';
 import { GameRuleError } from './types';
 
 export type Effect =
@@ -39,6 +39,8 @@ export function applyAction(state: GameState, action: GameAction, ctx: ActionCon
       return eliminate(state, action.profileId, ctx);
     case 'mrwhite_guess':
       return mrWhiteGuess(state, action.profileId, action.correct, ctx);
+    case 'revenger_pick':
+      return revengerPick(state, action.profileId, action.targetId, ctx);
     case 'abandon':
       return abandon(state, ctx);
   }
@@ -66,39 +68,48 @@ function revealHideNext(state: GameState, ctx: ActionContext): ActionResult {
   if (phase.index + 1 < state.players.length) {
     return { state: { ...state, phase: { kind: 'reveal', index: phase.index + 1, revealed: false } }, effects: [] };
   }
-  const discussion: GameState = { ...state, phase: { kind: 'discussion' } };
-  return { state: { ...discussion, startingPlayerId: pickStartingPlayer(discussion, ctx.rng) }, effects: [] };
+  return { state: startDiscussion(state, ctx.rng), effects: [] };
 }
 
 function eliminate(state: GameState, profileId: string, ctx: ActionContext): ActionResult {
-  if (state.phase.kind !== 'discussion') throw new GameRuleError('Eliminations happen during discussion.');
   const target = findPlayer(state, profileId);
   if (!target) throw new GameRuleError('Unknown player.');
+  if (target.eliminatedAtOrder !== null && state.activeRoles.length) return { state, effects: [] };
+  if (state.phase.kind !== 'discussion') throw new GameRuleError('Eliminations happen during discussion.');
   if (target.eliminatedAtOrder !== null) throw new GameRuleError('Player is already eliminated.');
-
-  const order = state.eliminations.length + 1;
-  const event: EliminationEvent = { order, round: state.round, profileId, cause: 'vote' };
-  let next: GameState = {
-    ...state,
-    players: state.players.map((p) => (p.profileId === profileId ? { ...p, eliminatedAtOrder: order } : p)),
-    eliminations: [...state.eliminations, event],
-  };
-  if (target.faction === 'mrwhite') next = enqueuePending(next, { kind: 'mrwhite_guess', profileId });
+  const next = resolveElimination(state, profileId, 'vote');
   return withGameOver(state, resolvePending(next, ctx), []);
 }
 
+function takePending(state: GameState, kind: PendingAction['kind'], profileId: string): GameState {
+  const first = state.pending[0];
+  if (state.phase.kind !== 'resolving' || first?.kind !== kind || first.profileId !== profileId) {
+    throw new GameRuleError('That action is not pending for this player.');
+  }
+  return { ...state, pending: state.pending.slice(1) };
+}
+
 function mrWhiteGuess(state: GameState, profileId: string, correct: boolean, ctx: ActionContext): ActionResult {
-  if (state.phase.kind !== 'resolving') throw new GameRuleError('No guess is pending.');
-  const pending = state.pending.find((p) => p.kind === 'mrwhite_guess' && p.profileId === profileId);
-  if (!pending) throw new GameRuleError('That player has no pending guess.');
+  const remaining = takePending(state, 'mrwhite_guess', profileId);
   const elimination = state.eliminations.find((e) => e.profileId === profileId);
   const guessed: GameState = {
-    ...state,
+    ...remaining,
     guesses: [...state.guesses, { profileId, correct, order: elimination ? elimination.order : 0 }],
   };
   if (correct) return withGameOver(state, finishGame(guessed, 'mrwhite', ctx.now), []);
-  const remaining = completePending(guessed, (p) => p.kind === 'mrwhite_guess' && p.profileId === profileId);
-  return withGameOver(state, resolvePending(remaining, ctx), []);
+  return withGameOver(state, resolvePending(guessed, ctx), []);
+}
+
+function revengerPick(state: GameState, profileId: string, targetId: string | null, ctx: ActionContext): ActionResult {
+  const remaining = takePending(state, 'revenger_pick', profileId);
+  if (state.revengerUsed) throw new GameRuleError('Revenge has already been used.');
+  const targets = alivePlayers(state).filter(p => p.profileId !== profileId);
+  if (targetId === null ? targets.length > 0 : !targets.some(p => p.profileId === targetId)) {
+    throw new GameRuleError('Choose a surviving player for revenge.');
+  }
+  const used = { ...remaining, revengerUsed: true };
+  const next = targetId === null ? used : resolveElimination(used, targetId, 'revenge', profileId);
+  return withGameOver(state, resolvePending(next, ctx), []);
 }
 
 function abandon(state: GameState, ctx: ActionContext): ActionResult {

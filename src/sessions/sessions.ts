@@ -1,6 +1,6 @@
 import { CompetitiveError } from './errors';
 import type { CompetitiveData, ScoringConfig, Session } from './types';
-import { DEFAULT_SCORING } from './types';
+import { DEFAULT_SCORING, withScoringDefaults } from './types';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -10,7 +10,7 @@ export function defaultSessionName(now: string): string {
 }
 
 export function validateScoring(scoring: ScoringConfig): void {
-  for (const v of [scoring.civilianWin, scoring.undercoverWin, scoring.mrWhiteWin]) {
+  for (const v of Object.values(withScoringDefaults(scoring))) {
     if (!Number.isInteger(v)) throw new CompetitiveError('Points must be whole numbers.');
   }
 }
@@ -38,7 +38,7 @@ export function startSession(
     name,
     startedAt: input.now,
     endedAt: null,
-    scoring: { ...scoring },
+    scoring: withScoringDefaults(scoring),
     scoringLocked: false,
   };
   return { ...data, sessions: [...data.sessions, session], activeSessionId: session.id };
@@ -48,7 +48,7 @@ export function updateSessionScoring(data: CompetitiveData, sessionId: string, s
   const s = getSession(data, sessionId);
   if (s.scoringLocked) throw new CompetitiveError('Scoring is locked once a game has started.');
   validateScoring(scoring);
-  return replaceSession(data, { ...s, scoring: { ...scoring } });
+  return replaceSession(data, { ...s, scoring: withScoringDefaults({ ...s.scoring, ...scoring }) });
 }
 
 export function lockScoringOnGameStart(data: CompetitiveData, sessionId: string): CompetitiveData {
