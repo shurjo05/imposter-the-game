@@ -1,0 +1,27 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.vite/
+node_modules/.tmp/
+
+# Android build outputs and local config
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/keystore.properties
+android/app/release/
+.idea/
+*.iml
+
+# Signing material: never commit
+*.jks
+*.keystore
+keystore.properties
+*.p12
+
+# Dev-only raw downloads
+data/raw/
