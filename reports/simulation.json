@@ -1,0 +1,591 @@
+{
+  "generatedAt": "2026-12-11T22:15:26.796Z",
+  "scenarios": [
+    {
+      "name": "a-representative",
+      "description": "bundled word bank, all non-adult categories",
+      "bankSize": 807,
+      "eligible": 807,
+      "games": 807,
+      "exhausted": true,
+      "stopReason": "exhausted",
+      "exactRepeats": 0,
+      "wordReuse": {
+        "count": 273,
+        "minInterval": 23,
+        "avgInterval": 221.36630036630038
+      },
+      "conceptOverlapWithin10": 4,
+      "relaxations": {
+        "count": 2,
+        "minEffectiveWindow": 12
+      },
+      "categoryDistribution": {
+        "sampleGames": 201,
+        "maxAbsDeviationPct": 16.752667887329153,
+        "maxStreak": 53,
+        "rows": [
+          {
+            "key": "places",
+            "poolShare": 0.436183395291202,
+            "playedShare": 0.26865671641791045
+          },
+          {
+            "key": "movies-and-television",
+            "poolShare": 0.2342007434944238,
+            "playedShare": 0.1691542288557214
+          },
+          {
+            "key": "desi-culture",
+            "poolShare": 0.15117719950433706,
+            "playedShare": 0.1791044776119403
+          },
+          {
+            "key": "pop-culture",
+            "poolShare": 0.07063197026022305,
+            "playedShare": 0.12935323383084577
+          },
+          {
+            "key": "food-and-drinks",
+            "poolShare": 0.04584882280049566,
+            "playedShare": 0.08955223880597014
+          },
+          {
+            "key": "technology",
+            "poolShare": 0.03965303593556382,
+            "playedShare": 0.08955223880597014
+          },
+          {
+            "key": "gaming",
+            "poolShare": 0.01486988847583643,
+            "playedShare": 0.04975124378109453
+          },
+          {
+            "key": "sports",
+            "poolShare": 0.007434944237918215,
+            "playedShare": 0.024875621890547265
+          }
+        ]
+      },
+      "avgSelectMs": 0.34399146039603695,
+      "checks": [
+        {
+          "name": "zero exact repeats",
+          "pass": true,
+          "detail": "0"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "b-skewed",
+      "description": "one category 70% of pairs, another 2%; 1,500 games",
+      "bankSize": 3000,
+      "eligible": 3000,
+      "games": 1500,
+      "exhausted": false,
+      "stopReason": "limit",
+      "exactRepeats": 0,
+      "wordReuse": {
+        "count": 1607,
+        "minInterval": 26,
+        "avgInterval": 324.8288736776602
+      },
+      "conceptOverlapWithin10": 1,
+      "relaxations": {
+        "count": 0,
+        "minEffectiveWindow": null
+      },
+      "categoryDistribution": {
+        "sampleGames": 750,
+        "maxAbsDeviationPct": 31.466666666666658,
+        "maxStreak": 7,
+        "rows": [
+          {
+            "key": "huge",
+            "poolShare": 0.7,
+            "playedShare": 0.38533333333333336
+          },
+          {
+            "key": "medium-one",
+            "poolShare": 0.14,
+            "playedShare": 0.22133333333333333
+          },
+          {
+            "key": "medium-two",
+            "poolShare": 0.08,
+            "playedShare": 0.172
+          },
+          {
+            "key": "medium-three",
+            "poolShare": 0.06,
+            "playedShare": 0.14933333333333335
+          },
+          {
+            "key": "tiny",
+            "poolShare": 0.02,
+            "playedShare": 0.072
+          }
+        ]
+      },
+      "avgSelectMs": 0.9069937999999976,
+      "checks": [
+        {
+          "name": "zero exact repeats",
+          "pass": true,
+          "detail": "0"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "c-small-pool",
+      "description": "one category, 40 pairs, play to exhaustion",
+      "bankSize": 400,
+      "eligible": 40,
+      "games": 40,
+      "exhausted": true,
+      "stopReason": "exhausted",
+      "exactRepeats": 0,
+      "wordReuse": {
+        "count": 54,
+        "minInterval": 2,
+        "avgInterval": 9.38888888888889
+      },
+      "conceptOverlapWithin10": 3,
+      "relaxations": {
+        "count": 31,
+        "minEffectiveWindow": 1
+      },
+      "categoryDistribution": {
+        "sampleGames": 10,
+        "maxAbsDeviationPct": 0,
+        "maxStreak": 40,
+        "rows": [
+          {
+            "key": "pool",
+            "poolShare": 1,
+            "playedShare": 1
+          }
+        ]
+      },
+      "avgSelectMs": 0.0949536585366021,
+      "checks": [
+        {
+          "name": "zero exact repeats",
+          "pass": true,
+          "detail": "0"
+        },
+        {
+          "name": "exhausted after exactly 40 games",
+          "pass": true,
+          "detail": "40"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "d-large-50k",
+      "description": "50,000 synthetic pairs; 400 games",
+      "bankSize": 50000,
+      "eligible": 49000,
+      "games": 400,
+      "exhausted": false,
+      "stopReason": "limit",
+      "exactRepeats": 0,
+      "wordReuse": {
+        "count": 13,
+        "minInterval": 43,
+        "avgInterval": 131.23076923076923
+      },
+      "conceptOverlapWithin10": 0,
+      "relaxations": {
+        "count": 0,
+        "minEffectiveWindow": null
+      },
+      "categoryDistribution": {
+        "sampleGames": 400,
+        "maxAbsDeviationPct": 4.285714285714285,
+        "maxStreak": 3,
+        "rows": [
+          {
+            "key": "food-and-drinks",
+            "poolShare": 0.14285714285714285,
+            "playedShare": 0.1
+          },
+          {
+            "key": "entertainment",
+            "poolShare": 0.12244897959183673,
+            "playedShare": 0.12
+          },
+          {
+            "key": "everyday-objects",
+            "poolShare": 0.12244897959183673,
+            "playedShare": 0.0875
+          },
+          {
+            "key": "animals",
+            "poolShare": 0.10204081632653061,
+            "playedShare": 0.11
+          },
+          {
+            "key": "places",
+            "poolShare": 0.10204081632653061,
+            "playedShare": 0.115
+          },
+          {
+            "key": "technology",
+            "poolShare": 0.09183673469387756,
+            "playedShare": 0.08
+          },
+          {
+            "key": "sports",
+            "poolShare": 0.08163265306122448,
+            "playedShare": 0.0875
+          },
+          {
+            "key": "nature",
+            "poolShare": 0.07142857142857142,
+            "playedShare": 0.06
+          },
+          {
+            "key": "school-and-work",
+            "poolShare": 0.061224489795918366,
+            "playedShare": 0.075
+          },
+          {
+            "key": "culture",
+            "poolShare": 0.061224489795918366,
+            "playedShare": 0.0975
+          },
+          {
+            "key": "travel",
+            "poolShare": 0.04081632653061224,
+            "playedShare": 0.0675
+          }
+        ]
+      },
+      "avgSelectMs": 14.106540000000026,
+      "checks": [
+        {
+          "name": "zero exact repeats",
+          "pass": true,
+          "detail": "0"
+        },
+        {
+          "name": "avg selection < 50 ms",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "e-import-mid-run",
+      "description": "after 200 games import new + duplicate + played pairs, play 300 more",
+      "bankSize": 1150,
+      "eligible": 1128,
+      "games": 500,
+      "exhausted": false,
+      "stopReason": "limit",
+      "exactRepeats": 0,
+      "wordReuse": {
+        "count": 449,
+        "minInterval": 26,
+        "avgInterval": 143.8619153674833
+      },
+      "conceptOverlapWithin10": 1,
+      "relaxations": {
+        "count": 0,
+        "minEffectiveWindow": null
+      },
+      "categoryDistribution": {
+        "sampleGames": 245,
+        "maxAbsDeviationPct": 3.6734693877551017,
+        "maxStreak": 2,
+        "rows": [
+          {
+            "key": "food-and-drinks",
+            "poolShare": 0.14285714285714285,
+            "playedShare": 0.12244897959183673
+          },
+          {
+            "key": "entertainment",
+            "poolShare": 0.12244897959183673,
+            "playedShare": 0.11836734693877551
+          },
+          {
+            "key": "everyday-objects",
+            "poolShare": 0.12244897959183673,
+            "playedShare": 0.08571428571428572
+          },
+          {
+            "key": "animals",
+            "poolShare": 0.10204081632653061,
+            "playedShare": 0.09387755102040816
+          },
+          {
+            "key": "places",
+            "poolShare": 0.10204081632653061,
+            "playedShare": 0.09795918367346938
+          },
+          {
+            "key": "technology",
+            "poolShare": 0.09183673469387756,
+            "playedShare": 0.10204081632653061
+          },
+          {
+            "key": "sports",
+            "poolShare": 0.08163265306122448,
+            "playedShare": 0.08163265306122448
+          },
+          {
+            "key": "nature",
+            "poolShare": 0.07142857142857142,
+            "playedShare": 0.08571428571428572
+          },
+          {
+            "key": "school-and-work",
+            "poolShare": 0.061224489795918366,
+            "playedShare": 0.08571428571428572
+          },
+          {
+            "key": "culture",
+            "poolShare": 0.061224489795918366,
+            "playedShare": 0.06938775510204082
+          },
+          {
+            "key": "travel",
+            "poolShare": 0.04081632653061224,
+            "playedShare": 0.05714285714285714
+          }
+        ]
+      },
+      "avgSelectMs": 0.2731528000000362,
+      "checks": [
+        {
+          "name": "zero exact repeats",
+          "pass": true,
+          "detail": "0"
+        },
+        {
+          "name": "import accepted new pairs",
+          "pass": true,
+          "detail": "150"
+        },
+        {
+          "name": "no played pair accepted (full bank)",
+          "pass": true,
+          "detail": "0"
+        },
+        {
+          "name": "no played pair accepted (bank without them)",
+          "pass": true,
+          "detail": "0"
+        },
+        {
+          "name": "played pairs skipped as previously_played",
+          "pass": true,
+          "detail": "60"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "f-restart",
+      "description": "history serialized to JSON and back every 50 games; 600 games",
+      "bankSize": 2000,
+      "eligible": 1960,
+      "games": 600,
+      "exhausted": false,
+      "stopReason": "limit",
+      "exactRepeats": 0,
+      "wordReuse": {
+        "count": 413,
+        "minInterval": 26,
+        "avgInterval": 184.86924939467312
+      },
+      "conceptOverlapWithin10": 1,
+      "relaxations": {
+        "count": 0,
+        "minEffectiveWindow": null
+      },
+      "categoryDistribution": {
+        "sampleGames": 490,
+        "maxAbsDeviationPct": 4.897959183673469,
+        "maxStreak": 3,
+        "rows": [
+          {
+            "key": "food-and-drinks",
+            "poolShare": 0.14285714285714285,
+            "playedShare": 0.09387755102040816
+          },
+          {
+            "key": "entertainment",
+            "poolShare": 0.12244897959183673,
+            "playedShare": 0.10612244897959183
+          },
+          {
+            "key": "everyday-objects",
+            "poolShare": 0.12244897959183673,
+            "playedShare": 0.10408163265306122
+          },
+          {
+            "key": "animals",
+            "poolShare": 0.10204081632653061,
+            "playedShare": 0.10204081632653061
+          },
+          {
+            "key": "places",
+            "poolShare": 0.10204081632653061,
+            "playedShare": 0.09795918367346938
+          },
+          {
+            "key": "technology",
+            "poolShare": 0.09183673469387756,
+            "playedShare": 0.11020408163265306
+          },
+          {
+            "key": "sports",
+            "poolShare": 0.08163265306122448,
+            "playedShare": 0.08979591836734693
+          },
+          {
+            "key": "nature",
+            "poolShare": 0.07142857142857142,
+            "playedShare": 0.07346938775510205
+          },
+          {
+            "key": "school-and-work",
+            "poolShare": 0.061224489795918366,
+            "playedShare": 0.0836734693877551
+          },
+          {
+            "key": "culture",
+            "poolShare": 0.061224489795918366,
+            "playedShare": 0.06938775510204082
+          },
+          {
+            "key": "travel",
+            "poolShare": 0.04081632653061224,
+            "playedShare": 0.06938775510204082
+          }
+        ]
+      },
+      "avgSelectMs": 0.5608786666666947,
+      "checks": [
+        {
+          "name": "zero exact repeats",
+          "pass": true,
+          "detail": "0"
+        },
+        {
+          "name": "identical to uninterrupted run",
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "g-partial-reset",
+      "description": "reset one category after 400 games, then 300 more",
+      "bankSize": 3000,
+      "eligible": 2940,
+      "games": 700,
+      "exhausted": false,
+      "stopReason": "limit",
+      "exactRepeats": 0,
+      "wordReuse": {
+        "count": 409,
+        "minInterval": 26,
+        "avgInterval": 221.43276283618582
+      },
+      "conceptOverlapWithin10": 1,
+      "relaxations": {
+        "count": 0,
+        "minEffectiveWindow": null
+      },
+      "categoryDistribution": {
+        "sampleGames": 700,
+        "maxAbsDeviationPct": 3.428571428571428,
+        "maxStreak": 2,
+        "rows": [
+          {
+            "key": "food-and-drinks",
+            "poolShare": 0.14285714285714285,
+            "playedShare": 0.10857142857142857
+          },
+          {
+            "key": "entertainment",
+            "poolShare": 0.12244897959183673,
+            "playedShare": 0.10571428571428572
+          },
+          {
+            "key": "everyday-objects",
+            "poolShare": 0.12244897959183673,
+            "playedShare": 0.12714285714285714
+          },
+          {
+            "key": "animals",
+            "poolShare": 0.10204081632653061,
+            "playedShare": 0.09
+          },
+          {
+            "key": "places",
+            "poolShare": 0.10204081632653061,
+            "playedShare": 0.08857142857142856
+          },
+          {
+            "key": "technology",
+            "poolShare": 0.09183673469387756,
+            "playedShare": 0.09285714285714286
+          },
+          {
+            "key": "sports",
+            "poolShare": 0.08163265306122448,
+            "playedShare": 0.08428571428571428
+          },
+          {
+            "key": "nature",
+            "poolShare": 0.07142857142857142,
+            "playedShare": 0.08142857142857143
+          },
+          {
+            "key": "school-and-work",
+            "poolShare": 0.061224489795918366,
+            "playedShare": 0.08142857142857143
+          },
+          {
+            "key": "culture",
+            "poolShare": 0.061224489795918366,
+            "playedShare": 0.07571428571428572
+          },
+          {
+            "key": "travel",
+            "poolShare": 0.04081632653061224,
+            "playedShare": 0.06428571428571428
+          }
+        ]
+      },
+      "avgSelectMs": 0.7715915714285179,
+      "checks": [
+        {
+          "name": "zero exact repeats",
+          "pass": true,
+          "detail": "0"
+        },
+        {
+          "name": "only the reset category freed",
+          "pass": true,
+          "detail": "40 freed"
+        },
+        {
+          "name": "nextSequence preserved",
+          "pass": true,
+          "detail": "400"
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "pass": true
+}
