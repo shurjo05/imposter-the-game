@@ -22,20 +22,20 @@ a command that was run; none are estimated.
 - **Datasets**: MASJV is used. LusoByte (Portuguese, basic) and CK-Arena (licensing unclear, near-synonym benchmark pairs) are skipped; see `data/ATTRIBUTION.md`.
 
 ## Phase 1 checklist
-- [ ] Classic Undercover + optional Mr. White offline
-- [ ] Secret distribution, elimination, victory, quick rematch
-- [ ] Substantial legal dataset with counts and attribution
-- [ ] CSV/JSON import/export; malformed data cannot corrupt
-- [ ] Exact + conservative near-duplicate detection without false positives
-- [ ] No exact repeats before reset; word and concept cooldowns
-- [ ] Persistence across restarts (history, imports, settings, interrupted games)
-- [ ] Sessions: manual start/stop, archive, resume
-- [ ] Profiles, scoring, leaderboards, stats; exactly-once scoring
-- [ ] Standalone games and history resets don't alter session scores
-- [ ] Tests, simulations, lint, typecheck, build pass
-- [ ] Android APK built; device checks if available
-- [ ] CI/release workflows + build docs
-- [ ] Phase 1 checkpoint commit
+- [x] Classic Undercover + optional Mr. White offline
+- [x] Secret distribution, elimination, victory, quick rematch
+- [x] Substantial legal dataset with counts and attribution
+- [x] CSV/JSON import/export; malformed data cannot corrupt
+- [x] Exact + conservative near-duplicate detection without false positives
+- [x] No exact repeats before reset; word and concept cooldowns
+- [x] Persistence across restarts (history, imports, settings, interrupted games)
+- [x] Sessions: manual start/stop, archive, resume
+- [x] Profiles, scoring, leaderboards, stats; exactly-once scoring
+- [x] Standalone games and history resets don't alter session scores
+- [x] Tests, simulations, lint, typecheck, build pass
+- [x] Android debug APK built (`android/app/build/outputs/apk/debug/app-debug.apk`, 5.5 MB). **Device checks not done** (no phone or emulator connected). Release APK waits on the locally generated keystore.
+- [x] CI/release workflows + build docs
+- [x] Phase 1 checkpoint commit
 
 ## Phase 2 checklist
 - [ ] Lovers, Revenger, Mr. Meme, Ghost, Duelists
@@ -47,3 +47,21 @@ a command that was run; none are estimated.
 
 ## Progress log
 - Scaffold: configs, shared domain types (`src/**/types.ts`), seedable RNG, and the vendored MASJV source.
+- Domain modules: engine, sessions, storage, words/io, selection (Sonnet agents after Codex Sol stalls), then the app layer and UI (Codex Astra).
+- Dataset: MASJV 881 → 807 (73 exact and 1 near duplicate in the source). Originals 2,041 → 1,994 (45 exact and 2 near duplicates against MASJV). 2,801 bundled pairs.
+- Libraries: Community Classics (verified, on by default), Undercover Originals (AI-generated, opt-in), one library per import. Per-library topic switches stored in `filters.excludedTopics`.
+- Phase 1 gate (2026-12-11), automated:
+  - `typecheck`, `lint`: clean. `vitest`: 179/179 across 16 files.
+  - `simulate`: PASS, 0 exact repeats in every scenario. 807-pair bank exhausted at 807 with minimum word-reuse interval 23 (2 progressive relaxations). Skewed bank minimum interval 26. 50k bank ~14 ms per selection.
+  - `bench` (median): DedupeIndex 10k 83 ms, 50k 429 ms; 10k-row import into a 40k bank 825 ms; selection index 50k 601 ms; `selectPair` at 50k 19.8 ms.
+  - `build`: OK. `cap sync android` and `gradlew assembleDebug` (JDK 21, AGP 9.4.1): BUILD SUCCESSFUL.
+- Phase 1 gate, browser end-to-end at 390×844 (Vite dev server):
+  - Classic game: civilian win, +2 each.
+  - Session game with Mr. White: wrong guess, then Undercover voted out, session totals shown.
+  - Double tap on Play again creates one game.
+  - Reload while a word is shown resumes the game face-down.
+  - Abandon keeps the pair in history, 0 points.
+  - End session, archive with tied ranks (1, 1, 1, 4, 4), player stats.
+  - CSV import with BOM, quotes, a reversed duplicate, an empty cell and identical words: report 7 processed, 2 accepted, 3 exact duplicates, 2 invalid.
+  - Topic switch persists and appears in the summary.
+- Not verified: native Android behaviour (FLAG_SECURE / recent-apps preview, back button, native file picker and share sheet) needs a device.
