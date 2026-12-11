@@ -1,0 +1,110 @@
+import { useState } from 'react';
+import { inProgress } from '../app/appService';
+import { DEFAULT_SCORING, defaultSessionName, leaderboard, playerStats, sessionSummary, type ScoringConfig } from '../sessions';
+import { useApp } from './context';
+import { outcome } from './Game';
+import { Confirm, date, Icon, NameForm, percent, Primary, Role, Screen } from './pieces';
+
+const factions = ['civilian', 'undercover', 'mrwhite'] as const;
+function Scoring({ value, change }: { value: ScoringConfig; change: (v: ScoringConfig) => void }) {
+  const keys = ['civilianWin','undercoverWin','mrWhiteWin'] as const;
+  return <fieldset><legend>Points for a win</legend>{factions.map((f,i) => <label className="row" key={f}><Role faction={f} />
+    <input className="number" type="number" step="1" aria-label={f + ' win points'} value={Number.isNaN(value[keys[i]!]) ? '' : value[keys[i]!]}
+      onChange={e => change({ ...value, [keys[i]!]: e.target.valueAsNumber })} /></label>)}</fieldset>;
+}
+export function NewSession() {
+  const { service, run, go } = useApp();
+  const [name, setName] = useState(defaultSessionName(new Date().toISOString()));
+  const [scoring, change] = useState(DEFAULT_SCORING);
+  return <Screen title="Start a session" context="Keep score across the games you play together." actions={
+    <Primary disabled={!Object.values(scoring).every(Number.isInteger)} onClick={() => run(async () => {
+      const id = await service.startSession(name,scoring); go({ page: 'session', id });
+    })}>Start session</Primary>}>
+    <label>Session name<input value={name} onChange={e => setName(e.target.value)} /></label>
+    <section><Scoring value={scoring} change={change} /><small>Scoring locks when the first game starts.</small></section></Screen>;
+}
+export function PastSessions() {
+  const { state, go } = useApp();
+  const past = state.competitive.sessions.filter(s => s.endedAt).reverse();
+  return <Screen title="Past sessions" context={past.length ? 'Choose a session to see its final scores.' : 'Your finished sessions will appear here.'}
+    actions={!past.length && <Primary onClick={() => state.competitive.activeSessionId ? go({ page: 'session', id: state.competitive.activeSessionId }) : go({ page: 'newSession' })}>
+      {state.competitive.activeSessionId ? 'Continue session' : 'Start session'}</Primary>}>
+    {past.map(s => {
+      const sum = sessionSummary(state.competitive,s.id)!;
+      return <button className="row link" key={s.id} onClick={() => go({ page: 'session', id: s.id })}><span><strong>{s.name}</strong>
+        <small>{date(s.startedAt)} – {date(s.endedAt!)}</small><small>{sum.completedGames} games, {sum.participants} players</small>
+        {!!sum.topScorers.length && <small>Top score: {sum.topScorers.map(p => p.name).join(', ')}</small>}</span><Icon name="next" /></button>;
+    })}</Screen>;
+}
+export function SessionDetail({ id }: { id: string }) {
+  const { state, service, go, run, home, notify } = useApp();
+  const data = state.competitive;
+  const session = data.sessions.find(s => s.id === id);
+  const [scoring, change] = useState(session?.scoring ?? DEFAULT_SCORING);
+  if (!session) return <Screen title="Session unavailable" actions={<Primary onClick={home}>Home</Primary>} />;
+  const archived = !!session.endedAt;
+  const stats = sessionSummary(data,id)!;
+  const rows = leaderboard(data.records,data.profiles,id);
+  const records = data.records.filter(r => r.sessionId === id).reverse();
+  const current = state.currentGame;
+  const playing = inProgress(current);
+  function nextGame() {
+    if (playing) { go({ page: 'game' }); return; }
+    if (current?.sessionId === id && current.players.every(p => data.profiles.some(profile => profile.id === p.profileId && !profile.archived))) {
+      run(async () => {
+        const result = await service.rematch();
+        go(result.ok ? { page: 'game' } : { page: 'setup', sessionId: id, failure: result.reason });
+      });
+    } else go({ page: 'setup', sessionId: id });
+  }
+  return <Screen title={session.name} context={(archived ? date(session.startedAt) + ' – ' + date(session.endedAt!) : 'Active session') + ', ' + stats.completedGames + ' games completed'}
+    actions={archived ? <Confirm label="Delete session" title="Delete this session?" confirm="Delete session" danger
+      detail="Its scores and game records will be deleted. Your word history stays intact." action={async () => { await service.deleteSession(id); home(); }} /> :
+      <><Primary onClick={nextGame}>{playing ? 'Resume game' : 'Start next game'}</Primary>
+      {playing && current?.sessionId === id ? <small>Finish or abandon this game before ending the session.</small> :
+      <Confirm label="End session" title="End this session?" detail="The final standings and games will be available in Past sessions." confirm="End session"
+        action={async () => { await service.endSession(id); home(); }} />}</>}>
+    <section><h2>Leaderboard</h2>{!rows.length ? <p>Finish a game in this session to put points on the board.</p> :
+      <table><thead><tr><th>Rank</th><th>Player</th><th>Pts</th><th>Games</th><th>Wins</th><th>Win %</th></tr></thead>
+        <tbody>{rows.map(p => <tr key={p.profileId}><td>{p.rank}</td><td><button onClick={() => go({ page: 'profile', id: p.profileId })}>{p.name}</button></td>
+        <td className="accent">{p.points}</td><td>{p.games}</td><td>{p.wins}</td><td>{percent(p.winRate)}</td></tr>)}</tbody></table>}</section>
+    <section><h2>Game history</h2>{records.length ? records.map((r,i) => <button className="row link" key={r.gameId} onClick={() => go({ page: 'result', id: r.gameId })}>
+      <span>Game {records.length - i}<small>{r.winner && r.winner !== 'draw' ? <Role faction={r.winner}>{outcome(r)}</Role> : outcome(r)}</small></span><Icon name="next" /></button>) : <p>No games recorded yet.</p>}</section>
+    <details><summary>Session scoring{session.scoringLocked && <small>Locked</small>}</summary>
+      {!archived && !session.scoringLocked ? <><Scoring value={scoring} change={change} /><button className="outline" disabled={!Object.values(scoring).every(Number.isInteger)}
+        onClick={() => run(async () => { await service.updateSessionScoring(id,scoring); notify('Session scoring saved.'); })}>Save scoring</button></> :
+        factions.map((f,i) => <div className="row" key={f}><Role faction={f} /><span>{[session.scoring.civilianWin,session.scoring.undercoverWin,session.scoring.mrWhiteWin][i]} points</span></div>)}</details>
+    </Screen>;
+}
+export function Players() {
+  const { state, service, go } = useApp();
+  const { profiles } = state.competitive;
+  const active = profiles.filter(p => !p.archived);
+  const archived = profiles.filter(p => p.archived);
+  const row = (p: typeof profiles[number]) => <button className="row link" key={p.id} onClick={() => go({ page: 'profile', id: p.id })}>{p.name}<Icon name="next" /></button>;
+  return <Screen title="Players & stats" context="Keep a seat for everyone who plays." actions={
+    <NameForm label="New player" button="Add player" save={name => service.addProfile(name)} />}>
+    {active.length ? active.map(row) : <p>No players yet. Add the people at the table to get started.</p>}
+    {!!archived.length && <details><summary>Archived players <small>{archived.length}</small></summary>{archived.map(row)}</details>}</Screen>;
+}
+export function Profile({ id }: { id: string }) {
+  const { state, service, go, notify } = useApp();
+  const data = state.competitive;
+  const p = data.profiles.find(p => p.id === id);
+  const [sessionOnly, setScope] = useState(false);
+  if (!p) return <Screen title="Player unavailable" />;
+  const stats = playerStats(data.records,id,sessionOnly && data.activeSessionId ? { sessionId: data.activeSessionId } : 'all',data.sessions);
+  return <Screen title={p.name} context={p.archived ? 'Archived player' : 'Player statistics'} actions={!p.archived &&
+    <Confirm label="Archive player" title={'Archive ' + p.name + '?'} detail="Their scores stay in history. They will be hidden from game setup." confirm="Archive player" danger
+      action={async () => { await service.archiveProfile(id); go({ page: 'players' }); }} />}>
+    {data.activeSessionId && <div className="chips"><button aria-pressed={!sessionOnly} onClick={() => setScope(false)}>All time</button>
+      <button aria-pressed={sessionOnly} onClick={() => setScope(true)}>Current session</button></div>}
+    {!stats.games && <p>Play a scored game to start these stats.</p>}
+    <dl>{Object.entries({ Points: stats.points, Games: stats.games, Wins: stats.wins, 'Win rate': percent(stats.winRate),
+      'First eliminated': stats.timesEliminatedFirst, 'Current win streak': stats.currentStreak, 'Longest win streak': stats.longestStreak }).map(([k,v]) =>
+      <div className="row" key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    <section><h2>By faction</h2>{factions.map(f => <div className="row" key={f}><Role faction={f} /><small>{stats.byFaction[f].games} games, {stats.byFaction[f].wins} wins, {percent(stats.byFaction[f].winRate)}</small></div>)}</section>
+    {!p.archived && <details><summary>Rename player</summary><NameForm initial={p.name} label="Player name" button="Save" save={async name => {
+      await service.renameProfile(id,name); notify('Player renamed.');
+    }} /></details>}</Screen>;
+}
