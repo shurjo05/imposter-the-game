@@ -33,7 +33,7 @@
     "@capacitor/privacy-screen": "^3.0.0",
     "@capacitor/share": "^9.0.2",
     "@capawesome/capacitor-file-picker": "^8.1.1",
-    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "papaparse": "^5.7.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
