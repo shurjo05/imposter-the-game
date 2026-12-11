@@ -1,0 +1,564 @@
+{
+  "generatedFrom": {
+    "masjv": "MASJV/undercover-game@f6401081721c74ccc131e551ffeea4f0e0b0fd38",
+    "originals": "data/source/originals/*.csv"
+  },
+  "inputRecords": {
+    "masjv": 881
+  },
+  "acceptedTotal": 807,
+  "acceptedByLibrary": {
+    "masjv": 807
+  },
+  "acceptedByLibraryAndCategory": {
+    "masjv": {
+      "Desi culture": 122,
+      "Food and drinks": 37,
+      "Gaming": 12,
+      "Movies and television": 189,
+      "Places": 352,
+      "Pop culture": 57,
+      "Sports": 6,
+      "Technology": 32
+    },
+    "originals": {}
+  },
+  "acceptedByCategoryKey": {
+    "desi-culture": 122,
+    "food-and-drinks": 37,
+    "gaming": 12,
+    "movies-and-television": 189,
+    "places": 352,
+    "pop-culture": 57,
+    "sports": 6,
+    "technology": 32
+  },
+  "acceptedByDifficulty": {
+    "unrated": 807
+  },
+  "droppedTotal": 74,
+  "droppedByReason": {
+    "masjv:exact_duplicate": 73,
+    "masjv:near_duplicate": 1
+  },
+  "dropped": [
+    {
+      "source": "masjv:indian#101",
+      "wordA": "Lassi",
+      "wordB": "Chaas",
+      "reason": "exact_duplicate",
+      "matched": "Lassi / Chaas (masjv)"
+    },
+    {
+      "source": "masjv:indian#102",
+      "wordA": "Jalebi",
+      "wordB": "Imarti",
+      "reason": "exact_duplicate",
+      "matched": "Jalebi / Imarti (masjv)"
+    },
+    {
+      "source": "masjv:indian#103",
+      "wordA": "Pulao",
+      "wordB": "Biryani",
+      "reason": "exact_duplicate",
+      "matched": "Biryani / Pulao (masjv)"
+    },
+    {
+      "source": "masjv:indian#108",
+      "wordA": "Roti",
+      "wordB": "Naan",
+      "reason": "exact_duplicate",
+      "matched": "Roti / Naan (masjv)"
+    },
+    {
+      "source": "masjv:indian#109",
+      "wordA": "Rajma",
+      "wordB": "Chole",
+      "reason": "exact_duplicate",
+      "matched": "Rajma / Chole (masjv)"
+    },
+    {
+      "source": "masjv:indian#113",
+      "wordA": "Gulab Jamun",
+      "wordB": "Rasgulla",
+      "reason": "exact_duplicate",
+      "matched": "Gulab Jamun / Rasgulla (masjv)"
+    },
+    {
+      "source": "masjv:indian#117",
+      "wordA": "Dosa",
+      "wordB": "Uttapam",
+      "reason": "exact_duplicate",
+      "matched": "Dosa / Uttapam (masjv)"
+    },
+    {
+      "source": "masjv:indian#121",
+      "wordA": "Bhel Puri",
+      "wordB": "Sev Puri",
+      "reason": "exact_duplicate",
+      "matched": "Bhel Puri / Sev Puri (masjv)"
+    },
+    {
+      "source": "masjv:american#101",
+      "wordA": "Hot Dog",
+      "wordB": "Corn Dog",
+      "reason": "near_duplicate",
+      "matched": "Hot Dog / Corndog (masjv)"
+    },
+    {
+      "source": "masjv:american#102",
+      "wordA": "Baseball",
+      "wordB": "Softball",
+      "reason": "exact_duplicate",
+      "matched": "Baseball / Softball (masjv)"
+    },
+    {
+      "source": "masjv:american#106",
+      "wordA": "Pancake",
+      "wordB": "Waffle",
+      "reason": "exact_duplicate",
+      "matched": "Pancake / Waffle (masjv)"
+    },
+    {
+      "source": "masjv:american#117",
+      "wordA": "Milkshake",
+      "wordB": "Smoothie",
+      "reason": "exact_duplicate",
+      "matched": "Milkshake / Smoothie (masjv)"
+    },
+    {
+      "source": "masjv:american#119",
+      "wordA": "Super Bowl",
+      "wordB": "World Series",
+      "reason": "exact_duplicate",
+      "matched": "Super Bowl / World Series (masjv)"
+    },
+    {
+      "source": "masjv:american#123",
+      "wordA": "Marshmallow",
+      "wordB": "S'mores",
+      "reason": "exact_duplicate",
+      "matched": "S'mores / Marshmallow (masjv)"
+    },
+    {
+      "source": "masjv:american#126",
+      "wordA": "Broadway",
+      "wordB": "Hollywood",
+      "reason": "exact_duplicate",
+      "matched": "Broadway / Hollywood (masjv)"
+    },
+    {
+      "source": "masjv:monuments#100",
+      "wordA": "Panama Canal",
+      "wordB": "Suez Canal",
+      "reason": "exact_duplicate",
+      "matched": "Panama Canal / Suez Canal (masjv)"
+    },
+    {
+      "source": "masjv:monuments#102",
+      "wordA": "Eiffel Tower",
+      "wordB": "Leaning Tower of Pisa",
+      "reason": "exact_duplicate",
+      "matched": "Eiffel Tower / Leaning Tower of Pisa (masjv)"
+    },
+    {
+      "source": "masjv:monuments#103",
+      "wordA": "Statue of Liberty",
+      "wordB": "Christ the Redeemer",
+      "reason": "exact_duplicate",
+      "matched": "Statue of Liberty / Christ the Redeemer (masjv)"
+    },
+    {
+      "source": "masjv:monuments#108",
+      "wordA": "Stonehenge",
+      "wordB": "Easter Island Moai",
+      "reason": "exact_duplicate",
+      "matched": "Stonehenge / Easter Island Moai (masjv)"
+    },
+    {
+      "source": "masjv:monuments#112",
+      "wordA": "Burj Khalifa",
+      "wordB": "Empire State Building",
+      "reason": "exact_duplicate",
+      "matched": "Burj Khalifa / Empire State Building (masjv)"
+    },
+    {
+      "source": "masjv:monuments#113",
+      "wordA": "Golden Gate Bridge",
+      "wordB": "Brooklyn Bridge",
+      "reason": "exact_duplicate",
+      "matched": "Golden Gate Bridge / Brooklyn Bridge (masjv)"
+    },
+    {
+      "source": "masjv:monuments#114",
+      "wordA": "Tower Bridge",
+      "wordB": "London Bridge",
+      "reason": "exact_duplicate",
+      "matched": "Tower Bridge / London Bridge (masjv)"
+    },
+    {
+      "source": "masjv:monuments#115",
+      "wordA": "Alcatraz",
+      "wordB": "Tower of London",
+      "reason": "exact_duplicate",
+      "matched": "Tower of London / Alcatraz (masjv)"
+    },
+    {
+      "source": "masjv:monuments#116",
+      "wordA": "Acropolis",
+      "wordB": "Parthenon",
+      "reason": "exact_duplicate",
+      "matched": "Acropolis / Parthenon (masjv)"
+    },
+    {
+      "source": "masjv:monuments#119",
+      "wordA": "Niagara Falls",
+      "wordB": "Victoria Falls",
+      "reason": "exact_duplicate",
+      "matched": "Niagara Falls / Victoria Falls (masjv)"
+    },
+    {
+      "source": "masjv:monuments#120",
+      "wordA": "Buckingham Palace",
+      "wordB": "White House",
+      "reason": "exact_duplicate",
+      "matched": "White House / Buckingham Palace (masjv)"
+    },
+    {
+      "source": "masjv:monuments#121",
+      "wordA": "Vatican City",
+      "wordB": "Mecca",
+      "reason": "exact_duplicate",
+      "matched": "Vatican City / Mecca (masjv)"
+    },
+    {
+      "source": "masjv:countries#94",
+      "wordA": "South Korea",
+      "wordB": "Japan",
+      "reason": "exact_duplicate",
+      "matched": "Japan / South Korea (masjv)"
+    },
+    {
+      "source": "masjv:countries#97",
+      "wordA": "Brazil",
+      "wordB": "Portugal",
+      "reason": "exact_duplicate",
+      "matched": "Portugal / Brazil (masjv)"
+    },
+    {
+      "source": "masjv:countries#101",
+      "wordA": "Australia",
+      "wordB": "New Zealand",
+      "reason": "exact_duplicate",
+      "matched": "Australia / New Zealand (masjv)"
+    },
+    {
+      "source": "masjv:countries#102",
+      "wordA": "Canada",
+      "wordB": "USA",
+      "reason": "exact_duplicate",
+      "matched": "USA / Canada (masjv)"
+    },
+    {
+      "source": "masjv:countries#103",
+      "wordA": "Brazil",
+      "wordB": "Argentina",
+      "reason": "exact_duplicate",
+      "matched": "Brazil / Argentina (masjv)"
+    },
+    {
+      "source": "masjv:countries#104",
+      "wordA": "India",
+      "wordB": "Pakistan",
+      "reason": "exact_duplicate",
+      "matched": "India / Pakistan (masjv)"
+    },
+    {
+      "source": "masjv:countries#105",
+      "wordA": "Japan",
+      "wordB": "South Korea",
+      "reason": "exact_duplicate",
+      "matched": "Japan / South Korea (masjv)"
+    },
+    {
+      "source": "masjv:countries#107",
+      "wordA": "UK",
+      "wordB": "Ireland",
+      "reason": "exact_duplicate",
+      "matched": "UK / Ireland (masjv)"
+    },
+    {
+      "source": "masjv:countries#108",
+      "wordA": "Spain",
+      "wordB": "Portugal",
+      "reason": "exact_duplicate",
+      "matched": "Portugal / Spain (masjv)"
+    },
+    {
+      "source": "masjv:countries#110",
+      "wordA": "Germany",
+      "wordB": "Austria",
+      "reason": "exact_duplicate",
+      "matched": "Austria / Germany (masjv)"
+    },
+    {
+      "source": "masjv:countries#112",
+      "wordA": "Sweden",
+      "wordB": "Norway",
+      "reason": "exact_duplicate",
+      "matched": "Sweden / Norway (masjv)"
+    },
+    {
+      "source": "masjv:countries#114",
+      "wordA": "Egypt",
+      "wordB": "Morocco",
+      "reason": "exact_duplicate",
+      "matched": "Morocco / Egypt (masjv)"
+    },
+    {
+      "source": "masjv:countries#115",
+      "wordA": "South Africa",
+      "wordB": "Kenya",
+      "reason": "exact_duplicate",
+      "matched": "South Africa / Kenya (masjv)"
+    },
+    {
+      "source": "masjv:countries#117",
+      "wordA": "Thailand",
+      "wordB": "Vietnam",
+      "reason": "exact_duplicate",
+      "matched": "Thailand / Vietnam (masjv)"
+    },
+    {
+      "source": "masjv:countries#122",
+      "wordA": "Saudi Arabia",
+      "wordB": "UAE",
+      "reason": "exact_duplicate",
+      "matched": "Saudi Arabia / UAE (masjv)"
+    },
+    {
+      "source": "masjv:countries#124",
+      "wordA": "Peru",
+      "wordB": "Chile",
+      "reason": "exact_duplicate",
+      "matched": "Chile / Peru (masjv)"
+    },
+    {
+      "source": "masjv:countries#125",
+      "wordA": "Nigeria",
+      "wordB": "Ghana",
+      "reason": "exact_duplicate",
+      "matched": "Ghana / Nigeria (masjv)"
+    },
+    {
+      "source": "masjv:countries#127",
+      "wordA": "Finland",
+      "wordB": "Denmark",
+      "reason": "exact_duplicate",
+      "matched": "Denmark / Finland (masjv)"
+    },
+    {
+      "source": "masjv:places#45",
+      "wordA": "Playground",
+      "wordB": "Park",
+      "reason": "exact_duplicate",
+      "matched": "Park / Playground (masjv)"
+    },
+    {
+      "source": "masjv:places#46",
+      "wordA": "Subway Station",
+      "wordB": "Bus Stop",
+      "reason": "exact_duplicate",
+      "matched": "Bus Stop / Subway Station (masjv)"
+    },
+    {
+      "source": "masjv:places#48",
+      "wordA": "Pharmacy",
+      "wordB": "Hospital",
+      "reason": "exact_duplicate",
+      "matched": "Hospital / Pharmacy (masjv)"
+    },
+    {
+      "source": "masjv:places#95",
+      "wordA": "Attic",
+      "wordB": "Basement",
+      "reason": "exact_duplicate",
+      "matched": "Basement / Attic (masjv)"
+    },
+    {
+      "source": "masjv:places#101",
+      "wordA": "Library",
+      "wordB": "Bookstore",
+      "reason": "exact_duplicate",
+      "matched": "Library / Bookstore (masjv)"
+    },
+    {
+      "source": "masjv:places#102",
+      "wordA": "Cinema",
+      "wordB": "Theater",
+      "reason": "exact_duplicate",
+      "matched": "Cinema / Theater (masjv)"
+    },
+    {
+      "source": "masjv:places#107",
+      "wordA": "Airport",
+      "wordB": "Train Station",
+      "reason": "exact_duplicate",
+      "matched": "Airport / Train Station (masjv)"
+    },
+    {
+      "source": "masjv:places#109",
+      "wordA": "Zoo",
+      "wordB": "Aquarium",
+      "reason": "exact_duplicate",
+      "matched": "Zoo / Aquarium (masjv)"
+    },
+    {
+      "source": "masjv:places#111",
+      "wordA": "Hotel",
+      "wordB": "Resort",
+      "reason": "exact_duplicate",
+      "matched": "Hotel / Resort (masjv)"
+    },
+    {
+      "source": "masjv:places#112",
+      "wordA": "Cafe",
+      "wordB": "Restaurant",
+      "reason": "exact_duplicate",
+      "matched": "Restaurant / Cafe (masjv)"
+    },
+    {
+      "source": "masjv:places#113",
+      "wordA": "Bar",
+      "wordB": "Nightclub",
+      "reason": "exact_duplicate",
+      "matched": "Bar / Nightclub (masjv)"
+    },
+    {
+      "source": "masjv:places#117",
+      "wordA": "Post Office",
+      "wordB": "Bank",
+      "reason": "exact_duplicate",
+      "matched": "Post Office / Bank (masjv)"
+    },
+    {
+      "source": "masjv:places#122",
+      "wordA": "Prison",
+      "wordB": "Police Station",
+      "reason": "exact_duplicate",
+      "matched": "Prison / Police Station (masjv)"
+    },
+    {
+      "source": "masjv:places#124",
+      "wordA": "Farm",
+      "wordB": "Ranch",
+      "reason": "exact_duplicate",
+      "matched": "Farm / Ranch (masjv)"
+    },
+    {
+      "source": "masjv:places#126",
+      "wordA": "Skatepark",
+      "wordB": "Playground",
+      "reason": "exact_duplicate",
+      "matched": "Skatepark / Playground (masjv)"
+    },
+    {
+      "source": "masjv:places#127",
+      "wordA": "Cemetery",
+      "wordB": "Mausoleum",
+      "reason": "exact_duplicate",
+      "matched": "Cemetery / Mausoleum (masjv)"
+    },
+    {
+      "source": "masjv:popculture#99",
+      "wordA": "Amazon",
+      "wordB": "eBay",
+      "reason": "exact_duplicate",
+      "matched": "Amazon / eBay (masjv)"
+    },
+    {
+      "source": "masjv:popculture#101",
+      "wordA": "Harry Potter",
+      "wordB": "Lord of the Rings",
+      "reason": "exact_duplicate",
+      "matched": "Harry Potter / Lord of the Rings (masjv)"
+    },
+    {
+      "source": "masjv:popculture#102",
+      "wordA": "Star Wars",
+      "wordB": "Star Trek",
+      "reason": "exact_duplicate",
+      "matched": "Star Wars / Star Trek (masjv)"
+    },
+    {
+      "source": "masjv:popculture#103",
+      "wordA": "Marvel",
+      "wordB": "DC",
+      "reason": "exact_duplicate",
+      "matched": "Marvel / DC (masjv)"
+    },
+    {
+      "source": "masjv:popculture#104",
+      "wordA": "Batman",
+      "wordB": "Superman",
+      "reason": "exact_duplicate",
+      "matched": "Batman / Superman (masjv)"
+    },
+    {
+      "source": "masjv:popculture#107",
+      "wordA": "Instagram",
+      "wordB": "TikTok",
+      "reason": "exact_duplicate",
+      "matched": "Instagram / TikTok (masjv)"
+    },
+    {
+      "source": "masjv:popculture#108",
+      "wordA": "iPhone",
+      "wordB": "Android",
+      "reason": "exact_duplicate",
+      "matched": "iPhone / Android (masjv)"
+    },
+    {
+      "source": "masjv:popculture#109",
+      "wordA": "Playstation",
+      "wordB": "Xbox",
+      "reason": "exact_duplicate",
+      "matched": "PlayStation / Xbox (masjv)"
+    },
+    {
+      "source": "masjv:popculture#110",
+      "wordA": "Mario",
+      "wordB": "Sonic",
+      "reason": "exact_duplicate",
+      "matched": "Mario / Sonic (masjv)"
+    },
+    {
+      "source": "masjv:popculture#127",
+      "wordA": "Spotify",
+      "wordB": "Apple Music",
+      "reason": "exact_duplicate",
+      "matched": "Spotify / Apple Music (masjv)"
+    },
+    {
+      "source": "masjv:cinema#9",
+      "wordA": "Wolverine",
+      "wordB": "Deadpool",
+      "reason": "exact_duplicate",
+      "matched": "Wolverine / Deadpool (masjv)"
+    },
+    {
+      "source": "masjv:cinema#87",
+      "wordA": "Gandalf",
+      "wordB": "Dumbledore",
+      "reason": "exact_duplicate",
+      "matched": "Dumbledore / Gandalf (masjv)"
+    },
+    {
+      "source": "masjv:cinema#101",
+      "wordA": "Godzilla",
+      "wordB": "King Kong",
+      "reason": "exact_duplicate",
+      "matched": "Godzilla / King Kong (masjv)"
+    }
+  ]
+}
