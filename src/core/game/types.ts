@@ -6,8 +6,17 @@ import type { Difficulty } from '../../words/types';
 
 export type Faction = 'civilian' | 'undercover' | 'mrwhite';
 export type Winner = Faction | 'draw';
+export type RoleType = 'lovers' | 'revenger' | 'ghost' | 'duelists' | 'mrmeme';
+export type PlayerRole = 'lover' | 'revenger' | 'ghost' | 'duelist';
+export interface SpecialRoleConfig {
+  mode: 'off' | 'all' | 'random';
+  enabled: RoleType[];
+  randomCount: number;
+}
+export type DuelOutcome = { winnerId: string; loserId: string; order: number } | { none: true };
 
 export interface GameSettings {
+  specialRoles?: SpecialRoleConfig;
   undercoverCount: number;
   mrWhiteCount: number;
   /** Reveal the eliminated player's faction publicly. */
@@ -24,6 +33,9 @@ export const DEFAULT_GAME_SETTINGS: GameSettings = {
 };
 
 export interface GamePlayer {
+  role?: PlayerRole;
+  partnerId?: string;
+  ghost?: boolean;
   profileId: string;
   /** Name snapshot at game start. */
   name: string;
@@ -43,7 +55,8 @@ export interface PairSnapshot {
   difficulty: Difficulty;
 }
 
-export type EliminationCause = 'vote' | 'chain';
+/** 'chain' is retained for historical records. New events identify the role. */
+export type EliminationCause = 'vote' | 'lovers' | 'revenge' | 'chain';
 
 export interface EliminationEvent {
   order: number; // 1-based, global across the game
@@ -55,7 +68,7 @@ export interface EliminationEvent {
 }
 
 /** Pending interaction that blocks round advancement / victory evaluation. */
-export type PendingAction = { kind: 'mrwhite_guess'; profileId: string };
+export type PendingAction = { kind: 'mrwhite_guess' | 'revenger_pick'; profileId: string };
 
 export type GamePhase =
   | { kind: 'reveal'; index: number; revealed: boolean }
@@ -83,6 +96,11 @@ export interface GameState {
   phase: GamePhase;
   round: number;
   startingPlayerId: string | null;
+  activeRoles: RoleType[];
+  revengerUsed: boolean;
+  duelOutcome?: DuelOutcome;
+  memePerformerId: string | null;
+  memePerformers: string[];
   eliminations: EliminationEvent[];
   pending: PendingAction[];
   guesses: MrWhiteGuess[];
@@ -97,6 +115,7 @@ export type GameAction =
   | { type: 'reveal_hide_next' }
   | { type: 'eliminate'; profileId: string }
   | { type: 'mrwhite_guess'; profileId: string; correct: boolean }
+  | { type: 'revenger_pick'; profileId: string; targetId: string | null }
   | { type: 'abandon' };
 
 export class GameRuleError extends Error {

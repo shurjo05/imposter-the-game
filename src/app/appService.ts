@@ -93,7 +93,7 @@ export class AppService {
     const corruptKeys: DocumentKey[] = [];
     const read = async <K extends DocumentKey>(key: K, parse: (raw: unknown) => Documents[K], fallback: () => Documents[K]) => {
       try {
-        return await this.store.load(key, { migrate, parse, fallback });
+        return await this.store.load(key, { migrate: raw => migrate(raw, key === 'currentGame'), parse, fallback });
       } catch (e) {
         if (!(e instanceof StorageCorruptionError)) throw e;
         corruptKeys.push(key);
