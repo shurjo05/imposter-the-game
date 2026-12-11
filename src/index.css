@@ -135,7 +135,8 @@ summary small { display: inline; padding-left: 6px; font-weight: 400; }
 .card-face small { color: #625469; }
 .card-face h2 { font-size: 32px; }
 .secret-word { font-size: clamp(26px,18cqi,48px); font-weight: 800; font-stretch: 75%; line-height: .95; letter-spacing: -.02em;
-  overflow-wrap: anywhere; hyphens: auto; text-wrap: balance; max-width: 100%; max-height: 76%; overflow-y: auto; }
+  overflow-wrap: anywhere; hyphens: auto; text-wrap: balance; max-width: 100%; max-height: 76%; overflow-y: auto; scrollbar-width: none; }
+.secret-word::-webkit-scrollbar { display: none; }
 .hold { user-select: none; touch-action: none; -webkit-touch-callout: none; }
 .reveal-progress { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; transform: rotate(-90deg); }
 .reveal-progress circle:first-child { opacity: .25; }
