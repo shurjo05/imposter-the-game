@@ -106,7 +106,8 @@ function loadOriginals(): Candidate[] {
   for (const f of readdirSync(dir).filter((n) => n.endsWith('.csv')).sort()) {
     const rows = parseCsv(readFileSync(join(dir, f), 'utf8'));
     rows.forEach((r, i) => {
-      const rec = r as Record<string, unknown>;
+      if (!r.ok) throw new Error(`${f} row ${i + 1}: ${r.detail}`);
+      const rec = r.record as Record<string, unknown>;
       const diff = String(rec['difficulty'] ?? '').trim().toLowerCase();
       out.push({
         wordA: String(rec['word_a'] ?? '').trim(),
