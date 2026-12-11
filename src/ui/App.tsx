@@ -4,7 +4,7 @@ import { AppService, inProgress } from '../app/appService';
 import { exitApp, onDeviceBack, setPrivacy } from '../app/platform';
 import { sessionSummary } from '../sessions';
 import { AppContext, useApp, type Route } from './context';
-import { Confirm, Icon, Primary, Screen } from './pieces';
+import { Confirm, countLabel, Icon, joinNames, Primary, Screen } from './pieces';
 import { NewSession, PastSessions, Players, Profile, SessionDetail } from './Competition';
 import { Game, Results } from './Game';
 import { Setup } from './Setup';
@@ -23,7 +23,7 @@ function Home() {
   return <main className="screen home"><header><div className="home-mark"><Icon name="deck" /></div><h1>Undercover</h1>
     <p>Pass the phone. Give a clue.<br />Find the odd word out.</p></header>
     {active ? <button className="session-strip" onClick={() => go({ page: 'session', id: active.sessionId })}>
-      <strong>{active.name}: {active.completedGames} {active.completedGames === 1 ? 'game' : 'games'} played{leaders.length ? ', ' + leaders.join(' and ') + (leaders.length === 1 ? ' leads' : ' share the lead') : ''}</strong>
+      <strong>{active.name}: {countLabel(active.completedGames, 'game')} played{leaders.length ? ', ' + joinNames(leaders) + (leaders.length === 1 ? ' leads' : ' share the lead') : ''}</strong>
       <span>Continue session <Icon name="next" /></span></button> :
       <button className="row link session-start" onClick={() => go({ page: 'newSession' })}><span><strong>Start session</strong><small>Keep score across games</small></span><Icon name="plus" /></button>}
     <nav aria-label="Game night" className="destinations">{destinations.map(d => <button className="row link" key={d.page} onClick={() => go({ page: d.page })}>

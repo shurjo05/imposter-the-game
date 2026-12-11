@@ -3,7 +3,7 @@ import { inProgress } from '../app/appService';
 import { DEFAULT_SCORING, defaultSessionName, leaderboard, playerStats, sessionSummary, type ScoringConfig } from '../sessions';
 import { useApp } from './context';
 import { outcome } from './Game';
-import { Confirm, date, Icon, NameForm, percent, Primary, Role, Screen } from './pieces';
+import { Confirm, countLabel, date, Icon, joinNames, NameForm, percent, Primary, Role, Screen } from './pieces';
 
 const factions = ['civilian', 'undercover', 'mrwhite'] as const;
 function Scoring({ value, change }: { value: ScoringConfig; change: (v: ScoringConfig) => void }) {
@@ -32,8 +32,8 @@ export function PastSessions() {
     {past.map(s => {
       const sum = sessionSummary(state.competitive,s.id)!;
       return <button className="row link" key={s.id} onClick={() => go({ page: 'session', id: s.id })}><span><strong>{s.name}</strong>
-        <small>{date(s.startedAt)} – {date(s.endedAt!)}</small><small>{sum.completedGames} games, {sum.participants} players</small>
-        {!!sum.topScorers.length && <small>Top score: {sum.topScorers.map(p => p.name).join(', ')}</small>}</span><Icon name="next" /></button>;
+        <small>{date(s.startedAt)} – {date(s.endedAt!)}</small><small>{countLabel(sum.completedGames, 'game')}, {countLabel(sum.participants, 'player')}</small>
+        {!!sum.topScorers.length && <small>Top score: {joinNames(sum.topScorers.map(p => p.name))}</small>}</span><Icon name="next" /></button>;
     })}</Screen>;
 }
 export function SessionDetail({ id }: { id: string }) {
@@ -57,7 +57,7 @@ export function SessionDetail({ id }: { id: string }) {
       });
     } else go({ page: 'setup', sessionId: id });
   }
-  return <Screen title={session.name} context={(archived ? date(session.startedAt) + ' – ' + date(session.endedAt!) : 'Active session') + ', ' + stats.completedGames + ' games completed'}
+  return <Screen title={session.name} context={(archived ? date(session.startedAt) + ' – ' + date(session.endedAt!) : 'Active session') + ', ' + countLabel(stats.completedGames, 'game') + ' completed'}
     actions={archived ? <Confirm label="Delete session" title="Delete this session?" confirm="Delete session" danger
       detail="Its scores and game records will be deleted. Your word history stays intact." action={async () => { await service.deleteSession(id); home(); }} /> :
       <><Primary onClick={nextGame}>{playing ? 'Resume game' : 'Start next game'}</Primary>
@@ -70,10 +70,10 @@ export function SessionDetail({ id }: { id: string }) {
         <td className="accent">{p.points}</td><td>{p.games}</td><td>{p.wins}</td><td>{percent(p.winRate)}</td></tr>)}</tbody></table>}</section>
     <section><h2>Game history</h2>{records.length ? records.map((r,i) => <button className="row link" key={r.gameId} onClick={() => go({ page: 'result', id: r.gameId })}>
       <span>Game {records.length - i}<small>{r.winner && r.winner !== 'draw' ? <Role faction={r.winner}>{outcome(r)}</Role> : outcome(r)}</small></span><Icon name="next" /></button>) : <p>No games recorded yet.</p>}</section>
-    <details><summary>Session scoring{session.scoringLocked && <small>Locked</small>}</summary>
+    <details><summary>Session scoring {session.scoringLocked && <small>Locked</small>}</summary>
       {!archived && !session.scoringLocked ? <><Scoring value={scoring} change={change} /><button className="outline" disabled={!Object.values(scoring).every(Number.isInteger)}
         onClick={() => run(async () => { await service.updateSessionScoring(id,scoring); notify('Session scoring saved.'); })}>Save scoring</button></> :
-        factions.map((f,i) => <div className="row" key={f}><Role faction={f} /><span>{[session.scoring.civilianWin,session.scoring.undercoverWin,session.scoring.mrWhiteWin][i]} points</span></div>)}</details>
+        factions.map((f,i) => <div className="row" key={f}><Role faction={f} /><span>{countLabel([session.scoring.civilianWin,session.scoring.undercoverWin,session.scoring.mrWhiteWin][i]!, 'point')}</span></div>)}</details>
     </Screen>;
 }
 export function Players() {
@@ -87,23 +87,24 @@ export function Players() {
     {active.length ? active.map(row) : <p>No players yet. Add the people at the table to get started.</p>}
     {!!archived.length && <details><summary>Archived players <small>{archived.length}</small></summary>{archived.map(row)}</details>}</Screen>;
 }
-export function Profile({ id }: { id: string }) {
-  const { state, service, go, notify } = useApp();
-  const data = state.competitive;
-  const p = data.profiles.find(p => p.id === id);
-  const [sessionOnly, setScope] = useState(false);
-  if (!p) return <Screen title="Player unavailable" />;
-  const stats = playerStats(data.records,id,sessionOnly && data.activeSessionId ? { sessionId: data.activeSessionId } : 'all',data.sessions);
-  return <Screen title={p.name} context={p.archived ? 'Archived player' : 'Player statistics'} actions={!p.archived &&
-    <Confirm label="Archive player" title={'Archive ' + p.name + '?'} detail="Their scores stay in history. They will be hidden from game setup." confirm="Archive player" danger
-      action={async () => { await service.archiveProfile(id); go({ page: 'players' }); }} />}>
-    {data.activeSessionId && <div className="chips"><button aria-pressed={!sessionOnly} onClick={() => setScope(false)}>All time</button>
-      <button aria-pressed={sessionOnly} onClick={() => setScope(true)}>Current session</button></div>}
+function StatsSection({ title, stats }: { title: string; stats: ReturnType<typeof playerStats> }) {
+  return <section><h2>{title}</h2>
     {!stats.games && <p>Play a scored game to start these stats.</p>}
     <dl>{Object.entries({ Points: stats.points, Games: stats.games, Wins: stats.wins, 'Win rate': percent(stats.winRate),
       'First eliminated': stats.timesEliminatedFirst, 'Current win streak': stats.currentStreak, 'Longest win streak': stats.longestStreak }).map(([k,v]) =>
       <div className="row" key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-    <section><h2>By faction</h2>{factions.map(f => <div className="row" key={f}><Role faction={f} /><small>{stats.byFaction[f].games} games, {stats.byFaction[f].wins} wins, {percent(stats.byFaction[f].winRate)}</small></div>)}</section>
+    <h3>By faction</h3>{factions.map(f => <div className="row" key={f}><Role faction={f} /><small>{countLabel(stats.byFaction[f].games, 'game')}, {countLabel(stats.byFaction[f].wins, 'win')}, {percent(stats.byFaction[f].winRate)}</small></div>)}</section>;
+}
+export function Profile({ id }: { id: string }) {
+  const { state, service, go, notify } = useApp();
+  const data = state.competitive;
+  const p = data.profiles.find(p => p.id === id);
+  if (!p) return <Screen title="Player unavailable" />;
+  return <Screen title={p.name} context={p.archived ? 'Archived player' : 'Player statistics'} actions={!p.archived &&
+    <Confirm label="Archive player" title={'Archive ' + p.name + '?'} detail="Their scores stay in history. They will be hidden from game setup." confirm="Archive player" danger
+      action={async () => { await service.archiveProfile(id); go({ page: 'players' }); }} />}>
+    {data.activeSessionId && <StatsSection title="This session" stats={playerStats(data.records, id, { sessionId: data.activeSessionId }, data.sessions)} />}
+    <StatsSection title="All time" stats={playerStats(data.records, id, 'all', data.sessions)} />
     {!p.archived && <details><summary>Rename player</summary><NameForm initial={p.name} label="Player name" button="Save" save={async name => {
       await service.renameProfile(id,name); notify('Player renamed.');
     }} /></details>}</Screen>;

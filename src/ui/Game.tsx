@@ -70,7 +70,7 @@ function PrivateCard({ name, progress, word, host, reveal, advance }: {
         onPointerUp={cancel} onPointerCancel={cancel} onLostPointerCapture={cancel} onBlur={cancel} onContextMenu={e => e.preventDefault()}
         onKeyDown={e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) begin(); } }}
         onKeyUp={e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); cancel(); } }}>
-        Hold to reveal <svg className="ring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle className="fill" cx="12" cy="12" r="9" pathLength="100" /></svg>
+        Hold to reveal <svg className="reveal-progress" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle className="fill" cx="12" cy="12" r="9" pathLength="100" /></svg>
         {holding && <span className="countdown">{(count / 10).toFixed(1)}s</span>}</button>}
       {host ? <button className="text-button" onClick={() => run(advance)}>Return to guess</button> : !visible && <Abandon />}</footer></main>;
 }

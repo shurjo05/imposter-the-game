@@ -9,11 +9,11 @@ import { DocumentStore } from '../../src/storage/store';
 import { createEmptyBank } from '../../src/words/bank';
 
 const clock = () => '2026-12-11T18:00:00.000Z';
-async function table(seed = 12) {
+async function table(seed = 12, bank = bundledBank) {
   const adapter = new MemoryAdapter();
   const store = new DocumentStore(adapter);
   const app = new AppService(store,seededRng(seed),clock);
-  await app.init();
+  await app.init(bank);
   const ids = await Promise.all(['Priya','Ava','Jules','Dara','Oli'].map(n => app.addProfile(n)));
   const setup = { profileIds: ids, settings: DEFAULT_GAME_SETTINGS, filters: app.getSnapshot().settings.filters, sessionId: null };
   return { app, store, adapter, setup, reopen: () => new AppService(store,seededRng(seed),clock) };
@@ -169,6 +169,35 @@ describe('the offline table', () => {
     expect(next.getSnapshot().wordbank.pairs).toHaveLength(3);
     expect(next.getSnapshot().wordbank.libraries.some(l => l.id === report.libraryId)).toBe(true);
     expect(next.getSnapshot().history.events[0]?.pairId).toBe(first.id);
+  });
+  it('persists normalized topic switches across reloads and supports turning them back on', async () => {
+    const { app, reopen } = await table();
+    await app.setTopicEnabled('masjv', 'Food & drinks', false);
+    const next = reopen();
+    await next.init();
+    expect(next.getSnapshot().settings.filters.excludedTopics).toEqual({ masjv: ['food-and-drinks'] });
+    await next.setTopicEnabled('masjv', 'food-and-drinks', true);
+    expect(next.getSnapshot().settings.filters.excludedTopics).toEqual({});
+  });
+  it('deals every eligible pair while excluding a topic only in the chosen library', async () => {
+    const [first, second] = bundledBank.libraries;
+    const pairs = bundledBank.pairs.slice(0, 4).map((pair, i) => ({
+      ...pair, libraryId: i < 2 ? first!.id : second!.id, category: i === 1 ? 'Music' : 'Places',
+    }));
+    const { app, setup } = await table(32, { ...bundledBank, pairs });
+    await app.setLibraryEnabled(second!.id, true);
+    await app.setTopicEnabled(first!.id, 'places', false);
+    const filters = app.getSnapshot().settings.filters;
+    const dealt = [];
+    for (let i = 0; i < pairs.length - 1; i++) {
+      const result = await app.startGame({ ...setup, filters });
+      if (!result.ok) throw new Error(result.reason);
+      dealt.push(result.game.pair.pairId);
+      await app.gameAction({ type: 'reveal_show' });
+      await app.gameAction({ type: 'abandon' });
+    }
+    expect(dealt.sort()).toEqual(pairs.slice(1).map(p => p.id).sort());
+    await expect(app.startGame({ ...setup, filters })).resolves.toMatchObject({ ok: false, reason: 'exhausted' });
   });
   it('returns actionable selection failures', async () => {
     const { app, setup } = await table();

@@ -3,7 +3,8 @@ import { validateSetup } from '../core/game';
 import { ADULT_CATEGORY_KEY } from '../selection';
 import { DIFFICULTIES } from '../words/types';
 import { useApp, type Failure } from './context';
-import { GameOptions, NameForm, Primary, Provenance, Screen, Toggle, toggleItem } from './pieces';
+import { LibraryTopics } from './LibraryTopics';
+import { GameOptions, joinNames, NameForm, Primary, Provenance, Screen, Toggle, toggleItem } from './pieces';
 
 const messages: Record<Failure,string> = {
   no_libraries: 'Turn on a word library to deal a pair.',
@@ -17,7 +18,8 @@ export function Setup({ failure, sessionId }: { failure?: Failure; sessionId?: s
   const profiles = competitive.profiles.filter(p => !p.archived);
   const [ids, setIds] = useState(competitive.lastRoster.filter(id => profiles.some(p => p.id === id)));
   const [game, setGame] = useState(settings.game);
-  const [filters, setFilters] = useState(settings.filters);
+  const [draft, setFilters] = useState(settings.filters);
+  const filters = { ...draft, excludedTopics: settings.filters.excludedTopics };
   const [session, setSession] = useState(sessionId === undefined ? active?.id ?? null : sessionId);
   const [reason, setReason] = useState(failure);
   const stats = service.stats();
@@ -42,18 +44,19 @@ export function Setup({ failure, sessionId }: { failure?: Failure; sessionId?: s
     {errors.length > 0 && <p className="notice" aria-live="polite">{errors.join(' ')}</p>}</section>
     <section><h2>Word libraries</h2>{state.wordbank.libraries.map(l => {
       const counts = stats.libraries.find(c => c.libraryId === l.id)!;
-      return <Toggle key={l.id} label={<>{l.name}<Provenance value={l.provenance} /></>} hint={counts.unplayed + ' unplayed of ' + counts.total}
-        value={filters.libraryIds.includes(l.id)} onChange={() => setFilters({ ...filters, libraryIds: toggleItem(filters.libraryIds,l.id) })} />;
+      return <div key={l.id}><Toggle label={<>{l.name}<Provenance value={l.provenance} /></>} hint={counts.unplayed + ' unplayed of ' + counts.total}
+        value={filters.libraryIds.includes(l.id)} onChange={() => setFilters({ ...filters, libraryIds: toggleItem(filters.libraryIds,l.id) })} />
+        <LibraryTopics counts={counts} /></div>;
     })}{!filters.libraryIds.length && <p className="notice">{messages.no_libraries}</p>}</section>
     <details><summary>Categories <small>{filters.categories.length || 'All'}</small></summary>
       <div className="chips"><button aria-pressed={!filters.categories.length} onClick={() => setFilters({ ...filters, categories: [] })}>All categories</button>
       {stats.categories.filter(c => c.key !== ADULT_CATEGORY_KEY || filters.includeAdult).map(c => {
-        const available = stats.libraries.filter(l => filters.libraryIds.includes(l.libraryId)).reduce((n,l) => n + (l.categories.find(cat => cat.key === c.key)?.unplayed ?? 0),0);
+        const available = stats.libraries.filter(l => filters.libraryIds.includes(l.libraryId) && !filters.excludedTopics?.[l.libraryId]?.includes(c.key)).reduce((n,l) => n + (l.categories.find(cat => cat.key === c.key)?.unplayed ?? 0),0);
         return <button key={c.key} aria-pressed={filters.categories.includes(c.key)} onClick={() => setFilters({ ...filters, categories: toggleItem(filters.categories,c.key) })}>{c.label} ({available})</button>;
       })}</div></details>
     <Toggle label="Include adult humor" value={filters.includeAdult} onChange={includeAdult => setFilters({ ...filters, includeAdult,
       categories: includeAdult ? filters.categories : filters.categories.filter(c => c !== ADULT_CATEGORY_KEY) })} />
-    <details><summary>Difficulty <small>{filters.difficulties.length === 4 ? 'All' : filters.difficulties.join(', ') || 'All'}</small></summary>
+    <details><summary>Difficulty <small>{filters.difficulties.length === 4 ? 'All' : joinNames(filters.difficulties) || 'All'}</small></summary>
       <div className="chips">{DIFFICULTIES.map(d => <button key={d} aria-pressed={filters.difficulties.includes(d)} onClick={() => {
         const difficulties = toggleItem(filters.difficulties,d);
         setFilters({ ...filters, difficulties: difficulties.length ? difficulties : [...DIFFICULTIES] });

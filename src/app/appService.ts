@@ -13,6 +13,7 @@ import type { AppSettings } from '../settings/types';
 import type { DocumentStore } from '../storage/store';
 import { StorageCorruptionError, type DocumentKey } from '../storage/types';
 import { createEmptyBank, mergeBundled, removeLibrary } from '../words/bank';
+import { normalizeCategory } from '../words/normalize';
 import type { WordBank } from '../words/types';
 import { bankSchema, competitiveSchema, defaultSettings, gameSchema, historySchema, migrate, settingsSchema } from './documents';
 import { bundledBank } from './bundled';
@@ -270,6 +271,20 @@ export class AppService {
       return this.save('settings', { ...settings, filters: { ...settings.filters, libraryIds: [...ids] } });
     });
   }
+  setTopicEnabled(libraryId: string, categoryKey: string, enabled: boolean) {
+    return this.enqueue(() => {
+      const { settings, wordbank } = this.state;
+      if (!wordbank.libraries.some(l => l.id === libraryId)) throw new Error('Unknown library.');
+      const excludedTopics = { ...settings.filters.excludedTopics };
+      const off = new Set(excludedTopics[libraryId]);
+      const key = normalizeCategory(categoryKey);
+      if (enabled) off.delete(key);
+      else off.add(key);
+      if (off.size) excludedTopics[libraryId] = [...off];
+      else delete excludedTopics[libraryId];
+      return this.save('settings', { ...settings, filters: { ...settings.filters, excludedTopics } });
+    });
+  }
   renameLibrary(id: string, name: string) {
     return this.enqueue(() => {
       const bank = this.state.wordbank;
@@ -282,7 +297,9 @@ export class AppService {
     return this.enqueue(async () => {
       const next = removeLibrary(this.state.wordbank, id);
       const settings = this.state.settings;
-      await this.save('settings', { ...settings, filters: { ...settings.filters, libraryIds: settings.filters.libraryIds.filter(l => l !== id) } });
+      const excludedTopics = { ...settings.filters.excludedTopics };
+      delete excludedTopics[id];
+      await this.save('settings', { ...settings, filters: { ...settings.filters, excludedTopics, libraryIds: settings.filters.libraryIds.filter(l => l !== id) } });
       await this.save('wordbank', next);
     });
   }

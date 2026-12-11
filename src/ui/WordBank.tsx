@@ -2,7 +2,8 @@ import { useState } from 'react';
 import type { AppService, Format } from '../app/appService';
 import { pickFile, saveExport } from '../app/platform';
 import { useApp } from './context';
-import { Confirm, NameForm, Provenance, Screen, Toggle, toggleItem } from './pieces';
+import { LibraryTopics } from './LibraryTopics';
+import { Confirm, countLabel, joinNames, NameForm, Provenance, Screen, Toggle, toggleItem } from './pieces';
 
 type Report = Awaited<ReturnType<AppService['importFile']>>;
 function ImportReport({ report }: { report: Report }) {
@@ -34,18 +35,19 @@ export function WordBank() {
       await saveExport(file.fileName,file.text,format === 'csv' ? 'text/csv' : 'application/json');
     });
   }
-  return <Screen title="Word bank" context={stats.total + ' pairs, ' + stats.played + ' played, ' + stats.unplayed + ' unplayed'}
+  return <Screen title="Word bank" context={countLabel(stats.total, 'pair') + ', ' + stats.played + ' played, ' + stats.unplayed + ' unplayed'}
     actions={<div className="button-pair"><button className="primary" onClick={() => importFile('csv')}>Import CSV</button><button className="outline" onClick={() => importFile('json')}>Import JSON</button></div>}>
     {report && <ImportReport key={report.fileName + report.bankSizeAfter + report.accepted} report={report} />}
     <section><h2>Libraries</h2>{libs.map(l => {
       const counts = stats.libraries.find(c => c.libraryId === l.id)!;
-      return <div key={l.id}><Toggle label={<>{l.name}<Provenance value={l.provenance} /></>} hint={counts.total + ' pairs, ' + counts.played + ' played, ' + counts.unplayed + ' unplayed'}
+      return <div key={l.id}><Toggle label={<>{l.name}<Provenance value={l.provenance} /></>} hint={countLabel(counts.total, 'pair') + ', ' + counts.played + ' played, ' + counts.unplayed + ' unplayed'}
         value={state.settings.filters.libraryIds.includes(l.id)} onChange={v => run(() => service.setLibraryEnabled(l.id,v))} />
+        <LibraryTopics counts={counts} />
         {!l.bundled && <details><summary>Manage {l.name}</summary><NameForm label="Library name" initial={l.name} button="Rename" save={name => service.renameLibrary(l.id,name)} />
           <Confirm label="Remove library" title={'Remove ' + l.name + '?'} detail="This removes its pairs from your bank. Played pairs stay in word history." confirm="Remove library" danger
             action={async () => { await service.removeImportedLibrary(l.id); if (exportId === l.id) setExportId(''); }} /></details>}</div>;
     })}</section>
-    <details><summary>Category counts</summary>{stats.categories.map(c => <div className="row" key={c.key}><span>{c.label}<small>{c.total} pairs, {c.played} played, {c.unplayed} unplayed</small></span></div>)}</details>
+    <details><summary>Category counts</summary>{stats.categories.map(c => <div className="row" key={c.key}><span>{c.label}<small>{countLabel(c.total, 'pair')}, {c.played} played, {c.unplayed} unplayed</small></span></div>)}</details>
     <details><summary>Export pairs</summary><label>Library<select value={exportId} onChange={e => setExportId(e.target.value)}><option value="">All libraries</option>
     {libs.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</select></label>
     <div className="button-pair"><button className="outline" onClick={() => download('csv')}>Export CSV</button><button className="outline" onClick={() => download('json')}>Export JSON</button></div></details>
@@ -54,7 +56,7 @@ export function WordBank() {
       {!all && <div className="chips">{stats.categories.map(c => <button key={c.key} aria-pressed={categories.includes(c.key)}
         onClick={() => setCategories(toggleItem(categories,c.key))}>{c.label}</button>)}</div>}
       {all || categories.length ? <Confirm label="Reset history" title="Make played pairs available again?" confirm="Reset history" danger
-        detail={('Reset ' + (all ? 'all word history' : categories.join(', ')) + '. Your sessions and scores stay intact.')}
+        detail={('Reset ' + (all ? 'all word history' : joinNames(stats.categories.filter(c => categories.includes(c.key)).map(c => c.label))) + '. Your sessions and scores stay intact.')}
         action={async () => { await service.resetHistory(all ? 'all' : { categories }); notify('Word history reset.'); }} /> : <small>Choose at least one category.</small>}</details>
   </Screen>;
 }

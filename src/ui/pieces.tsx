@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import type { Faction, GameSettings } from '../core/game';
 import type { LibraryProvenance } from '../words/types';
 import { useApp } from './context';
@@ -28,9 +28,20 @@ export function Screen({ title, children, actions, back = true, context }: {
   title: ReactNode; children?: ReactNode; actions?: ReactNode; back?: boolean; context?: ReactNode;
 }) {
   const app = useApp();
-  return <main className="screen">{back && <nav><button className="back" onClick={app.back}><Icon name="back" />Back</button></nav>}
+  const footer = useRef<HTMLElement>(null);
+  const hasActions = Boolean(actions);
+  useLayoutEffect(() => {
+    const bar = footer.current;
+    if (!bar) return;
+    const reserveSpace = () => bar.parentElement?.style.setProperty('--actions-height', bar.offsetHeight + 'px');
+    reserveSpace();
+    const observer = new ResizeObserver(reserveSpace);
+    observer.observe(bar, { box: 'border-box' });
+    return () => observer.disconnect();
+  }, [hasActions]);
+  return <main className={hasActions ? 'screen with-actions' : 'screen'}>{back && <nav><button className="back" onClick={app.back}><Icon name="back" />Back</button></nav>}
     <header><h1>{title}</h1>{context && <p className="secondary">{context}</p>}</header>
-    <div className="body">{children}</div>{actions && <footer className="actions">{actions}</footer>}</main>;
+    <div className="body">{children}</div>{actions && <footer ref={footer} className="actions">{actions}</footer>}</main>;
 }
 export function Primary({ children, onClick, disabled }: { children: ReactNode; onClick: () => void; disabled?: boolean }) {
   const { busy } = useApp();
@@ -76,6 +87,13 @@ export function GameOptions({ value, change }: { value: GameSettings; change: (v
     <Stepper label={<Role faction="mrwhite" />} name="Mr. White count" value={value.mrWhiteCount} change={n => change({ ...value, mrWhiteCount: n })} />
     <Toggle label="Reveal eliminated faction" value={value.revealEliminatedFaction} onChange={v => change({ ...value, revealEliminatedFaction: v })} />
     <Toggle label="Random starting player" value={value.randomStartingPlayer} onChange={v => change({ ...value, randomStartingPlayer: v })} /></>;
+}
+export function joinNames(names: readonly string[]) {
+  if (names.length < 2) return names.join('');
+  return names.slice(0, -1).join(', ') + ' and ' + names.at(-1);
+}
+export function countLabel(count: number, noun: string) {
+  return count + ' ' + noun + (Math.abs(count) === 1 ? '' : 's');
 }
 export function toggleItem<T>(items: T[], item: T) {
   return items.includes(item) ? items.filter(x => x !== item) : [...items, item];

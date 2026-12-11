@@ -45,6 +45,9 @@ small { display: block; }
 .danger { color: var(--danger); }
 .screen { margin: 0 auto; max-width: 480px; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
   padding: max(22px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left)); }
+.screen.with-actions { padding-bottom: var(--actions-height); }
+.with-actions > .actions { position: fixed; inset-inline: 0; max-width: inherit; margin-inline: auto;
+  padding-inline: inherit; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
 .screen header { margin: 14px 0 24px; }
 .screen header p { margin-bottom: 0; }
 .body { flex: 1; min-width: 0; padding-bottom: 20px; }
@@ -117,7 +120,7 @@ summary small { display: inline; padding-left: 6px; font-weight: 400; }
 .pass-name { font-weight: 700; font-stretch: 80%; font-size: 40px; }
 .card-space { perspective: 1100px; flex: 1; display: grid; place-items: center; padding: 18px 0; min-height: 170px; }
 .secret-card { position: relative; width: min(76%,280px,42vh); aspect-ratio: 5 / 7; transform-style: preserve-3d; transition: transform 320ms ease;
-  border-radius: 28px; box-shadow: 0 18px 32px #0c071c55; }
+  user-select: none; -webkit-user-select: none; caret-color: transparent; border-radius: 28px; box-shadow: 0 18px 32px #0c071c55; }
 .secret-card.turned { transform: rotateY(180deg); }
 .secret-card.snap { transition: none; }
 .card-back, .card-face { position: absolute; inset: 0; border-radius: inherit; backface-visibility: hidden; overflow: hidden; }
@@ -128,15 +131,15 @@ summary small { display: inline; padding-left: 6px; font-weight: 400; }
   background: var(--color-felt-raised); display: grid; place-items: center; }
 .card-diamond::after { content: ''; width: 12px; height: 12px; background: #a38bb0; }
 .card-face { transform: rotateY(180deg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px;
-  background: var(--color-paper); color: var(--color-night); padding: 16px; text-align: center; }
+  background: var(--color-paper); color: var(--color-night); padding: 16px 24px; text-align: center; container-type: inline-size; }
 .card-face small { color: #625469; }
 .card-face h2 { font-size: 32px; }
-.secret-word { font-size: clamp(44px,14vw,72px); font-weight: 800; font-stretch: 75%; line-height: .95; letter-spacing: -.02em;
-  text-wrap: balance; max-width: 100%; max-height: 76%; overflow-y: auto; }
+.secret-word { font-size: clamp(26px,18cqi,48px); font-weight: 800; font-stretch: 75%; line-height: .95; letter-spacing: -.02em;
+  overflow-wrap: anywhere; hyphens: auto; text-wrap: balance; max-width: 100%; max-height: 76%; overflow-y: auto; }
 .hold { user-select: none; touch-action: none; -webkit-touch-callout: none; }
-.ring { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; transform: rotate(-90deg); }
-.ring circle:first-child { opacity: .25; }
-.ring .fill { stroke-dasharray: 100; stroke-dashoffset: 100; }
+.reveal-progress { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; transform: rotate(-90deg); }
+.reveal-progress circle:first-child { opacity: .25; }
+.reveal-progress .fill { stroke-dasharray: 100; stroke-dashoffset: 100; }
 .holding .fill { stroke-dashoffset: 0; transition: stroke-dashoffset 600ms linear; }
 .countdown { display: none; }
 .pair-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
@@ -168,5 +171,5 @@ dialog[open] { animation: sheet-up 200ms ease-out; }
 @keyframes sheet-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .ring { display: none; } .countdown { display: inline; }
+  .reveal-progress { display: none; } .countdown { display: inline; }
 }

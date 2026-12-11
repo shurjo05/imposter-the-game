@@ -18,7 +18,8 @@ const gameSettings = z.object({
   undercoverCount: int.nonnegative(), mrWhiteCount: int.nonnegative(),
   revealEliminatedFaction: bool, randomStartingPlayer: bool,
 });
-const selectionFilters = z.object({ libraryIds: strings, categories: strings, difficulties: difficulty.array(), includeAdult: bool });
+const selectionFilters = z.object({ libraryIds: strings, categories: strings, difficulties: difficulty.array(), includeAdult: bool,
+  excludedTopics: z.record(str, strings).default({}) });
 export const settingsSchema = z.object({
   schemaVersion, theme: z.enum(['dark', 'light']), game: gameSettings, filters: selectionFilters,
   selection: z.object({ wordCooldownGames: int.min(0).max(200), conceptWindowGames: int.nonnegative(),
@@ -26,7 +27,7 @@ export const settingsSchema = z.object({
 });
 export function defaultSettings(): AppSettings {
   return { schemaVersion: 1, theme: 'dark', game: { ...DEFAULT_GAME_SETTINGS }, selection: { ...DEFAULT_SELECTION_CONFIG },
-    filters: { libraryIds: ['masjv'], categories: [], difficulties: [...DIFFICULTIES], includeAdult: false } };
+    filters: { libraryIds: ['masjv'], categories: [], difficulties: [...DIFFICULTIES], includeAdult: false, excludedTopics: {} } };
 }
 export const bankSchema = z.object({
   schemaVersion, normalizationVersion: int, idAliases: z.record(str, str),
