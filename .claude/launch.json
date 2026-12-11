@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ui-worker-preview",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "C:/Users/Shurjo Mukerjee/.tokenmaxxing/worktrees/imposter-the-game/20261211-161748-goal-build-the-app-layer", "--port", "5180", "--strictPort"],
+      "port": 5180
+    },
+    {
+      "name": "dev",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "--port", "5173", "--strictPort"],
+      "port": 5173
+    }
+  ]
+}

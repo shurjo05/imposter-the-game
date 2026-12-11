@@ -25,3 +25,6 @@ keystore.properties
 
 # Dev-only raw downloads
 data/raw/
+
+# UI review screenshots
+design-review/
