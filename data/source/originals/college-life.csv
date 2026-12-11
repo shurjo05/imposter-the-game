@@ -1,0 +1,121 @@
+word_a,word_b,category,difficulty,concept_tags
+Lecture,Lab,College life,easy,class-time
+Quiz,Essay,College life,easy,class-time
+Professor,Student,College life,easy,class-time
+Textbook,Laptop,College life,easy,class-time
+Whiteboard,Projector,College life,easy,class-time
+Backpack,Lab coat,College life,easy,class-time
+Bunk bed,Futon,College life,easy,dorm-living
+Shower caddy,Laundry bag,College life,easy,dorm-living
+Mini fridge,Microwave,College life,easy,dorm-living
+Dorm key,Meal card,College life,easy,dorm-living
+Loft bed,Air mattress,College life,easy,dorm-living
+Desk fan,Space heater,College life,easy,dorm-living
+Dining hall,Food truck,College life,easy,campus-food
+Instant noodles,Frozen pizza,College life,easy,campus-food
+Coffee cart,Vending machine,College life,easy,campus-food
+Meal swipe,Cash,College life,easy,campus-food
+Cereal bar,Salad bar,College life,easy,campus-food
+Brunch,Midnight snack,College life,easy,campus-food
+Orientation,Commencement,College life,easy,campus-events
+Career fair,Pep rally,College life,easy,campus-events
+Club fair,Talent show,College life,easy,campus-events
+Game day,Move-in day,College life,easy,campus-events
+Spring break,Finals week,College life,easy,campus-events
+Open mic,Guest lecture,College life,easy,campus-events
+Freshman,Senior,College life,easy,student-roles
+Roommate,Lab partner,College life,easy,student-roles
+Dean,Resident assistant,College life,easy,student-roles
+Tutor,Coach,College life,easy,student-roles
+Tour guide,Security guard,College life,easy,student-roles
+Mascot,Valedictorian,College life,easy,student-roles
+Campus shuttle,Bike share,College life,easy,getting-around
+Parking pass,Bus pass,College life,easy,getting-around
+Elevator,Fire escape,College life,easy,getting-around
+Quad,Library stacks,College life,easy,getting-around
+Dorm hallway,Running track,College life,easy,getting-around
+Bike rack,Parking lot,College life,easy,getting-around
+Flashcards,Practice test,College life,medium,studying
+Study guide,Answer key,College life,medium,studying
+Study group,Office hours,College life,medium,studying
+Highlighting,Annotating,College life,medium,studying
+Cramming,Review session,College life,medium,studying
+Lecture recording,Class notes,College life,medium,studying
+Problem set,Lab report,College life,medium,coursework
+Group project,Partner presentation,College life,medium,coursework
+Final exam,Midterm,College life,medium,coursework
+Pop quiz,Attendance check,College life,medium,coursework
+Research paper,Literature review,College life,medium,coursework
+Lab notebook,Sketchbook,College life,medium,coursework
+Morning class,Night class,College life,medium,schedules
+Registration,Add-drop week,College life,medium,schedules
+Reading day,Study break,College life,medium,schedules
+Academic calendar,Class schedule,College life,medium,schedules
+Free period,Canceled class,College life,medium,schedules
+Gap year,Study abroad,College life,medium,schedules
+Teaching assistant,Peer tutor,College life,medium,academic-roles
+Lecturer,Guest speaker,College life,medium,academic-roles
+Academic advisor,Career counselor,College life,medium,academic-roles
+Department chair,College dean,College life,medium,academic-roles
+Lab assistant,Research intern,College life,medium,academic-roles
+Student rep,Club president,College life,medium,academic-roles
+Single room,Studio apartment,College life,medium,campus-housing
+Suite mates,Floor mates,College life,medium,campus-housing
+Communal shower,Locker room shower,College life,medium,campus-housing
+Residence hall,Fraternity house,College life,medium,campus-housing
+Room inspection,Fire drill,College life,medium,campus-housing
+Housing lottery,Course lottery,College life,medium,campus-housing
+Scholarship,Grant,College life,medium,paying-for-school
+Tuition,Student fees,College life,medium,paying-for-school
+Work-study,Part-time job,College life,medium,paying-for-school
+Textbook rental,Used textbook,College life,medium,paying-for-school
+Meal plan,Grocery budget,College life,medium,paying-for-school
+Student loan,Payment plan,College life,medium,paying-for-school
+Intramural team,Club team,College life,medium,student-groups
+Student senate,Debate club,College life,medium,student-groups
+Rush week,Club recruitment,College life,medium,student-groups
+Campus radio,Student newspaper,College life,medium,student-groups
+Dance team,Cheer squad,College life,medium,student-groups
+Honor society,Academic club,College life,medium,student-groups
+Personal statement,Cover letter,College life,medium,applications
+Transcript,Résumé,College life,medium,applications
+Recommendation letter,Reference call,College life,medium,applications
+Campus tour,Admitted students day,College life,medium,applications
+Internship,Fellowship,College life,medium,applications
+Job interview,Admissions interview,College life,medium,applications
+Quiet hours,Visiting hours,College life,medium,dorm-routines
+Roommate agreement,Chore chart,College life,medium,dorm-routines
+Laundry day,Cleaning day,College life,medium,dorm-routines
+Takeout leftovers,Meal prep,College life,medium,dorm-routines
+Common room,Study lounge,College life,medium,dorm-routines
+Care package,Mailroom pickup,College life,medium,dorm-routines
+Extra credit,Grade curve,College life,hard,grades
+Incomplete,Extension,College life,hard,grades
+Pass-fail,Audit,College life,hard,grades
+Class rank,GPA,College life,hard,grades
+Rubric,Grading scale,College life,hard,grades
+Participation grade,Attendance grade,College life,hard,grades
+Waitlist,Standby seat,College life,hard,enrollment
+Prerequisite,Placement test,College life,hard,enrollment
+Major,Concentration,College life,hard,enrollment
+Minor,Certificate,College life,hard,enrollment
+Elective,Optional seminar,College life,hard,enrollment
+Double major,Dual degree,College life,hard,enrollment
+Outline,Rough draft,College life,hard,student-work
+Citation,Footnote,College life,hard,student-work
+Bibliography,Reading list,College life,hard,student-work
+Abstract,Executive summary,College life,hard,student-work
+Thesis statement,Research question,College life,hard,student-work
+Peer review,Instructor feedback,College life,hard,student-work
+Convocation,Commencement,College life,hard,campus-customs
+Homecoming,Alumni weekend,College life,hard,campus-customs
+Graduation stole,Honor cord,College life,hard,campus-customs
+Senior night,Senior send-off,College life,hard,campus-customs
+Class gift,Alumni donation,College life,hard,campus-customs
+Class ring,Graduation keepsake,College life,hard,campus-customs
+Comparing notes,Sharing a study guide,College life,hard,studying-together
+Group chat,Class forum,College life,hard,studying-together
+Group leader,Presenter,College life,hard,studying-together
+Library regular,Study buddy,College life,hard,studying-together
+Study streak,Attendance streak,College life,hard,studying-together
+Open-book exam,Take-home exam,College life,hard,studying-together

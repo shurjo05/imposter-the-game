@@ -1,0 +1,121 @@
+word_a,word_b,category,difficulty,concept_tags
+Beach,Desert,Places,easy,landscapes
+Mountain,Volcano,Places,easy,landscapes
+Cave,Tunnel,Places,easy,landscapes
+Forest,Orchard,Places,easy,landscapes
+River,Ocean,Places,easy,landscapes
+Island,Peninsula,Places,easy,landscapes
+Library,Bookstore,Places,easy,town-stops
+Bank,Post office,Places,easy,town-stops
+Hospital,Pharmacy,Places,easy,town-stops
+Fire station,Police station,Places,easy,town-stops
+Bakery,Butcher shop,Places,easy,town-stops
+Church,Castle,Places,easy,town-stops
+Airport,Train station,Places,easy,travel-stops
+Hotel,Campground,Places,easy,travel-stops
+Parking garage,Gas station,Places,easy,travel-stops
+Harbor,Runway,Places,easy,travel-stops
+Motel,Hostel,Places,easy,travel-stops
+Bus stop,Subway station,Places,easy,travel-stops
+Zoo,Aquarium,Places,easy,big-attractions
+Water park,Ski resort,Places,easy,big-attractions
+Museum,Planetarium,Places,easy,big-attractions
+Movie theater,Stadium,Places,easy,big-attractions
+Botanical garden,Art gallery,Places,easy,big-attractions
+Circus,County fair,Places,easy,big-attractions
+Attic,Basement,Places,easy,home-spaces
+Porch,Balcony,Places,easy,home-spaces
+Kitchen,Dining room,Places,easy,home-spaces
+Garage,Shed,Places,easy,home-spaces
+Pantry,Closet,Places,easy,home-spaces
+Bathtub,Swimming pool,Places,easy,home-spaces
+Playground,Skate park,Places,easy,outdoor-spots
+Farm,Ranch,Places,easy,outdoor-spots
+Lighthouse,Watchtower,Places,easy,outdoor-spots
+Cemetery,Memorial garden,Places,easy,outdoor-spots
+Waterfall,Fountain,Places,easy,outdoor-spots
+Water tower,Windmill,Places,easy,outdoor-spots
+Alley,Side street,Places,medium,city-blocks
+Boulevard,Promenade,Places,medium,city-blocks
+Overpass,Underpass,Places,medium,city-blocks
+Crosswalk,Footbridge,Places,medium,city-blocks
+Roundabout,Intersection,Places,medium,city-blocks
+Median,Sidewalk,Places,medium,city-blocks
+Hotel,Airbnb,Places,medium,hotel-stays
+Resort,Retreat center,Places,medium,hotel-stays
+Lobby,Lounge,Places,medium,hotel-stays
+Penthouse,Presidential suite,Places,medium,hotel-stays
+Courtyard,Terrace,Places,medium,hotel-stays
+Dining hall,Buffet restaurant,Places,medium,hotel-stays
+Flea market,Thrift store,Places,medium,shopping-stops
+Outlet mall,Shopping plaza,Places,medium,shopping-stops
+Department store,Supermarket,Places,medium,shopping-stops
+Food court,Food hall,Places,medium,shopping-stops
+Corner store,Truck stop,Places,medium,shopping-stops
+Florist,Garden center,Places,medium,shopping-stops
+Bay,Lagoon,Places,medium,nature-trips
+Gorge,Valley,Places,medium,nature-trips
+Marsh,Swamp,Places,medium,nature-trips
+Prairie,Meadow,Places,medium,nature-trips
+Dune,Cliff,Places,medium,nature-trips
+Glacier,Iceberg,Places,medium,nature-trips
+Lecture hall,Auditorium,Places,medium,on-campus
+Quad,Football field,Places,medium,on-campus
+Dormitory,Apartment complex,Places,medium,on-campus
+Fieldhouse,Gymnasium,Places,medium,on-campus
+Study lounge,Reading room,Places,medium,on-campus
+Student union,Community center,Places,medium,on-campus
+Comedy club,Jazz club,Places,medium,entertainment-venues
+Amphitheater,Opera house,Places,medium,entertainment-venues
+Bowling alley,Arcade,Places,medium,entertainment-venues
+Dance studio,Rehearsal room,Places,medium,entertainment-venues
+Concert hall,Recording studio,Places,medium,entertainment-venues
+Drive-in theater,Outdoor cinema,Places,medium,entertainment-venues
+Rest area,Scenic overlook,Places,medium,on-the-road
+Toll plaza,Border crossing,Places,medium,on-the-road
+Baggage claim,Check-in counter,Places,medium,on-the-road
+Ferry terminal,Cruise terminal,Places,medium,on-the-road
+Bike lane,Bike trail,Places,medium,on-the-road
+Motel room,RV,Places,medium,on-the-road
+Warehouse,Factory,Places,medium,workplaces
+Newsroom,Press room,Places,medium,workplaces
+Salon,Barbershop,Places,medium,workplaces
+Laboratory,Classroom,Places,medium,workplaces
+Courthouse,City hall,Places,medium,workplaces
+Greenhouse,Plant nursery,Places,medium,workplaces
+Las Vegas,Atlantic City,Places,medium,destination-cities
+New York,Chicago,Places,medium,destination-cities
+Mumbai,Los Angeles,Places,medium,destination-cities
+Venice,Amsterdam,Places,medium,destination-cities
+Boston,Philadelphia,Places,medium,destination-cities
+Honolulu,Miami Beach,Places,medium,destination-cities
+Deck,Patio,Places,hard,around-the-house
+Den,Family room,Places,hard,around-the-house
+Foyer,Mudroom,Places,hard,around-the-house
+Guest room,Spare room,Places,hard,around-the-house
+Carport,Driveway,Places,hard,around-the-house
+Sunroom,Screened porch,Places,hard,around-the-house
+Pier,Boardwalk,Places,hard,along-the-water
+Dock,Marina,Places,hard,along-the-water
+Cove,Inlet,Places,hard,along-the-water
+Canal,Channel,Places,hard,along-the-water
+Reservoir,Lake,Places,hard,along-the-water
+Beachfront,Waterfront,Places,hard,along-the-water
+Plaza,Town square,Places,hard,public-spaces
+Commons,Public park,Places,hard,public-spaces
+Trailhead,Park entrance,Places,hard,public-spaces
+Lookout,Observation deck,Places,hard,public-spaces
+Concourse,Terminal,Places,hard,public-spaces
+Gateway,Archway,Places,hard,public-spaces
+Banquet hall,Ballroom,Places,hard,event-spaces
+Arena,Stadium,Places,hard,event-spaces
+Backstage,Green room,Places,hard,event-spaces
+Box office,Will call,Places,hard,event-spaces
+Press box,Commentary booth,Places,hard,event-spaces
+Theater balcony,Mezzanine,Places,hard,event-spaces
+Bed and breakfast,Guesthouse,Places,hard,where-you-stay
+Cabin,Cottage,Places,hard,where-you-stay
+Vacation rental,Timeshare,Places,hard,where-you-stay
+Studio apartment,Loft,Places,hard,where-you-stay
+Duplex,Townhouse,Places,hard,where-you-stay
+Suite,Connecting rooms,Places,hard,where-you-stay

@@ -1,0 +1,121 @@
+word_a,word_b,category,difficulty,concept_tags
+Barbie,Hello Kitty,Pop culture,easy,famous-icons
+Mickey Mouse,Snoopy,Pop culture,easy,famous-icons
+Mario,Sonic,Pop culture,easy,famous-icons
+Pikachu,Stitch,Pop culture,easy,famous-icons
+Superman,Spider-Man,Pop culture,easy,famous-icons
+Shrek,The Grinch,Pop culture,easy,famous-icons
+Comic-Con,Coachella,Pop culture,easy,fan-events
+Red carpet,Runway show,Pop culture,easy,fan-events
+Oscars,Grammys,Pop culture,easy,fan-events
+Halftime show,Opening ceremony,Pop culture,easy,fan-events
+Movie premiere,Album launch,Pop culture,easy,fan-events
+Meet and greet,Press conference,Pop culture,easy,fan-events
+Meme,Emoji,Pop culture,easy,online-formats
+Selfie,Vlog,Pop culture,easy,online-formats
+Podcast,Newsletter,Pop culture,easy,online-formats
+TikTok dance,Flash mob,Pop culture,easy,online-formats
+Reaction video,Unboxing video,Pop culture,easy,online-formats
+Hashtag,Username,Pop culture,easy,online-formats
+Bell-bottoms,Skinny jeans,Pop culture,easy,style-waves
+Fanny pack,Tote bag,Pop culture,easy,style-waves
+Crocs,Uggs,Pop culture,easy,style-waves
+Bucket hat,Trucker hat,Pop culture,easy,style-waves
+Tie-dye,Camouflage print,Pop culture,easy,style-waves
+Platform shoes,Cowboy boots,Pop culture,easy,style-waves
+Funko Pop,Action figure,Pop culture,easy,collector-items
+Trading card,Sticker sheet,Pop culture,easy,collector-items
+Band tee,Movie poster,Pop culture,easy,collector-items
+Vinyl toy,Plushie,Pop culture,easy,collector-items
+Lunch box,Collectible mug,Pop culture,easy,collector-items
+Snow globe,Bobblehead,Pop culture,easy,collector-items
+Influencer,Paparazzo,Pop culture,easy,public-personas
+Supermodel,Movie star,Pop culture,easy,public-personas
+Mascot,Spokesperson,Pop culture,easy,public-personas
+Magician,Ventriloquist,Pop culture,easy,public-personas
+Drag queen,Cosplayer,Pop culture,easy,public-personas
+Stunt performer,Professional wrestler,Pop culture,easy,public-personas
+Story,Reel,Pop culture,medium,social-formats
+Duet video,Reaction stitch,Pop culture,medium,social-formats
+Challenge video,Tutorial,Pop culture,medium,social-formats
+Livestream,Q&A thread,Pop culture,medium,social-formats
+Photo dump,Highlight reel,Pop culture,medium,social-formats
+Fan edit,Fancam,Pop culture,medium,social-formats
+Fan art,Cosplay,Pop culture,medium,fan-creations
+Fan fiction,Roleplay,Pop culture,medium,fan-creations
+Tribute video,Video essay,Pop culture,medium,fan-creations
+Parody account,Fan account,Pop culture,medium,fan-creations
+Mood board,Fan collage,Pop culture,medium,fan-creations
+Cover dance,Lip sync,Pop culture,medium,fan-creations
+Catchphrase,Slogan,Pop culture,medium,viral-language
+Hashtag trend,Search trend,Pop culture,medium,viral-language
+Copypasta,Chain letter,Pop culture,medium,viral-language
+Meme template,Reaction image,Pop culture,medium,viral-language
+Sound bite,Viral audio,Pop culture,medium,viral-language
+Inside joke,Running gag,Pop culture,medium,viral-language
+People's Choice Awards,Teen Choice Awards,Pop culture,medium,award-season
+Met Gala,Fashion Week,Pop culture,medium,award-season
+Emmys,Golden Globes,Pop culture,medium,award-season
+Oscar statue,Grammy trophy,Pop culture,medium,award-season
+Acceptance speech,Tribute speech,Pop culture,medium,award-season
+Nominee,Honoree,Pop culture,medium,award-season
+Nike,Adidas,Pop culture,medium,brand-culture
+Coke,Pepsi,Pop culture,medium,brand-culture
+Marvel,DC,Pop culture,medium,brand-culture
+Lego,Playmobil,Pop culture,medium,brand-culture
+Disney,Pixar,Pop culture,medium,brand-culture
+Beats,AirPods,Pop culture,medium,brand-culture
+Sneakerhead,Streetwear collector,Pop culture,medium,style-details
+Varsity jacket,Bomber jacket,Pop culture,medium,style-details
+Graphic tee,Concert tee,Pop culture,medium,style-details
+Charm bracelet,Friendship bracelet,Pop culture,medium,style-details
+Statement necklace,Oversized hoops,Pop culture,medium,style-details
+Vintage shop,Sneaker boutique,Pop culture,medium,style-details
+Tabloid,Gossip blog,Pop culture,medium,celebrity-news
+Exclusive interview,Tell-all book,Pop culture,medium,celebrity-news
+Celebrity sighting,Photo op,Pop culture,medium,celebrity-news
+Comeback tour,Reunion tour,Pop culture,medium,celebrity-news
+Publicist,Talent agent,Pop culture,medium,celebrity-news
+Fan theory,Industry rumor,Pop culture,medium,celebrity-news
+Thrift flip,DIY makeover,Pop culture,medium,fashion-cycles
+Capsule wardrobe,Signature outfit,Pop culture,medium,fashion-cycles
+Launch party,Pop-up shop,Pop culture,medium,fashion-cycles
+Limited edition,Collector's edition,Pop culture,medium,fashion-cycles
+Brand ambassador,Spokesmodel,Pop culture,medium,fashion-cycles
+Collab collection,Celebrity clothing line,Pop culture,medium,fashion-cycles
+Convention panel,Live podcast,Pop culture,medium,fandom
+Autograph line,Concert queue,Pop culture,medium,fandom
+Fan club,Street team meetup,Pop culture,medium,fandom
+Midnight release,Watch party,Pop culture,medium,fandom
+Merch drop,Ticket presale,Pop culture,medium,fandom
+Spoiler alert,Content warning,Pop culture,medium,fandom
+Viral hit,Slow-burn hit,Pop culture,hard,internet-fame
+Internet famous,Local celebrity,Pop culture,hard,internet-fame
+Micro-influencer,Niche expert,Pop culture,hard,internet-fame
+Fan favorite,Cult following,Pop culture,hard,internet-fame
+Trending topic,Viral challenge,Pop culture,hard,internet-fame
+Personal brand,Online persona,Pop culture,hard,internet-fame
+Hype,Word of mouth,Pop culture,hard,media-buzz
+Teaser,Sneak peek,Pop culture,hard,media-buzz
+Soft launch,Surprise reveal,Pop culture,hard,media-buzz
+Rebrand,Image makeover,Pop culture,hard,media-buzz
+Comeback,Revival,Pop culture,hard,media-buzz
+Debut,Breakthrough,Pop culture,hard,media-buzz
+Canon,Headcanon,Pop culture,hard,fan-vocabulary
+Easter egg,Callback,Pop culture,hard,fan-vocabulary
+Fan theory,Prediction,Pop culture,hard,fan-vocabulary
+Spoiler,Leak,Pop culture,hard,fan-vocabulary
+Origin story,Retcon,Pop culture,hard,fan-vocabulary
+Spin-off,Shared universe,Pop culture,hard,fan-vocabulary
+Publicity stunt,Prank,Pop culture,hard,public-attention
+Endorsement,Sponsorship,Pop culture,hard,public-attention
+Cameo,Crossover,Pop culture,hard,public-attention
+Celebrity lookalike,Impersonator,Pop culture,hard,public-attention
+Interview clip,Sound bite,Pop culture,hard,public-attention
+Press tour,Promo campaign,Pop culture,hard,public-attention
+Throwback,Retro revival,Pop culture,hard,online-aesthetics
+Retro filter,Film grain,Pop culture,hard,online-aesthetics
+Candid photo,Paparazzi shot,Pop culture,hard,online-aesthetics
+Profile picture,Avatar,Pop culture,hard,online-aesthetics
+Remix,Mashup,Pop culture,hard,online-aesthetics
+Repost,Quote post,Pop culture,hard,online-aesthetics

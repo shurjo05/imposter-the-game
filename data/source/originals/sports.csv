@@ -1,0 +1,121 @@
+word_a,word_b,category,difficulty,concept_tags
+Baseball,Cricket,Sports,easy,playing-fields
+Soccer,Basketball,Sports,easy,playing-fields
+Tennis,Golf,Sports,easy,playing-fields
+Ice hockey,Field hockey,Sports,easy,playing-fields
+Bowling,Curling,Sports,easy,playing-fields
+Rugby,Football,Sports,easy,playing-fields
+Marathon,Sprint,Sports,easy,racing
+Swimming,Cycling,Sports,easy,racing
+Relay race,Hurdles,Sports,easy,racing
+Skiing,Snowboarding,Sports,easy,racing
+Rowing,Sailing,Sports,easy,racing
+Speed skating,Figure skating,Sports,easy,racing
+Helmet,Mouthguard,Sports,easy,gear
+Bat,Racket,Sports,easy,gear
+Goalpost,Basketball hoop,Sports,easy,gear
+Cleats,Skates,Sports,easy,gear
+Boxing gloves,Catcher's mitt,Sports,easy,gear
+Ski pole,Hockey stick,Sports,easy,gear
+Goalkeeper,Quarterback,Sports,easy,team-jobs
+Coach,Referee,Sports,easy,team-jobs
+Pitcher,Batter,Sports,easy,team-jobs
+Cheerleader,Mascot,Sports,easy,team-jobs
+Announcer,Scorekeeper,Sports,easy,team-jobs
+Captain,Water boy,Sports,easy,team-jobs
+Push-up,Sit-up,Sports,easy,fitness
+Jump rope,Hula hoop,Sports,easy,fitness
+Yoga,Weightlifting,Sports,easy,fitness
+Treadmill,Stationary bike,Sports,easy,fitness
+Pull-up,Plank,Sports,easy,fitness
+Warm-up,Victory lap,Sports,easy,fitness
+Basketball court,Swimming pool,Sports,easy,event-spaces
+Skatepark,Climbing wall,Sports,easy,event-spaces
+Baseball diamond,Running track,Sports,easy,event-spaces
+Boxing ring,Wrestling mat,Sports,easy,event-spaces
+Ski slope,Bobsled track,Sports,easy,event-spaces
+Golf course,Driving range,Sports,easy,event-spaces
+Badminton,Pickleball,Sports,medium,court-sports
+Squash,Racquetball,Sports,medium,court-sports
+Volleyball,Beach volleyball,Sports,medium,court-sports
+Table tennis,Air hockey,Sports,medium,court-sports
+Singles,Doubles,Sports,medium,court-sports
+Serve,Smash,Sports,medium,court-sports
+Corner kick,Free kick,Sports,medium,field-plays
+Penalty kick,Shootout,Sports,medium,field-plays
+Touchdown,Field goal,Sports,medium,field-plays
+Punt,Kickoff,Sports,medium,field-plays
+Home run,Triple,Sports,medium,field-plays
+Catch,Interception,Sports,medium,field-plays
+Bowler,Pitcher,Sports,medium,cricket-match
+Wicketkeeper,Catcher,Sports,medium,cricket-match
+Over,Inning,Sports,medium,cricket-match
+Four,Six,Sports,medium,cricket-match
+Test match,One-day match,Sports,medium,cricket-match
+Umpire,Line judge,Sports,medium,cricket-match
+Layup,Dunk,Sports,medium,basketball-plays
+Free throw,Three-pointer,Sports,medium,basketball-plays
+Rebound,Steal,Sports,medium,basketball-plays
+Traveling,Double dribble,Sports,medium,basketball-plays
+Fast break,Full-court press,Sports,medium,basketball-plays
+Point guard,Shooting guard,Sports,medium,basketball-plays
+Cross-country,Track,Sports,medium,running-events
+Steeplechase,Hurdles,Sports,medium,running-events
+Triathlon,Decathlon,Sports,medium,running-events
+Relay baton,Olympic torch,Sports,medium,running-events
+Starting blocks,Starting gate,Sports,medium,running-events
+Finish line,Checkpoint banner,Sports,medium,running-events
+Bench,Penalty box,Sports,medium,sidelines
+Dugout,Locker room,Sports,medium,sidelines
+Trainer,Team doctor,Sports,medium,sidelines
+Timeout,Halftime,Sports,medium,sidelines
+Huddle,Pep talk,Sports,medium,sidelines
+Substitute,Backup quarterback,Sports,medium,sidelines
+Boxing,Kickboxing,Sports,medium,individual-sports
+Judo,Wrestling,Sports,medium,individual-sports
+Archery,Darts,Sports,medium,individual-sports
+Surfing,Wakeboarding,Sports,medium,individual-sports
+Rock climbing,Bouldering,Sports,medium,individual-sports
+Gymnastics,Diving,Sports,medium,individual-sports
+Home game,Away game,Sports,medium,fans-and-fixtures
+Season opener,Playoff opener,Sports,medium,fans-and-fixtures
+Tailgate,Watch party,Sports,medium,fans-and-fixtures
+Bleachers,Grandstand,Sports,medium,fans-and-fixtures
+Team jersey,Fan scarf,Sports,medium,fans-and-fixtures
+Season ticket,Playoff ticket,Sports,medium,fans-and-fixtures
+Hat trick,Triple-double,Sports,medium,scoring
+Tie,Overtime,Sports,medium,scoring
+Personal record,League record,Sports,medium,scoring
+Clean sheet,Shutout inning,Sports,medium,scoring
+Match point,Game point,Sports,medium,scoring
+Assist,Goal,Sports,medium,scoring
+Bracket,Standings,Sports,hard,tournament-formats
+Playoffs,Qualifiers,Sports,hard,tournament-formats
+Round robin,Group stage,Sports,hard,tournament-formats
+Exhibition,Friendly match,Sports,hard,tournament-formats
+Bye week,Rest day,Sports,hard,tournament-formats
+Seeding,Ranking,Sports,hard,tournament-formats
+Team captain,Player-coach,Sports,hard,team-dynamics
+Rookie,Prospect,Sports,hard,team-dynamics
+Trade,Free agency,Sports,hard,team-dynamics
+Recruit,Draft pick,Sports,hard,team-dynamics
+Starting lineup,Depth chart,Sports,hard,team-dynamics
+MVP,All-Star,Sports,hard,team-dynamics
+Foul,Penalty,Sports,hard,officiating
+Replay review,Coach's challenge,Sports,hard,officiating
+Warning,Yellow card,Sports,hard,officiating
+Ejection,Suspension,Sports,hard,officiating
+Out of bounds,Foul ball,Sports,hard,officiating
+Official time,Stoppage time,Sports,hard,officiating
+Man-to-man defense,Zone defense,Sports,hard,strategy
+Blitz,Press,Sports,hard,strategy
+Screen,Block,Sports,hard,strategy
+Counterattack,Fast break,Sports,hard,strategy
+Feint,Pump fake,Sports,hard,strategy
+Marking,Double-teaming,Sports,hard,strategy
+Power,Explosiveness,Sports,hard,performance
+Balance,Core strength,Sports,hard,performance
+Pace,Cadence,Sports,hard,performance
+Accuracy,Consistency,Sports,hard,performance
+Momentum,Winning streak,Sports,hard,performance
+Upset,Comeback win,Sports,hard,performance

@@ -1,0 +1,121 @@
+word_a,word_b,category,difficulty,concept_tags
+Silk robe,Onesie,Adult humor,easy,flirty-costumes
+Lingerie,Swimsuit,Adult humor,easy,flirty-costumes
+Boxer shorts,Bike shorts,Adult humor,easy,flirty-costumes
+Fishnets,Fuzzy socks,Adult humor,easy,flirty-costumes
+Bow tie,Feather boa,Adult humor,easy,flirty-costumes
+Leather pants,Sweatpants,Adult humor,easy,flirty-costumes
+Bedhead,Hat hair,Adult humor,easy,next-morning
+Glitter trail,Lipstick stain,Adult humor,easy,next-morning
+Walk of shame,Sneaking home,Adult humor,easy,next-morning
+Morning breath,Perfume cloud,Adult humor,easy,next-morning
+Borrowed hoodie,Missing shoe,Adult humor,easy,next-morning
+Smudged mascara,Uneven tan,Adult humor,easy,next-morning
+Strip poker,Truth or dare,Adult humor,easy,cheeky-parties
+Bachelor party,Bridal shower,Adult humor,easy,cheeky-parties
+Body shot,Jello shot,Adult humor,easy,cheeky-parties
+Kiss cam,Photo booth,Adult humor,easy,cheeky-parties
+Hot tub,Bubble bath,Adult humor,easy,cheeky-parties
+Lingerie party,Pajama party,Adult humor,easy,cheeky-parties
+Whipped cream,Chocolate syrup,Adult humor,easy,suggestive-foods
+Chocolate strawberry,Candy necklace,Adult humor,easy,suggestive-foods
+Eggplant emoji,Peach emoji,Adult humor,easy,suggestive-foods
+Oyster,Chocolate truffle,Adult humor,easy,suggestive-foods
+Whiskey breath,Garlic breath,Adult humor,easy,suggestive-foods
+Breath mint,Perfume sample,Adult humor,easy,suggestive-foods
+Bad pickup line,Bad karaoke,Adult humor,easy,flirt-fails
+Wink,Finger guns,Adult humor,easy,flirt-fails
+Hair flip,Chest flex,Adult humor,easy,flirt-fails
+Catcall,Wolf whistle,Adult humor,easy,flirt-fails
+Blown kiss,Air guitar,Adult humor,easy,flirt-fails
+Awkward hug,Accidental headbutt,Adult humor,easy,flirt-fails
+Unzipped fly,Inside-out shirt,Adult humor,easy,caught-off-guard
+Wardrobe malfunction,Spilled drink,Adult humor,easy,caught-off-guard
+Butt dial,Accidental selfie,Adult humor,easy,caught-off-guard
+Wrong chat,Live microphone,Adult humor,easy,caught-off-guard
+Lipstick on teeth,Spinach in teeth,Adult humor,easy,caught-off-guard
+Squeaky bed,Creaky floorboard,Adult humor,easy,caught-off-guard
+Booty call,Late-night check-in,Adult humor,medium,dating-after-dark
+Hookup,One-night stand,Adult humor,medium,dating-after-dark
+Friends with benefits,Situationship,Adult humor,medium,dating-after-dark
+Thirst trap,Gym selfie,Adult humor,medium,dating-after-dark
+Steamy text,Flirty voice note,Adult humor,medium,dating-after-dark
+Sneaky link,Secret date,Adult humor,medium,dating-after-dark
+Buying a drink,Asking for a dance,Adult humor,medium,bar-flirts
+Wingman,Hype friend,Adult humor,medium,bar-flirts
+Flirty bartender,Overly generous tipper,Adult humor,medium,bar-flirts
+Bar crush,Vacation fling,Adult humor,medium,bar-flirts
+Liquid courage,Pep talk,Adult humor,medium,bar-flirts
+Writing a number,Sharing a handle,Adult humor,medium,bar-flirts
+Sock on the door,Do not disturb sign,Adult humor,medium,bedroom-comedy
+Thin walls,Open window,Adult humor,medium,bedroom-comedy
+Mood lighting,Power outage,Adult humor,medium,bedroom-comedy
+Romantic playlist,White noise,Adult humor,medium,bedroom-comedy
+Silk sheets,Satin pajamas,Adult humor,medium,bedroom-comedy
+Loud headboard,Squeaky mattress,Adult humor,medium,bedroom-comedy
+Spin the bottle,Kissing booth,Adult humor,medium,party-games
+Dirty charades,Strip trivia,Adult humor,medium,party-games
+Truth question,Dare card,Adult humor,medium,party-games
+Lap dance,Body roll,Adult humor,medium,party-games
+Never have I ever,Two truths and a lie,Adult humor,medium,party-games
+Spicy bingo,Drinking game,Adult humor,medium,party-games
+Love bite,Curling iron burn,Adult humor,medium,outfit-mishaps
+Lip print,Wine stain,Adult humor,medium,outfit-mishaps
+Smudged lipstick,Overlined lips,Adult humor,medium,outfit-mishaps
+Missing button,Broken zipper,Adult humor,medium,outfit-mishaps
+Heels in hand,Shoes on the wrong feet,Adult humor,medium,outfit-mishaps
+Fake lashes,Press-on nails,Adult humor,medium,outfit-mishaps
+Double entendre,Freudian slip,Adult humor,medium,accidental-flirting
+Suggestive typo,Autocorrect fail,Adult humor,medium,accidental-flirting
+Accidental wink,Slow blink,Adult humor,medium,accidental-flirting
+Smolder,Squint,Adult humor,medium,accidental-flirting
+Flirty laugh,Nervous giggle,Adult humor,medium,accidental-flirting
+Lingering handshake,Lingering hug,Adult humor,medium,accidental-flirting
+Morning-after text,Midnight DM,Adult humor,medium,party-rumors
+Secret admirer,Anonymous valentine,Adult humor,medium,party-rumors
+Caught cuddling,Caught sneaking out,Adult humor,medium,party-rumors
+Mystery hickey,Mystery bruise,Adult humor,medium,party-rumors
+Kiss-and-tell,Group chat gossip,Adult humor,medium,party-rumors
+Party dare,Drunken confession,Adult humor,medium,party-rumors
+Massage oil,Scented lotion,Adult humor,medium,romantic-props
+Scented candle,Incense stick,Adult humor,medium,romantic-props
+Rose petals,Confetti,Adult humor,medium,romantic-props
+Heart-shaped tub,Round bed,Adult humor,medium,romantic-props
+Hotel robe,Borrowed shirt,Adult humor,medium,romantic-props
+Blindfold,Sleep mask,Adult humor,medium,romantic-props
+Burlesque show,Cabaret,Adult humor,medium,spicy-entertainment
+Steamy audiobook,Romance novel,Adult humor,medium,spicy-entertainment
+Shirtless calendar,Swimsuit calendar,Adult humor,medium,spicy-entertainment
+Cheesy romance,Steamy thriller,Adult humor,medium,spicy-entertainment
+Boudoir shoot,Glamour shoot,Adult humor,medium,spicy-entertainment
+Flirty duet,Serenade,Adult humor,medium,spicy-entertainment
+Bedroom eyes,Sleepy eyes,Adult humor,hard,reading-the-room
+Playing coy,Playing hard to get,Adult humor,hard,reading-the-room
+Come-hither look,Knowing look,Adult humor,hard,reading-the-room
+Flirty banter,Dirty joke,Adult humor,hard,reading-the-room
+Invitation upstairs,Nightcap offer,Adult humor,hard,reading-the-room
+Date voice,Phone voice,Adult humor,hard,reading-the-room
+Thirst follow,Crush follow,Adult humor,hard,online-flirting
+Suggestive caption,Flirty comment,Adult humor,hard,online-flirting
+Mirror pic,Outfit check,Adult humor,hard,online-flirting
+Soft-launch photo,Cropped couple photo,Adult humor,hard,online-flirting
+Heart reaction,Fire reaction,Adult humor,hard,online-flirting
+Sliding into DMs,Replying to a story,Adult humor,hard,online-flirting
+Heartthrob,Heartbreaker,Adult humor,hard,spicy-reputation
+Player,Serial dater,Adult humor,hard,spicy-reputation
+Party flirt,Hopeless romantic,Adult humor,hard,spicy-reputation
+Secret fling,Summer fling,Adult humor,hard,spicy-reputation
+Bad boy persona,Rebel phase,Adult humor,hard,spicy-reputation
+Rebound date,Distraction crush,Adult humor,hard,spicy-reputation
+Innuendo,Euphemism,Adult humor,hard,innuendo
+Suggestive pause,Dramatic pause,Adult humor,hard,innuendo
+Dirty mind,Overactive imagination,Adult humor,hard,innuendo
+Cheeky grin,Smug grin,Adult humor,hard,innuendo
+Risky joke,Inside joke,Adult humor,hard,innuendo
+Flirty nickname,Pet name,Adult humor,hard,innuendo
+Staying over,Missing the last train,Adult humor,hard,after-the-date
+Spare toothbrush,Overnight bag,Adult humor,hard,after-the-date
+Pillow talk,Late-night heart-to-heart,Adult humor,hard,after-the-date
+Goodbye kiss,One more kiss,Adult humor,hard,after-the-date
+Morning-after brunch,Breakfast date,Adult humor,hard,after-the-date
+Ghosted,Left on read,Adult humor,hard,after-the-date

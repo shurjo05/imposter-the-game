@@ -1,0 +1,121 @@
+word_a,word_b,category,difficulty,concept_tags
+Finding Nemo,The Little Mermaid,Movies and television,easy,family-films
+Shrek,Frozen,Movies and television,easy,family-films
+Toy Story,The Lego Movie,Movies and television,easy,family-films
+Kung Fu Panda,Ratatouille,Movies and television,easy,family-films
+Cars,Planes,Movies and television,easy,family-films
+Coco,Soul,Movies and television,easy,family-films
+Jurassic Park,Jaws,Movies and television,easy,action-films
+Spider-Man,Batman,Movies and television,easy,action-films
+Star Wars,Star Trek,Movies and television,easy,action-films
+Indiana Jones,James Bond,Movies and television,easy,action-films
+Rocky,The Karate Kid,Movies and television,easy,action-films
+Godzilla,King Kong,Movies and television,easy,action-films
+Sitcom,Documentary,Movies and television,easy,tv-formats
+Game show,Talk show,Movies and television,easy,tv-formats
+Cartoon,Soap opera,Movies and television,easy,tv-formats
+Weather report,Commercial,Movies and television,easy,tv-formats
+Talent show,Cooking show,Movies and television,easy,tv-formats
+News anchor,Sports commentator,Movies and television,easy,tv-formats
+Actor,Director,Movies and television,easy,on-set
+Costume,Prop,Movies and television,easy,on-set
+Camera,Boom mic,Movies and television,easy,on-set
+Screenplay,Storyboard,Movies and television,easy,on-set
+Film set,Movie theater,Movies and television,easy,on-set
+Makeup artist,Stunt double,Movies and television,easy,on-set
+Trailer,Music video,Movies and television,easy,at-the-movies
+Opening credits,Bloopers,Movies and television,easy,at-the-movies
+Popcorn tub,Candy box,Movies and television,easy,at-the-movies
+Ticket booth,Concession stand,Movies and television,easy,at-the-movies
+Movie poster,DVD cover,Movies and television,easy,at-the-movies
+Cinema seat,Director's chair,Movies and television,easy,at-the-movies
+Elsa,Moana,Movies and television,easy,screen-characters
+Yoda,Gandalf,Movies and television,easy,screen-characters
+SpongeBob,Patrick Star,Movies and television,easy,screen-characters
+Scooby-Doo,Garfield,Movies and television,easy,screen-characters
+Wednesday Addams,Hermione Granger,Movies and television,easy,screen-characters
+Minion,Oompa Loompa,Movies and television,easy,screen-characters
+Friends,New Girl,Movies and television,medium,comedy-series
+The Office,Parks and Recreation,Movies and television,medium,comedy-series
+Brooklyn Nine-Nine,Superstore,Movies and television,medium,comedy-series
+Modern Family,Black-ish,Movies and television,medium,comedy-series
+The Simpsons,Family Guy,Movies and television,medium,comedy-series
+Abbott Elementary,Community,Movies and television,medium,comedy-series
+Knives Out,Clue,Movies and television,medium,movie-nights
+The Hunger Games,The Maze Runner,Movies and television,medium,movie-nights
+Mean Girls,Clueless,Movies and television,medium,movie-nights
+Inception,The Matrix,Movies and television,medium,movie-nights
+Ocean's Eleven,Now You See Me,Movies and television,medium,movie-nights
+Twilight,The Vampire Diaries,Movies and television,medium,movie-nights
+Survivor,The Amazing Race,Movies and television,medium,reality-tv
+The Bachelor,Love Island,Movies and television,medium,reality-tv
+American Idol,The Voice,Movies and television,medium,reality-tv
+Top Chef,MasterChef,Movies and television,medium,reality-tv
+Shark Tank,The Apprentice,Movies and television,medium,reality-tv
+Nailed It!,The Great British Bake Off,Movies and television,medium,reality-tv
+WALL-E,Big Hero 6,Movies and television,medium,animated-pairs
+Inside Out,Turning Red,Movies and television,medium,animated-pairs
+Madagascar,The Wild,Movies and television,medium,animated-pairs
+Tangled,Brave,Movies and television,medium,animated-pairs
+Ice Age,The Land Before Time,Movies and television,medium,animated-pairs
+Aladdin,The Emperor's New Groove,Movies and television,medium,animated-pairs
+Producer,Director,Movies and television,medium,behind-camera
+Extra,Stand-in,Movies and television,medium,behind-camera
+Casting call,Audition tape,Movies and television,medium,behind-camera
+Table read,Dress rehearsal,Movies and television,medium,behind-camera
+Screen test,Camera test,Movies and television,medium,behind-camera
+Location scout,Set designer,Movies and television,medium,behind-camera
+Prequel,Flashback,Movies and television,medium,story-shapes
+Spinoff,Sequel,Movies and television,medium,story-shapes
+Mystery,Thriller,Movies and television,medium,story-shapes
+Rom-com,Screwball comedy,Movies and television,medium,story-shapes
+Mockumentary,Reality show,Movies and television,medium,story-shapes
+Superhero movie,Spy movie,Movies and television,medium,story-shapes
+Montage,Highlight reel,Movies and television,medium,editing-room
+Slow motion,Freeze frame,Movies and television,medium,editing-room
+Voice-over,Dubbing,Movies and television,medium,editing-room
+Soundtrack,Score,Movies and television,medium,editing-room
+Jump cut,Fade out,Movies and television,medium,editing-room
+Subtitles,Closed captions,Movies and television,medium,editing-room
+Pilot,Season premiere,Movies and television,medium,tv-schedule
+Season finale,Holiday special,Movies and television,medium,tv-schedule
+Rerun,Marathon,Movies and television,medium,tv-schedule
+Miniseries,Anthology series,Movies and television,medium,tv-schedule
+Episode recap,Teaser,Movies and television,medium,tv-schedule
+Commercial break,Intermission,Movies and television,medium,tv-schedule
+Villain,Antihero,Movies and television,medium,movie-roles
+Sidekick,Mentor,Movies and television,medium,movie-roles
+Detective,Private eye,Movies and television,medium,movie-roles
+Rival,Nemesis,Movies and television,medium,movie-roles
+Cameo,Guest star,Movies and television,medium,movie-roles
+Narrator,Host,Movies and television,medium,movie-roles
+Twist ending,Cliffhanger,Movies and television,hard,screen-stories
+Red herring,Foreshadowing,Movies and television,hard,screen-stories
+Origin story,Backstory,Movies and television,hard,screen-stories
+Parallel timeline,Alternate ending,Movies and television,hard,screen-stories
+Dream sequence,Flashback,Movies and television,hard,screen-stories
+Epilogue,Post-credits scene,Movies and television,hard,screen-stories
+Impression,Impersonation,Movies and television,hard,performances
+Ad-lib,Improvised scene,Movies and television,hard,performances
+Reaction shot,Close-up,Movies and television,hard,performances
+Body double,Stunt performer,Movies and television,hard,performances
+Ensemble cast,Co-stars,Movies and television,hard,performances
+Breakout role,Signature role,Movies and television,hard,performances
+Director's cut,Extended edition,Movies and television,hard,alternate-cuts
+Deleted scene,Outtake,Movies and television,hard,alternate-cuts
+Reboot,Revival,Movies and television,hard,alternate-cuts
+Remake,Adaptation,Movies and television,hard,alternate-cuts
+Teaser trailer,First look,Movies and television,hard,alternate-cuts
+Cast commentary,Behind-the-scenes feature,Movies and television,hard,alternate-cuts
+Box office hit,Streaming hit,Movies and television,hard,show-business
+Cult classic,Sleeper hit,Movies and television,hard,show-business
+Award nomination,Festival selection,Movies and television,hard,show-business
+Test screening,Premiere,Movies and television,hard,show-business
+Critic review,Audience score,Movies and television,hard,show-business
+Standing ovation,Encore,Movies and television,hard,show-business
+Story arc,Subplot,Movies and television,hard,serial-stories
+Series regular,Recurring character,Movies and television,hard,serial-stories
+Bottle episode,Filler episode,Movies and television,hard,serial-stories
+Crossover,Guest appearance,Movies and television,hard,serial-stories
+Running gag,Callback,Movies and television,hard,serial-stories
+Cold open,Prologue,Movies and television,hard,serial-stories

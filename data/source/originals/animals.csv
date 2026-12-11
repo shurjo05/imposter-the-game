@@ -1,0 +1,121 @@
+word_a,word_b,category,difficulty,concept_tags
+Elephant,Rhinoceros,Animals,easy,big-mammals
+Giraffe,Camel,Animals,easy,big-mammals
+Hippo,Manatee,Animals,easy,big-mammals
+Lion,Hyena,Animals,easy,big-mammals
+Bison,Moose,Animals,easy,big-mammals
+Gorilla,Orangutan,Animals,easy,big-mammals
+Penguin,Flamingo,Animals,easy,feathered-friends
+Owl,Parrot,Animals,easy,feathered-friends
+Chicken,Duck,Animals,easy,feathered-friends
+Turkey,Peacock,Animals,easy,feathered-friends
+Swan,Pelican,Animals,easy,feathered-friends
+Eagle,Vulture,Animals,easy,feathered-friends
+Ant,Spider,Animals,easy,tiny-creatures
+Bee,Butterfly,Animals,easy,tiny-creatures
+Flea,Mosquito,Animals,easy,tiny-creatures
+Earthworm,Caterpillar,Animals,easy,tiny-creatures
+Cricket,Cockroach,Animals,easy,tiny-creatures
+Snail,Beetle,Animals,easy,tiny-creatures
+Shark,Dolphin,Animals,easy,ocean-life
+Octopus,Jellyfish,Animals,easy,ocean-life
+Starfish,Seahorse,Animals,easy,ocean-life
+Crab,Clam,Animals,easy,ocean-life
+Whale,Stingray,Animals,easy,ocean-life
+Lobster,Squid,Animals,easy,ocean-life
+Goldfish,Turtle,Animals,easy,pets
+Hamster,Rabbit,Animals,easy,pets
+Cat,Ferret,Animals,easy,pets
+Parakeet,Canary,Animals,easy,pets
+Gecko,Chameleon,Animals,easy,pets
+Poodle,Pug,Animals,easy,pets
+Raccoon,Skunk,Animals,easy,wild-neighbors
+Squirrel,Chipmunk,Animals,easy,wild-neighbors
+Bat,Flying squirrel,Animals,easy,wild-neighbors
+Frog,Lizard,Animals,easy,wild-neighbors
+Deer,Wild boar,Animals,easy,wild-neighbors
+Porcupine,Armadillo,Animals,easy,wild-neighbors
+Cheetah,Leopard,Animals,medium,savanna
+Zebra,Wildebeest,Animals,medium,savanna
+Gazelle,Impala,Animals,medium,savanna
+Warthog,Hyena,Animals,medium,savanna
+Ostrich,Emu,Animals,medium,savanna
+Meerkat,Mongoose,Animals,medium,savanna
+Walrus,Seal,Animals,medium,polar-life
+Polar bear,Grizzly bear,Animals,medium,polar-life
+Arctic fox,Snowshoe hare,Animals,medium,polar-life
+Narwhal,Beluga whale,Animals,medium,polar-life
+Puffin,Penguin,Animals,medium,polar-life
+Reindeer,Musk ox,Animals,medium,polar-life
+Robin,Sparrow,Animals,medium,backyard-birds
+Hummingbird,Dragonfly,Animals,medium,backyard-birds
+Crow,Blue jay,Animals,medium,backyard-birds
+Woodpecker,Nuthatch,Animals,medium,backyard-birds
+Goose,Swan,Animals,medium,backyard-birds
+Cardinal,Bluebird,Animals,medium,backyard-birds
+Goat,Sheep,Animals,medium,farmyard
+Donkey,Pony,Animals,medium,farmyard
+Ox,Bull,Animals,medium,farmyard
+Rooster,Turkey,Animals,medium,farmyard
+Llama,Alpaca,Animals,medium,farmyard
+Calf,Foal,Animals,medium,farmyard
+Otter,Beaver,Animals,medium,waterways
+Trout,Salmon,Animals,medium,waterways
+Alligator,Crocodile,Animals,medium,waterways
+Toad,Frog,Animals,medium,waterways
+Heron,Crane,Animals,medium,waterways
+Catfish,Eel,Animals,medium,waterways
+Sloth,Koala,Animals,medium,rainforest
+Toucan,Macaw,Animals,medium,rainforest
+Jaguar,Tiger,Animals,medium,rainforest
+Boa constrictor,Python,Animals,medium,rainforest
+Tree frog,Gecko,Animals,medium,rainforest
+Chimpanzee,Baboon,Animals,medium,rainforest
+Guinea pig,Chinchilla,Animals,medium,house-pets
+Husky,Malamute,Animals,medium,house-pets
+Labrador,Golden retriever,Animals,medium,house-pets
+Collie,German shepherd,Animals,medium,house-pets
+Tarantula,Scorpion,Animals,medium,house-pets
+Betta fish,Guppy,Animals,medium,house-pets
+Grasshopper,Praying mantis,Animals,medium,in-the-grass
+Ladybug,Firefly,Animals,medium,in-the-grass
+Moth,Butterfly,Animals,medium,in-the-grass
+Slug,Snail,Animals,medium,in-the-grass
+Centipede,Millipede,Animals,medium,in-the-grass
+Hornet,Yellow jacket,Animals,medium,in-the-grass
+Sea turtle,Tortoise,Animals,medium,reef-life
+Sea anemone,Coral,Animals,medium,reef-life
+Pufferfish,Porcupine,Animals,medium,reef-life
+Manta ray,Hammerhead shark,Animals,medium,reef-life
+Shrimp,Krill,Animals,medium,reef-life
+Oyster,Mussel,Animals,medium,reef-life
+Paw print,Hoofprint,Animals,hard,animal-signs
+Burrow,Den,Animals,hard,animal-signs
+Nest,Roost,Animals,hard,animal-signs
+Antler,Horn,Animals,hard,animal-signs
+Claw,Talon,Animals,hard,animal-signs
+Scale,Shell,Animals,hard,animal-signs
+Growl,Snarl,Animals,hard,animal-sounds
+Howl,Bay,Animals,hard,animal-sounds
+Chirp,Trill,Animals,hard,animal-sounds
+Croak,Grunt,Animals,hard,animal-sounds
+Squawk,Screech,Animals,hard,animal-sounds
+Purr,Hum,Animals,hard,animal-sounds
+Herd,Flock,Animals,hard,animal-groups
+Pack,Pride,Animals,hard,animal-groups
+Swarm,Colony,Animals,hard,animal-groups
+School of fish,Pod of dolphins,Animals,hard,animal-groups
+Litter,Brood,Animals,hard,animal-groups
+Hive,Anthill,Animals,hard,animal-groups
+Camouflage,Mimicry,Animals,hard,survival
+Seasonal coat,Winter camouflage,Animals,hard,survival
+Migration,Seasonal shedding,Animals,hard,survival
+Stinger,Fang,Animals,hard,survival
+Quill,Spine,Animals,hard,survival
+Venom,Poison,Animals,hard,survival
+Raven,Crow,Animals,hard,lookalikes
+Cougar,Bobcat,Animals,hard,lookalikes
+Lynx,Bobcat,Animals,hard,lookalikes
+Wolf,Coyote,Animals,hard,lookalikes
+Sea lion,Fur seal,Animals,hard,lookalikes
+Newt,Salamander,Animals,hard,lookalikes

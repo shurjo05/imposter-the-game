@@ -1,0 +1,121 @@
+word_a,word_b,category,difficulty,concept_tags
+Samosa,Jalebi,Desi culture,easy,favorite-foods
+Dosa,Naan,Desi culture,easy,favorite-foods
+Dal,Biryani,Desi culture,easy,favorite-foods
+Chutney,Raita,Desi culture,easy,favorite-foods
+Lassi,Chai,Desi culture,easy,favorite-foods
+Gulab jamun,Kulfi,Desi culture,easy,favorite-foods
+Diwali,Holi,Desi culture,easy,celebrations
+Garba,Bhangra,Desi culture,easy,celebrations
+Diya,Rangoli,Desi culture,easy,celebrations
+Wedding procession,Temple procession,Desi culture,easy,celebrations
+Firecrackers,Colored powder,Desi culture,easy,celebrations
+Dandiya sticks,Hand drums,Desi culture,easy,celebrations
+Sari,Kurta,Desi culture,easy,clothing
+Lehenga,Sherwani,Desi culture,easy,clothing
+Bangles,Anklets,Desi culture,easy,clothing
+Bindi,Nose ring,Desi culture,easy,clothing
+Dupatta,Shawl,Desi culture,easy,clothing
+Jutti,Sandals,Desi culture,easy,clothing
+Movie premiere,Cricket final,Desi culture,easy,screen-and-sound
+Dhol,Sitar,Desi culture,easy,screen-and-sound
+Playback singer,Choreographer,Desi culture,easy,screen-and-sound
+Item number,Ballad,Desi culture,easy,screen-and-sound
+Film poster,Match poster,Desi culture,easy,screen-and-sound
+Dance sequence,Fight sequence,Desi culture,easy,screen-and-sound
+Auto rickshaw,City bus,Desi culture,easy,street-scenes
+Chai stall,Juice cart,Desi culture,easy,street-scenes
+Bazaar,Mall,Desi culture,easy,street-scenes
+Spice shop,Sweet shop,Desi culture,easy,street-scenes
+Railway platform,Bus depot,Desi culture,easy,street-scenes
+Street vendor,Shopkeeper,Desi culture,easy,street-scenes
+Tiffin,Thermos,Desi culture,easy,home-table
+Pressure cooker,Tandoor,Desi culture,easy,home-table
+Steel thali,Banana leaf plate,Desi culture,easy,home-table
+Rolling pin,Spice grinder,Desi culture,easy,home-table
+Mango pickle,Mango shake,Desi culture,easy,home-table
+Papad,Puri,Desi culture,easy,home-table
+Pani puri,Sev puri,Desi culture,medium,street-snacks
+Bhel puri,Chana chaat,Desi culture,medium,street-snacks
+Vada pav,Pav bhaji,Desi culture,medium,street-snacks
+Pakora,Samosa,Desi culture,medium,street-snacks
+Kathi roll,Samosa wrap,Desi culture,medium,street-snacks
+Aloo tikki,Vada,Desi culture,medium,street-snacks
+Idli,Dhokla,Desi culture,medium,breakfast-table
+Poha,Upma,Desi culture,medium,breakfast-table
+Paratha,Thepla,Desi culture,medium,breakfast-table
+Masala dosa,Uttapam,Desi culture,medium,breakfast-table
+Chole bhature,Puri bhaji,Desi culture,medium,breakfast-table
+Filter coffee,Masala chai,Desi culture,medium,breakfast-table
+Butter chicken,Chicken tikka masala,Desi culture,medium,dinner-table
+Palak paneer,Matar paneer,Desi culture,medium,dinner-table
+Rajma,Chole,Desi culture,medium,dinner-table
+Pulao,Biryani,Desi culture,medium,dinner-table
+Sambar,Rasam,Desi culture,medium,dinner-table
+Roti,Rumali roti,Desi culture,medium,dinner-table
+Barfi,Peda,Desi culture,medium,sweets
+Rasgulla,Gulab jamun,Desi culture,medium,sweets
+Kheer,Falooda,Desi culture,medium,sweets
+Shrikhand,Rabri,Desi culture,medium,sweets
+Ladoo,Modak,Desi culture,medium,sweets
+Jalebi,Imarti,Desi culture,medium,sweets
+Mehndi night,Sangeet,Desi culture,medium,wedding-week
+Baraat,Reception entrance,Desi culture,medium,wedding-week
+Wedding mandap,Photo backdrop,Desi culture,medium,wedding-week
+Bridal henna,Bridal jewelry,Desi culture,medium,wedding-week
+Wedding garland,Flower crown,Desi culture,medium,wedding-week
+Haldi ceremony,Mehndi ceremony,Desi culture,medium,wedding-week
+Navratri,Diwali,Desi culture,medium,festive-calendar
+Ganesh Chaturthi,Durga Puja,Desi culture,medium,festive-calendar
+Pongal,Onam,Desi culture,medium,festive-calendar
+Rakhi,Friendship band,Desi culture,medium,festive-calendar
+Eid feast,Diwali dinner,Desi culture,medium,festive-calendar
+Holi colors,Rangoli powder,Desi culture,medium,festive-calendar
+Kathak,Bharatanatyam,Desi culture,medium,arts-stage
+Tabla,Dholak,Desi culture,medium,arts-stage
+Sitar,Veena,Desi culture,medium,arts-stage
+Harmonium,Accordion,Desi culture,medium,arts-stage
+Filmi song,Ghazal,Desi culture,medium,arts-stage
+Garba circle,Bhangra team,Desi culture,medium,arts-stage
+Gully cricket,Club cricket,Desi culture,medium,cricket-crowd
+Tennis ball cricket,Leather ball cricket,Desi culture,medium,cricket-crowd
+IPL,World Cup,Desi culture,medium,cricket-crowd
+Street umpire,Scorekeeper,Desi culture,medium,cricket-crowd
+Team India jersey,IPL jersey,Desi culture,medium,cricket-crowd
+Cricket commentary,Radio score update,Desi culture,medium,cricket-crowd
+Desi student association,Desi dance team,Desi culture,medium,diaspora-life
+Bollywood night,Garba night,Desi culture,medium,diaspora-life
+Indian grocery,Indian buffet,Desi culture,medium,diaspora-life
+Family WhatsApp group,Community WhatsApp group,Desi culture,medium,diaspora-life
+Diwali potluck,Thanksgiving potluck,Desi culture,medium,diaspora-life
+Wedding DJ,College bhangra DJ,Desi culture,medium,diaspora-life
+Garam masala,Chaat masala,Desi culture,hard,pantry-details
+Cumin seeds,Mustard seeds,Desi culture,hard,pantry-details
+Ghee,Butter,Desi culture,hard,pantry-details
+Atta,Maida,Desi culture,hard,pantry-details
+Jaggery,Brown sugar,Desi culture,hard,pantry-details
+Curry leaves,Cilantro,Desi culture,hard,pantry-details
+Naan,Kulcha,Desi culture,hard,bread-basket
+Paratha,Stuffed kulcha,Desi culture,hard,bread-basket
+Chapati,Bajra roti,Desi culture,hard,bread-basket
+Bhatura,Puri,Desi culture,hard,bread-basket
+Laccha paratha,Malabar parotta,Desi culture,hard,bread-basket
+Plain dosa,Paper dosa,Desi culture,hard,bread-basket
+Sweet lassi,Mango lassi,Desi culture,hard,cafe-orders
+Rose milk,Rooh Afza milk,Desi culture,hard,cafe-orders
+Nimbu pani,Jaljeera,Desi culture,hard,cafe-orders
+Cutting chai,Adrak chai,Desi culture,hard,cafe-orders
+Badam milk,Thandai,Desi culture,hard,cafe-orders
+Sweet paan,Mukhwas,Desi culture,hard,cafe-orders
+Film song,Album single,Desi culture,hard,stage-and-screen
+Antakshari,Karaoke night,Desi culture,hard,stage-and-screen
+Dance medley,Film mashup,Desi culture,hard,stage-and-screen
+Wedding choreography,Sangeet rehearsal,Desi culture,hard,stage-and-screen
+Bollywood remix,Bhangra remix,Desi culture,hard,stage-and-screen
+Interval snack,Post-movie chaat,Desi culture,hard,stage-and-screen
+Festival outfit,Wedding guest outfit,Desi culture,hard,family-gatherings
+Mithai box,Dry fruit box,Desi culture,hard,family-gatherings
+Prasad,Festive sweets,Desi culture,hard,family-gatherings
+Host gift,Return gift,Desi culture,hard,family-gatherings
+Family group photo,Wedding portrait,Desi culture,hard,family-gatherings
+Family recipe,Restaurant-style recipe,Desi culture,hard,family-gatherings
