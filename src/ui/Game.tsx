@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { publicView, type GameState } from '../core/game';
+import { privateRoleInfo, publicView, type GameState, type PublicPlayerView } from '../core/game';
+import type { SavedGame } from '../app/appService';
 import { onBackground, setPrivacy } from '../app/platform';
-import { leaderboard, type GameRecord } from '../sessions';
+import { DEFAULT_SCORING, leaderboard, withScoringDefaults, type GameRecord } from '../sessions';
 import { useApp } from './context';
 import { Confirm, Primary, Role, Screen, Sheet } from './pieces';
+import { eliminationCause, playerName, roleNames, signedPoints } from './specialRoles';
 
 function Abandon() {
   const { service } = useApp();
@@ -12,8 +14,9 @@ function Abandon() {
     confirm="Abandon game" danger action={() => service.gameAction({ type: 'abandon' })} />;
 }
 
-function PrivateCard({ name, progress, word, host, reveal, advance }: {
+function PrivateCard({ name, progress, word, role, host, reveal, advance }: {
   name: string; progress: string; word: string | null; host?: boolean; reveal: () => Promise<unknown>; advance: () => Promise<unknown>;
+  role?: ReturnType<typeof privateRoleInfo>;
 }) {
   const { run, busy } = useApp();
   const [visible, setVisible] = useState(false);
@@ -61,8 +64,11 @@ function PrivateCard({ name, progress, word, host, reveal, advance }: {
     <p>{host ? 'Private word check for' : 'Pass the phone to'}</p><h1 className="pass-name">{name}</h1></header>
     <div className="card-space"><div className={'secret-card' + (visible ? ' turned' : '') + (snap ? ' snap' : '')}>
       <div className="card-back" aria-hidden="true"><div className="card-inset"><span className="card-diamond" /></div></div>
-      <div className="card-face">{visible && (word === null ? <><h2><Role faction="mrwhite">You’re Mr. White</Role></h2><p>You have no word. Listen closely and blend in.</p></> :
-        <><strong className="secret-word">{word}</strong><small>Only you can see this.</small></>)}</div>
+      <div className={'card-face' + (role ? ' with-role' : '')}>{visible && <>
+        {word === null ? <><h2><Role faction="mrwhite">You’re Mr. White</Role></h2><p>You have no word. Listen closely and blend in.</p></> :
+          <><strong className="secret-word">{word}</strong><small>Only you can see this.</small></>}
+        {role && <div className="card-role"><strong>{role.roleName}</strong><small>{role.description}</small></div>}
+      </>}</div>
     </div></div>
     <footer className="actions">{visible ? <Primary onClick={hideNext}>{host ? 'Hide the word' : 'Hide and pass on'}</Primary> :
       <button className={'primary hold' + (holding ? ' holding' : '')} disabled={busy}
@@ -81,19 +87,41 @@ function Discussion({ game }: { game: GameState }) {
   const [vote, setVote] = useState<string>();
   const view = publicView(game);
   const alive = view.players.filter(p => p.alive);
-  const out = view.players.filter(p => !p.alive);
+  const ghosts = view.players.filter(p => p.ghost);
+  const out = view.players.filter(p => !p.alive && !p.ghost);
   const target = alive.find(p => p.profileId === vote);
+  function eliminatedRow(p: PublicPlayerView) {
+    const event = game.eliminations.find(e => e.profileId === p.profileId);
+    return <div className="row" key={p.profileId}><span>{p.name}<small>{event && eliminationCause(event, view.players)}</small></span>
+      {p.faction && <Role faction={p.faction} />}</div>;
+  }
   return <Screen title={'Round ' + view.round} context="Give a clue about your word. Listen for the odd one out, then vote together." back={false}
     actions={<><Primary onClick={() => select(true)}>Record elimination</Primary><Abandon /></>}>
+    {view.memePerformerId && <p className="notice"><strong>{playerName(view.players, view.memePerformerId)} mimes their clue this round</strong><small>No talking during the mime.</small></p>}
     <section><h2>At the table <span className="count">{alive.length} playing</span></h2>{alive.map(p => <div className="row" key={p.profileId}>
       <span>{p.name}</span>{p.profileId === view.startingPlayerId && <span className="accent">Starts the round</span>}</div>)}</section>
-    <section><h2>Eliminated</h2>{out.length ? out.map(p => <div className="row" key={p.profileId}>{p.name}{p.faction && <Role faction={p.faction} />}</div>) : <p>No one is out yet.</p>}</section>
+    {ghosts.length > 0 && <section><h2>Ghosts</h2><small>Each ghost still talks and votes.</small>{ghosts.map(eliminatedRow)}</section>}
+    {(out.length > 0 || !ghosts.length) && <section><h2>Eliminated</h2>{out.length ? out.map(eliminatedRow) : <p>No one is out yet.</p>}</section>}
     {selecting && <Sheet title="Who did the table vote out?" close={() => select(false)}>{alive.map(p =>
       <button className="row link" key={p.profileId} onClick={() => { select(false); setVote(p.profileId); }}>Vote out {p.name}</button>)}</Sheet>}
     {target && <Sheet title={<>Vote out <span className="strike">{target.name}</span>?</>} close={() => setVote(undefined)}>
-      <p>This ends the round. {target.name} will leave the table.</p><Primary onClick={() => {
+      <p>This records the table’s vote for round {view.round}.</p><Primary onClick={() => {
         run(async () => { await service.gameAction({ type: 'eliminate', profileId: target.profileId }); setVote(undefined); });
       }}>Confirm: {target.name} is out</Primary></Sheet>}
+  </Screen>;
+}
+function Revenge({ game, revengerId }: { game: SavedGame; revengerId: string }) {
+  const { service, run } = useApp();
+  const targets = publicView(game).players.filter(p => p.alive && p.profileId !== revengerId);
+  const target = targets.find(p => p.profileId === game.revengeTargetId);
+  const select = (id?: string) => run(() => service.selectRevengeTarget(revengerId, id));
+  return <Screen back={false} title={playerName(game.players, revengerId) + ' takes revenge'}
+    context="Choose one surviving player to take out with you." actions={<Abandon />}>
+    {targets.map(p => <button className="row link" key={p.profileId} onClick={() => select(p.profileId)}>{p.name}</button>)}
+    {target && <Sheet title={'Take ' + target.name + ' out?'} close={() => select()}>
+      <p>This uses the Revenger’s only pick.</p>
+      <Primary onClick={() => run(() => service.gameAction({ type: 'revenger_pick', profileId: revengerId, targetId: target.profileId }))}>Confirm pick</Primary>
+    </Sheet>}
   </Screen>;
 }
 function Guess({ game }: { game: GameState }) {
@@ -125,6 +153,8 @@ export function Results({ record, live }: { record: GameRecord; live?: boolean }
   const showWords = record.status !== 'abandoned' || state.history.events.some(event => event.gameId === record.gameId) ||
     (state.currentGame?.gameId === record.gameId && state.currentGame.pairConsumed);
   const winner = record.winner;
+  const duel = record.duelOutcome;
+  const scoring = withScoringDefaults(record.scoring);
   const title = winner && winner !== 'draw' ? <Role faction={winner}>{outcome(record)}</Role> : outcome(record);
   return <Screen title={<span className="result-heading">{title}</span>} context={state.competitive.sessions.find(s => s.id === record.sessionId)?.name ?? 'Standalone game'} back={!live}
     actions={<>{live && <Primary onClick={() => run(async () => {
@@ -133,27 +163,55 @@ export function Results({ record, live }: { record: GameRecord; live?: boolean }
     })}>Play again</Primary>}<button className="text-button" onClick={home}>Home</button></>}>
     {showWords && <div className="pair-cards">{(['civilian','undercover'] as const).map(f =>
       <div key={f}><Role faction={f}>{f === 'civilian' ? 'Civilian word' : 'Undercover word'}</Role><strong>{f === 'civilian' ? record.pair.civilianWord : record.pair.undercoverWord}</strong></div>)}</div>}
-    <section><h2>Table results</h2>{record.players.map(p => <div key={p.profileId} className="row"><div><strong>{p.name}</strong>
+    {duel && <section><h2>Duel outcome</h2>{'winnerId' in duel ?
+      <p>{playerName(record.players, duel.winnerId)} outlasted {playerName(record.players, duel.loserId)}{record.status === 'abandoned' ?
+        '. No points awarded.' : ': ' + signedPoints(scoring.duelistWin) + ' / ' + signedPoints(scoring.duelistLoss)}</p> :
+      <p>Both duelists fell in the same round. Neither earns a duel adjustment.</p>}</section>}
+    <section><h2>Table results</h2>{record.players.map(p => <div key={p.profileId} className="row"><div><strong>{p.name}</strong>{p.role && <span className="count">{roleNames[p.role]}</span>}
       <small><Role faction={p.faction} />{showWords && p.word && ', ' + p.word}</small></div>
-      <div className="numeric"><b className={p.totalPoints ? 'accent' : 'dim'}>{p.totalPoints > 0 ? '+' : ''}{p.totalPoints}</b>
+      <div className="numeric"><b className={p.totalPoints ? 'accent' : 'dim'}>{signedPoints(p.totalPoints)}</b>
+        {p.adjustments.length > 0 && <small>{p.basePoints} base {p.adjustments.map(a => signedPoints(a.points)).join(' ')} adjustment</small>}
         {record.sessionId && <small>{totals.find(t => t.profileId === p.profileId)?.points ?? 0} in session</small>}</div></div>)}</section>
     <section><h2>Elimination order</h2>{record.eliminations.length ? <ol>{record.eliminations.map(e => <li key={e.order}>
-      {record.players.find(p => p.profileId === e.profileId)?.name} <small>Round {e.round}</small></li>)}</ol> : <p>No one was eliminated.</p>}</section></Screen>;
+      {playerName(record.players, e.profileId)} <small>Round {e.round}, {eliminationCause(e, record.players)}</small></li>)}</ol> : <p>No one was eliminated.</p>}</section></Screen>;
 }
 export function Game() {
-  const { state, service, home } = useApp();
+  const { state, service, home, run } = useApp();
   const game = state.currentGame;
   const phase = game?.phase;
   const protect = phase?.kind === 'reveal' || phase?.kind === 'resolving';
   useEffect(() => { setPrivacy(protect); return () => { void setPrivacy(false); }; }, [protect]);
   if (!game || !phase) return <Screen title="No current game" actions={<Primary onClick={home}>Home</Primary>} />;
+  const announcement = game.eliminations.find(e => e.order === game.announcementOrder);
+  if (announcement) {
+    const name = playerName(game.players, announcement.profileId);
+    const trigger = playerName(game.players, announcement.triggeredBy);
+    return <Screen back={false} title={'Round ' + announcement.round}><Sheet title={name + ' is out'}>
+      <p>{announcement.cause === 'lovers' ? name + ' was in love with ' + trigger + ' and leaves too.' :
+        trigger + ' took ' + name + ' out with them.'}</p>
+      <Primary onClick={() => run(() => service.acknowledgeElimination(game.gameId, announcement.order))}>Continue</Primary>
+    </Sheet></Screen>;
+  }
   if (phase.kind === 'reveal') {
     const player = game.players[phase.index]!;
-    return <PrivateCard key={game.gameId} name={player.name} word={player.word} progress={(phase.index + 1) + ' of ' + game.players.length}
+    const role = privateRoleInfo(game, player.profileId);
+    if (role) {
+      role.description = role.description.replace(role.roleName + '. ', '');
+      if (player.role === 'duelist') {
+        const session = state.competitive.sessions.find(s => s.id === game.sessionId);
+        const scoring = withScoringDefaults(session?.scoring ?? DEFAULT_SCORING);
+        role.description = 'Your rival is ' + role.partnerName + '. ' + signedPoints(scoring.duelistWin) + ' if they fall first, ' +
+          signedPoints(scoring.duelistLoss) + ' if you do. Neither scores for the duel if both fall this round.';
+      }
+    }
+    return <PrivateCard key={player.profileId} name={player.name} word={player.word} role={role} progress={(phase.index + 1) + ' of ' + game.players.length}
       reveal={() => service.gameAction({ type: 'reveal_show' })} advance={() => service.gameAction({ type: 'reveal_hide_next' })} />;
   }
   if (phase.kind === 'discussion') return <Discussion game={game} />;
-  if (phase.kind === 'resolving') return <Guess game={game} />;
+  if (phase.kind === 'resolving') {
+    const pending = game.pending[0]!;
+    return pending.kind === 'revenger_pick' ? <Revenge game={game} revengerId={pending.profileId} /> : <Guess key={pending.profileId} game={game} />;
+  }
   const record = state.competitive.records.find(r => r.gameId === game.gameId);
   return record ? <Results record={record} live /> : <Screen back={false} title="Saving results…" />;
 }

@@ -1,10 +1,15 @@
 import { useState } from 'react';
-import { validateSetup } from '../core/game';
+import { planRoles, validateRoles, validateSetup, type SpecialRoleConfig } from '../core/game';
+import { seededRng } from '../core/rng';
 import { ADULT_CATEGORY_KEY } from '../selection';
 import { DIFFICULTIES } from '../words/types';
 import { useApp, type Failure } from './context';
 import { LibraryTopics } from './LibraryTopics';
-import { GameOptions, joinNames, NameForm, Primary, Provenance, Screen, Toggle, toggleItem } from './pieces';
+import { GameOptions, joinNames, NameForm, Primary, Provenance, Screen, Stepper, Toggle, toggleItem } from './pieces';
+import { roleRules } from './specialRoles';
+
+const defaultRoles: SpecialRoleConfig = { mode: 'off', enabled: roleRules.map(r => r.type), randomCount: 1 };
+const modeNames = { off: 'Off', all: 'All enabled', random: 'Random' } as const;
 
 const messages: Record<Failure,string> = {
   no_libraries: 'Turn on a word library to deal a pair.',
@@ -12,12 +17,20 @@ const messages: Record<Failure,string> = {
   exhausted: 'Every matching pair has been played. Widen your filters, import pairs or reset word history.',
 };
 export function Setup({ failure, sessionId }: { failure?: Failure; sessionId?: string | null }) {
-  const { state, service, go, run } = useApp();
+  const { state, service, go, run, busy } = useApp();
   const { competitive, settings } = state;
   const active = competitive.sessions.find(s => s.id === competitive.activeSessionId);
   const profiles = competitive.profiles.filter(p => !p.archived);
   const [ids, setIds] = useState(competitive.lastRoster.filter(id => profiles.some(p => p.id === id)));
-  const [game, setGame] = useState(settings.game);
+  const [options, setGame] = useState(settings.game);
+  const game = { ...options, specialRoles: settings.game.specialRoles };
+  const roles = game.specialRoles ?? defaultRoles;
+  const roleErrors = validateRoles(ids.length, roles);
+  // The preview uses a separate RNG so opening setup never changes the deal.
+  const roleNotes = [...new Set([...roleErrors, ...planRoles(ids.length, roles, seededRng(0)).notes])];
+  function changeRoles(patch: Partial<SpecialRoleConfig>) {
+    run(() => service.updateSettings({ game: { ...settings.game, specialRoles: { ...roles, ...patch } } }));
+  }
   const [draft, setFilters] = useState(settings.filters);
   const filters = { ...draft, excludedTopics: settings.filters.excludedTopics };
   const [session, setSession] = useState(sessionId === undefined ? active?.id ?? null : sessionId);
@@ -33,7 +46,7 @@ export function Setup({ failure, sessionId }: { failure?: Failure; sessionId?: s
   }
   return <Screen title="Game setup" context="Choose who’s playing, then deal the words." actions={<>
     {reason && <div className="notice" role="alert">{messages[reason]} <button onClick={() => go({ page: 'bank' })}>Open word bank</button></div>}
-    <Primary disabled={!!errors.length || !filters.libraryIds.length} onClick={start}>Start a game</Primary></>}>
+    <Primary disabled={!!errors.length || !!roleErrors.length || !filters.libraryIds.length} onClick={start}>Start a game</Primary></>}>
     <section><h2>Players <span className="count">{ids.length} selected</span></h2>
     {!profiles.length && <p>No players yet. Add the people at the table to get started.</p>}
     <div className="chips">{profiles.map(p => <button key={p.id} aria-pressed={ids.includes(p.id)} onClick={() => setIds(toggleItem(ids,p.id))}>{p.name}</button>)}</div>
@@ -42,6 +55,20 @@ export function Setup({ failure, sessionId }: { failure?: Failure; sessionId?: s
       <option value={active.id}>Session: {active.name}</option><option value="">Standalone (not scored)</option></select></label></section>}
     <section><h2>Game settings</h2><GameOptions value={game} change={setGame} />
     {errors.length > 0 && <p className="notice" aria-live="polite">{errors.join(' ')}</p>}</section>
+    <details><summary>Special roles <small>{modeNames[roles.mode]}</small></summary>
+      <fieldset disabled={busy}><legend className="sr-only">Special role mode</legend>
+        <div className="chips">{(['off', 'all', 'random'] as const).map(mode =>
+          <button key={mode} aria-pressed={roles.mode === mode} onClick={() => changeRoles({ mode })}>{modeNames[mode]}</button>)}</div>
+        {roles.mode === 'random' && <Stepper label="Number of roles" name="role count" value={roles.randomCount}
+          max={roleRules.length} change={randomCount => changeRoles({ randomCount })} />}
+        <fieldset disabled={roles.mode === 'off'}><legend className="sr-only">Enabled roles</legend>
+          {roleRules.map(role => <Toggle key={role.type} label={role.name} hint={role.rule}
+            value={roles.mode !== 'off' && roles.enabled.includes(role.type)}
+            onChange={() => changeRoles({ enabled: toggleItem(roles.enabled, role.type) })} />)}
+        </fieldset>
+      </fieldset>
+    </details>
+    {roleNotes.length > 0 && <div className="notice" aria-live="polite">{roleNotes.map(note => <p key={note}>{note}</p>)}</div>}
     <section><h2>Word libraries</h2>{state.wordbank.libraries.map(l => {
       const counts = stats.libraries.find(c => c.libraryId === l.id)!;
       return <div key={l.id}><Toggle label={<>{l.name}<Provenance value={l.provenance} /></>} hint={counts.unplayed + ' unplayed of ' + counts.total}

@@ -60,10 +60,16 @@ function StorageState() {
       <Confirm label="Start this data fresh (quarantine)" title={'Start ' + key + ' fresh?'} detail="The unreadable document and its backup will be kept in quarantine on this device."
         confirm="Quarantine and start fresh" danger action={() => service.recover(key,true)} /></section>)}</Screen>;
 }
+const homeRoute: Route = { page: 'home' };
 export function App({ service }: { service: AppService }) {
   const state = useSyncExternalStore(service.subscribe,service.getSnapshot,service.getSnapshot);
-  const [stack, setStack] = useState<Route[]>([{ page: 'home' }]);
-  const route = stack[stack.length - 1]!;
+  const [stack, setStack] = useState<Route[]>([]);
+  const route = stack.at(-1) ?? homeRoute;
+  if (state.ready && !stack.length) {
+    const game = state.currentGame;
+    const resolving = game?.phase.kind === 'resolving' || game?.announcementOrder !== undefined;
+    setStack(resolving ? [{ page: 'home' }, { page: 'game' }] : [{ page: 'home' }]);
+  }
   const [busy, setBusy] = useState(false);
   const lock = useRef(false);
   const [toast, setToast] = useState('');

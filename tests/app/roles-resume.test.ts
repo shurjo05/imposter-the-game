@@ -33,6 +33,8 @@ it('retains roles, pending interactions and scoring adjustments across v2 reload
   await app.init();
   expect(app.getSnapshot().currentGame).toEqual(pending);
   let game = await app.gameAction({ type: 'revenger_pick', profileId: revenger.profileId, targetId: target.profileId });
+  await app.acknowledgeElimination(game.gameId, game.announcementOrder!);
+  game = app.getSnapshot().currentGame!;
   if (!game.winner) {
     const spy = game.players.find(p => p.faction === 'undercover')!;
     game = await app.gameAction({ type: 'eliminate', profileId: spy.profileId });

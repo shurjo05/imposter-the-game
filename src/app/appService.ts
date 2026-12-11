@@ -1,4 +1,4 @@
-import { createGame, applyAction, validateSetup } from '../core/game';
+import { createGame, applyAction, validateRoles, validateSetup } from '../core/game';
 import type { GameAction, GameState, GameSettings } from '../core/game';
 import { newId } from '../core/rng';
 import type { Rng } from '../core/rng';
@@ -19,7 +19,10 @@ import { bankSchema, competitiveSchema, defaultSettings, gameSchema, historySche
 import { bundledBank } from './bundled';
 
 export type Format = 'csv' | 'json';
-export type SavedGame = GameState & { filters?: SelectionFilters; conceptTags?: string[]; startPending?: boolean };
+export type SavedGame = GameState & {
+  filters?: SelectionFilters; conceptTags?: string[]; startPending?: boolean;
+  announcementOrder?: number; revengeTargetId?: string;
+};
 interface Documents {
   wordbank: WordBank;
   history: PlayHistory & { resetGameId?: string };
@@ -39,8 +42,8 @@ export interface Setup {
   filters: SelectionFilters;
 }
 export type StartResult = { ok: true; game: SavedGame } | Extract<SelectionResult, { ok: false }>;
-export function inProgress(game: GameState | null): boolean {
-  return !!game && game.phase.kind !== 'finished' && game.phase.kind !== 'abandoned';
+export function inProgress(game: SavedGame | null): boolean {
+  return !!game && (game.announcementOrder !== undefined || (game.phase.kind !== 'finished' && game.phase.kind !== 'abandoned'));
 }
 function freeze<T>(value: T): T {
   if (value && typeof value === 'object' && !Object.isFrozen(value)) {
@@ -113,7 +116,7 @@ export class AppService {
       if (currentGame) {
         if (currentGame.startPending) await this.finishStart(currentGame);
         if (currentGame.pairConsumed && history.resetGameId !== currentGame.gameId) await this.consume(currentGame);
-        if (!inProgress(currentGame)) await this.finalize(currentGame);
+        if (currentGame.phase.kind === 'finished' || currentGame.phase.kind === 'abandoned') await this.finalize(currentGame);
       }
       this.publish({ ready: true });
     } catch (e) {
@@ -159,7 +162,8 @@ export class AppService {
     const { competitive, currentGame, wordbank, settings, history } = this.state;
     if (inProgress(currentGame)) throw new Error('Finish or abandon the current game first.');
     if (input.sessionId !== null && input.sessionId !== competitive.activeSessionId) throw new Error('Choose the active session or play standalone.');
-    const errors = validateSetup(input.profileIds.length, input.settings);
+    const errors = [...validateSetup(input.profileIds.length, input.settings),
+      ...validateRoles(input.profileIds.length, input.settings.specialRoles)];
     if (errors.length) throw new Error(errors.join(' '));
     const players = input.profileIds.map(profileId => {
       const p = competitive.profiles.find(p => p.id === profileId && !p.archived);
@@ -180,11 +184,41 @@ export class AppService {
     return this.enqueue(async () => {
       const current = this.state.currentGame;
       if (!current) throw new Error('Start a game first.');
-      const { state, effects } = applyAction(current, action, { rng: this.rng, now: this.now() });
+      if (current.announcementOrder !== undefined && action.type !== 'abandon') throw new Error('Continue past the elimination first.');
+      const result = applyAction(current, action, { rng: this.rng, now: this.now() });
+      const { effects } = result;
+      const state: SavedGame = result.state;
+      if (state !== current) {
+        delete state.revengeTargetId;
+        delete state.announcementOrder;
+        const automatic = state.eliminations.slice(current.eliminations.length).find(e => e.cause !== 'vote');
+        if (automatic) state.announcementOrder = automatic.order;
+      }
       if (effects.some(e => e.type === 'consume_pair')) await this.consume(current);
       if (state !== current) await this.save('currentGame', state);
       if (effects.some(e => e.type === 'game_over')) await this.finalize(state);
       return state;
+    });
+  }
+  acknowledgeElimination(gameId: string, order: number) {
+    return this.enqueue(async () => {
+      const current = this.state.currentGame;
+      if (current?.gameId !== gameId || current.announcementOrder !== order) return;
+      const next = current.eliminations.find(e => e.order > order && e.cause !== 'vote');
+      await this.save('currentGame', { ...current, announcementOrder: next?.order });
+    });
+  }
+  selectRevengeTarget(profileId: string, targetId: string | undefined) {
+    return this.enqueue(async () => {
+      const current = this.state.currentGame;
+      const pending = current?.pending[0];
+      if (!current || current.announcementOrder !== undefined || pending?.kind !== 'revenger_pick' || pending.profileId !== profileId) {
+        throw new Error('No revenge pick is pending for this player.');
+      }
+      if (targetId !== undefined && !current.players.some(p => p.profileId === targetId && p.eliminatedAtOrder === null && p.profileId !== profileId)) {
+        throw new Error('Choose a surviving player for revenge.');
+      }
+      await this.save('currentGame', { ...current, revengeTargetId: targetId });
     });
   }
   rematch(): Promise<StartResult> {

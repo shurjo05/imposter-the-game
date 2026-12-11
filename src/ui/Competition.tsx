@@ -1,16 +1,24 @@
 import { useState } from 'react';
 import { inProgress } from '../app/appService';
-import { DEFAULT_SCORING, defaultSessionName, leaderboard, playerStats, sessionSummary, type ScoringConfig } from '../sessions';
+import { DEFAULT_SCORING, defaultSessionName, leaderboard, playerStats, sessionSummary, withScoringDefaults, type ScoringConfig } from '../sessions';
 import { useApp } from './context';
 import { outcome } from './Game';
 import { Confirm, countLabel, date, Icon, joinNames, NameForm, percent, Primary, Role, Screen } from './pieces';
+import { roleNames, signedPoints } from './specialRoles';
 
 const factions = ['civilian', 'undercover', 'mrwhite'] as const;
-function Scoring({ value, change }: { value: ScoringConfig; change: (v: ScoringConfig) => void }) {
-  const keys = ['civilianWin','undercoverWin','mrWhiteWin'] as const;
-  return <fieldset><legend>Points for a win</legend>{factions.map((f,i) => <label className="row" key={f}><Role faction={f} />
-    <input className="number" type="number" step="1" aria-label={f + ' win points'} value={Number.isNaN(value[keys[i]!]) ? '' : value[keys[i]!]}
-      onChange={e => change({ ...value, [keys[i]!]: e.target.valueAsNumber })} /></label>)}</fieldset>;
+const scoringFields = [
+  ['civilianWin', <Role faction="civilian">Civilian win</Role>],
+  ['undercoverWin', <Role faction="undercover">Undercover win</Role>],
+  ['mrWhiteWin', <Role faction="mrwhite">Mr. White win</Role>],
+  ['duelistWin', 'Duelist win'], ['duelistLoss', 'Duelist loss'],
+] as const;
+function Scoring({ value, change }: { value: ScoringConfig; change?: (v: ScoringConfig) => void }) {
+  const points = withScoringDefaults(value);
+  return <fieldset><legend>Points</legend>{scoringFields.map(([key, label]) => change ?
+    <label className="row" key={key}>{label}<input className="number" type="number" step="1"
+      value={Number.isNaN(points[key]) ? '' : points[key]} onChange={e => change({ ...points, [key]: e.target.valueAsNumber })} /></label> :
+    <div className="row" key={key}>{label}<span>{signedPoints(points[key])}</span></div>)}</fieldset>;
 }
 export function NewSession() {
   const { service, run, go } = useApp();
@@ -73,7 +81,7 @@ export function SessionDetail({ id }: { id: string }) {
     <details><summary>Session scoring {session.scoringLocked && <small>Locked</small>}</summary>
       {!archived && !session.scoringLocked ? <><Scoring value={scoring} change={change} /><button className="outline" disabled={!Object.values(scoring).every(Number.isInteger)}
         onClick={() => run(async () => { await service.updateSessionScoring(id,scoring); notify('Session scoring saved.'); })}>Save scoring</button></> :
-        factions.map((f,i) => <div className="row" key={f}><Role faction={f} /><span>{countLabel([session.scoring.civilianWin,session.scoring.undercoverWin,session.scoring.mrWhiteWin][i]!, 'point')}</span></div>)}</details>
+        <Scoring value={session.scoring} />}</details>
     </Screen>;
 }
 export function Players() {
@@ -90,10 +98,14 @@ export function Players() {
 function StatsSection({ title, stats }: { title: string; stats: ReturnType<typeof playerStats> }) {
   return <section><h2>{title}</h2>
     {!stats.games && <p>Play a scored game to start these stats.</p>}
-    <dl>{Object.entries({ Points: stats.points, Games: stats.games, Wins: stats.wins, 'Win rate': percent(stats.winRate),
+    <dl>{Object.entries({ Points: stats.points, 'Base points': stats.points - stats.adjustmentPoints,
+      'Adjustment points': signedPoints(stats.adjustmentPoints), Games: stats.games, Wins: stats.wins, 'Win rate': percent(stats.winRate),
+      'Duel wins': stats.duelWins, 'Duel losses': stats.duelLosses,
       'First eliminated': stats.timesEliminatedFirst, 'Current win streak': stats.currentStreak, 'Longest win streak': stats.longestStreak }).map(([k,v]) =>
       <div className="row" key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-    <h3>By faction</h3>{factions.map(f => <div className="row" key={f}><Role faction={f} /><small>{countLabel(stats.byFaction[f].games, 'game')}, {countLabel(stats.byFaction[f].wins, 'win')}, {percent(stats.byFaction[f].winRate)}</small></div>)}</section>;
+    <h3>By faction</h3>{factions.map(f => <div className="row" key={f}><Role faction={f} /><small>{countLabel(stats.byFaction[f].games, 'game')}, {countLabel(stats.byFaction[f].wins, 'win')}, {percent(stats.byFaction[f].winRate)}</small></div>)}
+    <h3>By special role</h3>{(Object.keys(roleNames) as (keyof typeof roleNames)[]).map(role =>
+      <div className="row" key={role}><span>{roleNames[role]}</span><small>{countLabel(stats.roleCounts[role], 'game')}</small></div>)}</section>;
 }
 export function Profile({ id }: { id: string }) {
   const { state, service, go, notify } = useApp();

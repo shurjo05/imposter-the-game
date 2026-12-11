@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import { AppService } from '../../src/app/appService';
 import { bundledBank } from '../../src/app/bundled';
-import { DEFAULT_GAME_SETTINGS } from '../../src/core/game';
+import { DEFAULT_GAME_SETTINGS, privateRoleInfo, publicView, type SpecialRoleConfig } from '../../src/core/game';
 import { seededRng } from '../../src/core/rng';
-import { leaderboard } from '../../src/sessions';
+import { DEFAULT_SCORING, leaderboard, playerStats } from '../../src/sessions';
 import { MemoryAdapter } from '../../src/storage/memoryAdapter';
 import { DocumentStore } from '../../src/storage/store';
 import { createEmptyBank } from '../../src/words/bank';
@@ -18,11 +18,15 @@ async function table(seed = 12, bank = bundledBank) {
   const setup = { profileIds: ids, settings: DEFAULT_GAME_SETTINGS, filters: app.getSnapshot().settings.filters, sessionId: null };
   return { app, store, adapter, setup, reopen: () => new AppService(store,seededRng(seed),clock) };
 }
-async function win(app: AppService) {
+async function revealTable(app: AppService) {
   for (const _player of app.getSnapshot().currentGame!.players) {
     await app.gameAction({ type: 'reveal_show' });
     await app.gameAction({ type: 'reveal_hide_next' });
   }
+  return app.getSnapshot().currentGame!;
+}
+async function win(app: AppService) {
+  await revealTable(app);
   const spy = app.getSnapshot().currentGame!.players.find(p => p.faction === 'undercover')!;
   await app.gameAction({ type: 'eliminate', profileId: spy.profileId });
 }
@@ -32,6 +36,90 @@ function board(app: AppService, id: string) {
 }
 
 describe('the offline table', () => {
+  const allRoles: SpecialRoleConfig = { mode: 'all', enabled: ['lovers', 'revenger', 'ghost', 'duelists', 'mrmeme'], randomCount: 5 };
+  const smallBank = { ...bundledBank, pairs: bundledBank.pairs.slice(0, 3) };
+  it('plays a role session through a ghost, a revenge pick, linked lovers, a guess and a scored duel', async () => {
+    const { app, setup, reopen } = await table(31, smallBank);
+    const extra = await Promise.all(['Sam', 'Maya', 'Arjun'].map(name => app.addProfile(name)));
+    const scoring = { ...DEFAULT_SCORING, duelistWin: 4, duelistLoss: -3 };
+    const sessionId = await app.startSession('Role night', scoring);
+    await app.startGame({ ...setup, profileIds: [...setup.profileIds, ...extra], sessionId,
+      settings: { ...setup.settings, mrWhiteCount: 1, specialRoles: allRoles } });
+    await expect(app.updateSessionScoring(sessionId, DEFAULT_SCORING)).rejects.toThrow(/locked/);
+    const initial = await revealTable(app);
+    const ghost = initial.players.find(p => p.role === 'ghost')!;
+    const revenger = initial.players.find(p => p.role === 'revenger')!;
+    const lover = initial.players.find(p => p.role === 'lover' && p.faction === 'civilian')!;
+    const white = initial.players.find(p => p.faction === 'mrwhite')!;
+    const spy = initial.players.find(p => p.faction === 'undercover')!;
+    expect(privateRoleInfo(initial, white.profileId)).toMatchObject({ roleName: 'Lover', partnerName: lover.name });
+    expect(initial.memePerformerId).toBeTruthy();
+    const afterGhost = await app.gameAction({ type: 'eliminate', profileId: ghost.profileId });
+    expect(publicView(afterGhost).players.find(p => p.profileId === ghost.profileId)).toMatchObject({ alive: false, ghost: true });
+    expect(afterGhost.memePerformerId).not.toBe(initial.memePerformerId);
+    await app.gameAction({ type: 'eliminate', profileId: revenger.profileId });
+    async function reload() {
+      const next = reopen();
+      await next.init(smallBank);
+      expect(next.getSnapshot().ready).toBe(true);
+      return next;
+    }
+    const pick = await reload();
+    expect(pick.getSnapshot().currentGame?.pending[0]).toEqual({ kind: 'revenger_pick', profileId: revenger.profileId });
+    expect(pick.getSnapshot().settings.game.specialRoles).toEqual(allRoles);
+    await expect(pick.selectRevengeTarget(revenger.profileId, ghost.profileId)).rejects.toThrow(/surviving/);
+    await pick.selectRevengeTarget(revenger.profileId, lover.profileId);
+    const confirmed = await reload();
+    expect(confirmed.getSnapshot().currentGame?.revengeTargetId).toBe(lover.profileId);
+    const chain = await confirmed.gameAction({ type: 'revenger_pick', profileId: revenger.profileId, targetId: lover.profileId });
+    expect(chain.eliminations.slice(2)).toEqual([
+      { order: 3, round: 2, profileId: lover.profileId, cause: 'revenge', triggeredBy: revenger.profileId },
+      { order: 4, round: 2, profileId: white.profileId, cause: 'lovers', triggeredBy: lover.profileId },
+    ]);
+    for (const order of [3, 4]) {
+      const notice = await reload();
+      expect(notice.getSnapshot().currentGame?.announcementOrder).toBe(order);
+      await notice.acknowledgeElimination(chain.gameId, order);
+    }
+    const guess = await reload();
+    expect(guess.getSnapshot().currentGame?.pending[0]).toEqual({ kind: 'mrwhite_guess', profileId: white.profileId });
+    await guess.gameAction({ type: 'mrwhite_guess', profileId: white.profileId, correct: false });
+    await guess.gameAction({ type: 'eliminate', profileId: spy.profileId });
+    const finished = await reload();
+    await finished.init(smallBank);
+    const { records, sessions } = finished.getSnapshot().competitive;
+    expect(records).toHaveLength(1);
+    expect(records[0]).toMatchObject({ winner: 'civilian', duelOutcome: { winnerId: spy.partnerId, loserId: spy.profileId } });
+    expect(playerStats(records, spy.partnerId!, { sessionId }, sessions)).toMatchObject({
+      points: 6, duelWins: 1, roleCounts: { duelist: 1 }, adjustmentPoints: 4,
+    });
+    expect(playerStats(records, spy.profileId, 'all', sessions)).toMatchObject({ points: -3, duelLosses: 1, adjustmentPoints: -3 });
+    expect(board(finished, sessionId).find(p => p.profileId === ghost.profileId)?.points).toBe(2);
+  });
+  it('keeps the classic deal, round starters, vote and scores when roles are switched off', async () => {
+    const { app, setup } = await table(12, smallBank);
+    const store = new DocumentStore(new MemoryAdapter());
+    await store.save('competitive', app.getSnapshot().competitive);
+    const off = new AppService(store, seededRng(12), clock);
+    await off.init(smallBank);
+    await off.startGame({ ...setup, settings: { ...setup.settings, specialRoles: { ...allRoles, mode: 'off' } } });
+    await app.startGame(setup);
+    const classic = await revealTable(app);
+    const disabled = await revealTable(off);
+    expect({ ...disabled, settings: classic.settings, gameId: classic.gameId }).toEqual(classic);
+    const spy = classic.players.find(p => p.faction === 'undercover')!;
+    for (const service of [app, off]) await service.gameAction({ type: 'eliminate', profileId: spy.profileId });
+    const record = app.getSnapshot().competitive.records[0]!;
+    expect({ ...off.getSnapshot().competitive.records[0], settings: record.settings, gameId: record.gameId }).toEqual(record);
+  });
+  it('rejects role validation errors and allows a random count that only produces a planning note', async () => {
+    const { app, setup } = await table(12, smallBank);
+    const settings = { ...setup.settings, specialRoles: allRoles };
+    await expect(app.startGame({ ...setup, settings })).rejects.toThrow(/distinct players/);
+    const random = { ...allRoles, mode: 'random' as const };
+    await expect(app.startGame({ ...setup, settings: { ...settings, specialRoles: random } })).resolves.toMatchObject({ ok: true });
+    expect(app.getSnapshot().currentGame?.activeRoles).toHaveLength(4);
+  });
   it('finishes a classic game, locks scoring and awards the winning faction session points', async () => {
     const { app, setup, reopen } = await table();
     const id = await app.startSession('Friday night');

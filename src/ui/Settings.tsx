@@ -2,6 +2,7 @@ import { useState } from 'react';
 import license from '../../data/source/masjv/LICENSE?raw';
 import { useApp } from './context';
 import { GameOptions, Primary, Role, Screen, Toggle } from './pieces';
+import { roleRules } from './specialRoles';
 
 export function Settings() {
   const { state, service, run, notify } = useApp();
@@ -21,7 +22,8 @@ export function Settings() {
       <p><Role faction="civilian" /> players share a word. They win when at least one survives and every other faction is out.</p>
       <p><Role faction="undercover" /> players share a different word. They win when at least one survives, no <Role faction="mrwhite" /> remains, and they equal or outnumber the civilians.</p>
       <p><Role faction="mrwhite" /> gets no word. When voted out, they win immediately by guessing the civilian word. A sole surviving Mr. White also wins.</p>
-      <p>Resolve pending guesses before checking the survivors. Keep voting while multiple Mr. Whites remain alone. The game is a draw if nobody survives or no further elimination is possible without a winner.</p></details>
+      <p>Resolve linked eliminations, revenge picks and guesses before checking the survivors. Keep voting while multiple Mr. Whites remain alone. The game is a draw if nobody survives or no further elimination is possible without a winner.</p>
+      <h3>Special roles</h3>{roleRules.map(role => <div className="row" key={role.type}><div><strong>{role.name}</strong><small>{role.rule}</small></div></div>)}</details>
     <details><summary>Attribution & licenses</summary>{state.wordbank.libraries.map(l => <div className="row" key={l.id}><span>{l.name}<small>{l.source}</small><small>{l.license}</small></span></div>)}
       <h3>Community Classics license</h3><p className="license">{license}</p></details><small>Undercover {__APP_VERSION__}</small>
   </Screen>;

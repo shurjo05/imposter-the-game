@@ -63,7 +63,7 @@ export const gameSchema = z.object({
   ]),
   round: int, startingPlayerId: str.nullable(), pending: z.array(z.object({ kind: z.enum(['mrwhite_guess', 'revenger_pick']), profileId: str })),
   pairConsumed: bool, finishedAt: str.nullable(), filters: selectionFilters.optional(), startPending: bool.optional(),
-  conceptTags: strings.optional(),
+  conceptTags: strings.optional(), announcementOrder: int.positive().optional(), revengeTargetId: str.optional(),
 }).refine(g => (g.phase.kind !== 'reveal' || g.phase.index < g.players.length) &&
   (g.phase.kind !== 'resolving' || g.pending.some(p => g.players.some(player => p.profileId === player.profileId)))).nullable();
 const scoring = z.object({ civilianWin: int, undercoverWin: int, mrWhiteWin: int, duelistWin: int.optional(), duelistLoss: int.optional() });

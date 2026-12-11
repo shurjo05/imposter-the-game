@@ -51,7 +51,7 @@ export function Toggle({ label, value, onChange, hint }: { label: ReactNode; val
   return <label className="toggle row"><span>{label}{hint && <small>{hint}</small>}</span>
     <input type="checkbox" role="switch" checked={value} onChange={e => onChange(e.target.checked)} /></label>;
 }
-export function Sheet({ title, close, children }: { title: ReactNode; close: () => void; children: ReactNode }) {
+export function Sheet({ title, close, children }: { title: ReactNode; close?: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   useEffect(() => {
@@ -59,8 +59,8 @@ export function Sheet({ title, close, children }: { title: ReactNode; close: () 
     dialog.showModal();
     return () => dialog.close();
   }, []);
-  return <dialog ref={ref} aria-labelledby={id} onCancel={e => { e.preventDefault(); close(); }}>
-    <div className="sheet"><h2 id={id}>{title}</h2>{children}<button className="text-button" onClick={close}>Cancel</button></div>
+  return <dialog ref={ref} aria-labelledby={id} onCancel={e => { e.preventDefault(); close?.(); }}>
+    <div className="sheet"><h2 id={id}>{title}</h2>{children}{close && <button className="text-button" onClick={close}>Cancel</button>}</div>
   </dialog>;
 }
 export function Confirm({ label, title, detail, confirm, action, danger }: {
@@ -78,9 +78,9 @@ export function NameForm({ label, button, initial = '', save }: { label: string;
     <label>{label}<span className="inline-form"><input value={name} onChange={e => setName(e.target.value)} autoComplete="off" />
     <button className="outline" disabled={busy || !name.trim()}>{button}</button></span></label></form>;
 }
-export function Stepper({ label, name, value, change }: { label: ReactNode; name: string; value: number; change: (n: number) => void }) {
+export function Stepper({ label, name, value, change, max = 20 }: { label: ReactNode; name: string; value: number; change: (n: number) => void; max?: number }) {
   return <div className="row"><span>{label}</span><div className="stepper"><button aria-label={'Decrease ' + name} disabled={value <= 0} onClick={() => change(value - 1)}>−</button>
-    <output aria-label={name}>{value}</output><button aria-label={'Increase ' + name} disabled={value >= 20} onClick={() => change(value + 1)}>+</button></div></div>;
+    <output aria-label={name}>{value}</output><button aria-label={'Increase ' + name} disabled={value >= max} onClick={() => change(value + 1)}>+</button></div></div>;
 }
 export function GameOptions({ value, change }: { value: GameSettings; change: (v: GameSettings) => void }) {
   return <><Stepper label={<Role faction="undercover" />} name="Undercover count" value={value.undercoverCount} change={n => change({ ...value, undercoverCount: n })} />
