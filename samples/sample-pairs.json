@@ -1,0 +1,14 @@
+{
+  "pairs": [
+    { "word_a": "Tinder", "word_b": "Hinge", "category": "Dating and relationships", "difficulty": "easy", "concept_tags": ["dating-apps", "swiping"] },
+    { "word_a": "Coffee", "word_b": "Tea", "category": "Food and drinks", "difficulty": "easy", "concept_tags": ["hot-drinks"] },
+    { "word_a": "Salt, table", "word_b": "Pepper", "category": "Food and drinks", "difficulty": "easy", "concept_tags": ["seasoning"] },
+    { "word_a": "Cricket", "word_b": "Baseball", "category": "Sports", "difficulty": "medium", "concept_tags": ["bat-and-ball"] },
+    { "word_a": "Gulab jamun", "word_b": "Rasgulla", "category": "Desi food", "difficulty": "medium", "concept_tags": "desi-sweets" },
+    { "word_a": "Midterm", "word_b": "Final exam", "category": "School and college", "difficulty": "easy", "concept_tags": ["exams"] },
+    { "word_a": "Library", "word_b": "Bookstore", "category": "Places", "difficulty": "medium", "concept_tags": ["books"] },
+    { "word_a": "Sunrise", "word_b": "Sunset", "category": "Nature", "difficulty": "easy" },
+    { "word_a": "Hangover", "word_b": "Migraine", "category": "Health", "difficulty": "hard", "concept_tags": ["headaches"] },
+    { "word_a": "Bus stop", "word_b": "Train station", "category": "Places", "difficulty": "unrated" }
+  ]
+}

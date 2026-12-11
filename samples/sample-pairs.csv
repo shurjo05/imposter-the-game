@@ -1,0 +1,11 @@
+word_a,word_b,category,difficulty,concept_tags
+Tinder,Hinge,Dating and relationships,easy,dating-apps;swiping
+Coffee,Tea,Food and drinks,easy,hot-drinks
+"Salt, table",Pepper,Food and drinks,easy,seasoning
+Cricket,Baseball,Sports,medium,bat-and-ball
+Gulab jamun,Rasgulla,Desi food,medium,desi-sweets
+Midterm,Final exam,School and college,easy,exams
+Library,Bookstore,Places,medium,books
+Sunrise,Sunset,Nature,easy,
+Hangover,Migraine,Health,hard,headaches
+"""Quoted"" word",Plain word,General,unrated,
