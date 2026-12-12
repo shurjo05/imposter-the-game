@@ -4,6 +4,11 @@ All notable changes to this project. Versions follow [Semantic Versioning](https
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-11
+- Change special roles from inside a session game (discussion and results); changes apply from the next game.
+- Hold to reveal shortened to 0.4 seconds.
+- Deal new words: redeal the same table with a fresh pair, unscored.
+
 ## [1.0.1] - 2026-12-11
 - Special roles start switched off; pick the ones you want. Roles the table is too small for are disabled. "Surprise me" optionally uses a random subset each game.
 - Change special roles from the session screen; changes apply from the next game.
