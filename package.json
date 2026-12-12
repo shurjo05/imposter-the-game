@@ -1,7 +1,7 @@
 {
   "name": "undercover",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Offline single-phone Undercover / Mr. White social deduction party game for Android.",
   "license": "MIT",
   "type": "module",

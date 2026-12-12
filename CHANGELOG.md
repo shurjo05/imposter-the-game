@@ -4,6 +4,11 @@ All notable changes to this project. Versions follow [Semantic Versioning](https
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-11
+- Special roles start switched off; pick the ones you want. Roles the table is too small for are disabled. "Surprise me" optionally uses a random subset each game.
+- Change special roles from the session screen; changes apply from the next game.
+- Release build fix (first release published as 1.0.1; the 1.0.0 tag never produced a release).
+
 ## [1.0.0] - 2026-12-11
 First release: an offline Undercover / Mr. White party game for Android.
 
