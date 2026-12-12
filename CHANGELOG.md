@@ -3,6 +3,10 @@
 All notable changes to this project. Versions follow [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-11
+First release: an offline Undercover / Mr. White party game for Android.
+
 ### Phase 2
 - Special roles: Lovers, Revenger, Ghost, Duelists (+2/−2, configurable per session) and Mr. Meme. They can be switched off, all on, or chosen at random, with feasibility notes.
 - Deterministic chained eliminations that resume after a restart; elimination causes are shown throughout.
