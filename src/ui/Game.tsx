@@ -22,6 +22,18 @@ function NextGameRoles({ playerCount }: { playerCount: number }) {
       <Primary onClick={() => setOpen(false)}>Done</Primary></Sheet>}</>;
 }
 
+/** Throw away this deal and hand the same table fresh words (and fresh roles). Nobody scores the discarded deal. */
+function Redeal() {
+  const { service, go } = useApp();
+  return <Confirm label="Deal new words" title="Deal new words?"
+    detail="This deal ends without points and everyone gets a new card. Words already shown stay in word history so they won't come back soon."
+    confirm="Deal new words" action={async () => {
+      await service.gameAction({ type: 'abandon' });
+      const result = await service.rematch();
+      go(result.ok ? { page: 'game' } : { page: 'setup', failure: result.reason });
+    }} />;
+}
+
 function Abandon() {
   const { service } = useApp();
   return <Confirm label="Abandon game" title="Abandon this game?" detail="No one earns points. If anyone revealed a word, this pair stays in word history."
@@ -92,7 +104,7 @@ function PrivateCard({ name, progress, word, role, host, reveal, advance }: {
         onKeyUp={e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); cancel(); } }}>
         Hold to reveal <svg className="reveal-progress" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle className="fill" cx="12" cy="12" r="9" pathLength="100" /></svg>
         {holding && <span className="countdown">{(count / 10).toFixed(1)}s</span>}</button>}
-      {host ? <button className="text-button" onClick={() => run(advance)}>Return to guess</button> : !visible && <Abandon />}</footer></main>;
+      {host ? <button className="text-button" onClick={() => run(advance)}>Return to guess</button> : !visible && <><Redeal /><Abandon /></>}</footer></main>;
 }
 
 function Discussion({ game }: { game: GameState }) {
@@ -110,7 +122,7 @@ function Discussion({ game }: { game: GameState }) {
       {p.faction && <Role faction={p.faction} />}</div>;
   }
   return <Screen title={'Round ' + view.round} context="Give a clue about your word. Listen for the odd one out, then vote together." back={false}
-    actions={<><Primary onClick={() => select(true)}>Record elimination</Primary>{game.sessionId && <NextGameRoles playerCount={game.players.length} />}<Abandon /></>}>
+    actions={<><Primary onClick={() => select(true)}>Record elimination</Primary><Redeal />{game.sessionId && <NextGameRoles playerCount={game.players.length} />}<Abandon /></>}>
     {view.memePerformerId && <p className="notice"><strong>{playerName(view.players, view.memePerformerId)} mimes their clue this round</strong><small>No talking during the mime.</small></p>}
     <section><h2>At the table <span className="count">{alive.length} playing</span></h2>{alive.map(p => <div className="row" key={p.profileId}>
       <span>{p.name}</span>{p.profileId === view.startingPlayerId && <span className="accent">Starts the round</span>}</div>)}</section>
