@@ -5,6 +5,7 @@ import { DEFAULT_SELECTION_CONFIG } from '../selection/types';
 import { DIFFICULTIES } from '../words/types';
 import type { AppSettings } from '../settings/types';
 import { runMigrations } from '../storage/migrations';
+import { upgradePairLibraries } from '../words/bank';
 
 const str = z.string();
 const num = z.number();
@@ -38,7 +39,8 @@ export const bankSchema = z.object({
   schemaVersion, normalizationVersion: int, idAliases: z.record(str, str),
   libraries: z.array(z.object({ id: str, name: str, provenance: z.enum(['verified','generated','imported']),
     source: str, license: str, bundled: bool, createdAt: str })),
-  pairs: z.array(z.object({ id: str, wordA: str, wordB: str, category: str, difficulty, conceptTags: strings, libraryId: str, addedAt: str })),
+  pairs: z.array(z.preprocess((pair: unknown) => (pair !== null && typeof pair === 'object' ? upgradePairLibraries(pair) : pair),
+    z.object({ id: str, wordA: str, wordB: str, category: str, difficulty, conceptTags: strings, libraryIds: strings.min(1), addedAt: str }))),
 });
 export const historySchema = z.object({
   schemaVersion, nextSequence: int.nonnegative(),

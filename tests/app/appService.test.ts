@@ -233,14 +233,36 @@ describe('the offline table', () => {
     expect(app.getSnapshot().corruptKeys).toEqual(['settings']);
     expect((await adapter.keys()).some(k => k.startsWith('history.corrupt-'))).toBe(true);
   });
-  it.each(['csv','json'] as const)('imports and round-trips %s without adding duplicates', async format => {
+  it.each(['csv','json'] as const)('imports and round-trips %s without storing a pair twice', async format => {
     const { app } = await table();
     const report = await app.importFile('new.csv','word_a,word_b\nTamarack,Mesquite','csv','Trees');
     expect(report.accepted).toBe(1);
+    const size = app.getSnapshot().wordbank.pairs.length;
     const file = app.exportBank(format,[report.libraryId!]);
     const again = await app.importFile(file.fileName,file.text,format);
-    expect(again).toMatchObject({ accepted: 0, exactDuplicates: 1 });
-    expect(again.skipped[0]?.words).toEqual(['Tamarack','Mesquite']);
+    expect(again).toMatchObject({ accepted: 0, linked: 1, exactDuplicates: 0 });
+    const bank = app.getSnapshot().wordbank;
+    expect(bank.pairs).toHaveLength(size);
+    expect(bank.libraries.map(l => l.id)).toContain(again.libraryId);
+    expect(bank.pairs.find(p => p.wordA === 'Tamarack')?.libraryIds).toEqual([report.libraryId, again.libraryId]);
+  });
+  it('pools overlapping libraries once at deal time and keeps history per pair', async () => {
+    const { app, setup } = await table(5, { ...bundledBank, pairs: bundledBank.pairs.slice(0, 3) });
+    const text = 'word_a,word_b\n' + bundledBank.pairs.slice(0, 3).map(p => `"${p.wordA}","${p.wordB}"`).join('\n');
+    const report = await app.importFile('overlap.csv', text, 'csv');
+    expect(report).toMatchObject({ accepted: 0, linked: 3 });
+    const filters = app.getSnapshot().settings.filters;
+    expect(filters.libraryIds).toContain(report.libraryId);
+    const dealt: string[] = [];
+    for (let i = 0; i < 3; i++) {
+      const result = await app.startGame({ ...setup, filters });
+      if (!result.ok) throw new Error(result.reason);
+      dealt.push(result.game.pair.pairId);
+      await app.gameAction({ type: 'reveal_show' });
+      await app.gameAction({ type: 'abandon' });
+    }
+    expect(new Set(dealt).size).toBe(3);
+    await expect(app.startGame({ ...setup, filters })).resolves.toMatchObject({ ok: false, reason: 'exhausted' });
   });
   it('merges new bundled pairs while preserving ids, played history and imports', async () => {
     const { app, store, setup, reopen } = await table();
@@ -270,7 +292,7 @@ describe('the offline table', () => {
   it('deals every eligible pair while excluding a topic only in the chosen library', async () => {
     const [first, second] = bundledBank.libraries;
     const pairs = bundledBank.pairs.slice(0, 4).map((pair, i) => ({
-      ...pair, libraryId: i < 2 ? first!.id : second!.id, category: i === 1 ? 'Music' : 'Places',
+      ...pair, libraryIds: [i < 2 ? first!.id : second!.id], category: i === 1 ? 'Music' : 'Places',
     }));
     const { app, setup } = await table(32, { ...bundledBank, pairs });
     await app.setLibraryEnabled(second!.id, true);

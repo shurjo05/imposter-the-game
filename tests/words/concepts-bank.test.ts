@@ -5,7 +5,7 @@ import { pairId } from '../../src/words/pairKey';
 import type { WordBank, WordPair } from '../../src/words/types';
 
 const mk = (a: string, b: string, libraryId: string, category = 'General', tags: string[] = []): WordPair => ({
-  id: pairId(a, b), wordA: a, wordB: b, category, difficulty: 'easy', conceptTags: tags, libraryId, addedAt: '2025-01-01',
+  id: pairId(a, b), wordA: a, wordB: b, category, difficulty: 'easy', conceptTags: tags, libraryIds: [libraryId], addedAt: '2025-01-01',
 });
 
 describe('concepts', () => {
@@ -67,9 +67,9 @@ describe('bank', () => {
     expect(merged.pairs).toHaveLength(3);
     expect(merged.libraries.map((l) => l.id).sort()).toEqual(['imp_1', 'masjv', 'originals']);
     const cat = merged.pairs.find((p) => p.id === pairId('Cat', 'Dog'));
-    expect(cat?.libraryId).toBe('masjv');
+    expect(cat?.libraryIds).toContain('masjv'); // bundled library gains the pair; existing membership kept
     expect(cat?.category).toBe('Animals'); // existing record kept
-    expect(merged.pairs.find((p) => p.id === pairId('Tea', 'Coffee'))?.libraryId).toBe('imp_1');
+    expect(merged.pairs.find((p) => p.id === pairId('Tea', 'Coffee'))?.libraryIds).toEqual(['imp_1']);
   });
   it('mergeBundled is idempotent and never downgrades', () => {
     const once = mergeBundled(userBank(), bundled());
@@ -77,7 +77,7 @@ describe('bank', () => {
     expect(twice.pairs).toHaveLength(3);
     const b2 = bundled();
     b2.pairs = [mk('Cat', 'Dog', 'originals')];
-    expect(mergeBundled(once, b2).pairs.find((p) => p.id === pairId('Cat', 'Dog'))?.libraryId).toBe('masjv');
+    expect(mergeBundled(once, b2).pairs.find((p) => p.id === pairId('Cat', 'Dog'))?.libraryIds).toEqual(expect.arrayContaining(['masjv', 'originals']));
   });
   it('libraryStats counts played and categories', () => {
     const stats = libraryStats(userBank(), new Set([pairId('Cat', 'Dog')]));

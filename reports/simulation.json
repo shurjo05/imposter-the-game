@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T00:00:33.945Z",
+  "generatedAt": "2026-12-12T02:24:24.629Z",
   "scenarios": [
     {
       "name": "a-representative",
@@ -107,7 +107,7 @@
           }
         ]
       },
-      "avgSelectMs": 1.4940438105891143,
+      "avgSelectMs": 1.6125782252050695,
       "checks": [
         {
           "name": "zero exact repeats",
@@ -168,7 +168,7 @@
           }
         ]
       },
-      "avgSelectMs": 0.9723192666666558,
+      "avgSelectMs": 1.0232667333333314,
       "checks": [
         {
           "name": "zero exact repeats",
@@ -209,7 +209,7 @@
           }
         ]
       },
-      "avgSelectMs": 0.14073414634143463,
+      "avgSelectMs": 0.24943414634151673,
       "checks": [
         {
           "name": "zero exact repeats",
@@ -305,7 +305,7 @@
           }
         ]
       },
-      "avgSelectMs": 15.076880749999908,
+      "avgSelectMs": 16.188981999999996,
       "checks": [
         {
           "name": "zero exact repeats",
@@ -400,7 +400,7 @@
           }
         ]
       },
-      "avgSelectMs": 0.34136879999996017,
+      "avgSelectMs": 0.3241076000000285,
       "checks": [
         {
           "name": "zero exact repeats",
@@ -511,7 +511,7 @@
           }
         ]
       },
-      "avgSelectMs": 0.5860053333332962,
+      "avgSelectMs": 0.6789458333333884,
       "checks": [
         {
           "name": "zero exact repeats",
@@ -606,7 +606,7 @@
           }
         ]
       },
-      "avgSelectMs": 0.8616004285714605,
+      "avgSelectMs": 0.8680662857143085,
       "checks": [
         {
           "name": "zero exact repeats",

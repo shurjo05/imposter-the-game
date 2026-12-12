@@ -20,14 +20,14 @@ function rows(bank: WordBank, opts: ExportOptions): ExportRow[] {
   const names = new Map(bank.libraries.map((l) => [l.id, l.name]));
   const allowed = opts.libraryIds ? new Set(opts.libraryIds) : null;
   return bank.pairs
-    .filter((p: WordPair) => !allowed || allowed.has(p.libraryId))
+    .filter((p: WordPair) => !allowed || p.libraryIds.some((l) => allowed.has(l)))
     .map((p) => ({
       word_a: p.wordA,
       word_b: p.wordB,
       category: p.category,
       difficulty: p.difficulty,
       concept_tags: p.conceptTags,
-      library: names.get(p.libraryId) ?? p.libraryId,
+      library: p.libraryIds.filter((l) => !allowed || allowed.has(l)).map((l) => names.get(l) ?? l).join('; '),
     }));
 }
 

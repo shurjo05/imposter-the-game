@@ -5,7 +5,7 @@ import { isTrivialVariant, wordKeys } from '../../src/words/variants';
 import type { WordPair } from '../../src/words/types';
 
 function mk(a: string, b: string): WordPair {
-  return { id: pairId(a, b), wordA: a, wordB: b, category: 'General', difficulty: 'unrated', conceptTags: [], libraryId: 'x', addedAt: '' };
+  return { id: pairId(a, b), wordA: a, wordB: b, category: 'General', difficulty: 'unrated', conceptTags: [], libraryIds: ['x'], addedAt: '' };
 }
 const idx = (...pairs: [string, string][]) => new DedupeIndex(pairs.map(([a, b]) => mk(a, b)));
 

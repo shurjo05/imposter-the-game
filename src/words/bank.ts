@@ -1,5 +1,5 @@
 import { NORMALIZATION_VERSION, normalizeCategory } from './normalize';
-import type { LibraryProvenance, WordBank, WordLibrary, WordPair } from './types';
+import type { WordBank, WordLibrary, WordPair } from './types';
 
 export const WORDBANK_SCHEMA_VERSION = 1;
 
@@ -34,7 +34,6 @@ export function createEmptyBank(): WordBank {
   };
 }
 
-const PRIORITY: Record<LibraryProvenance, number> = { verified: 3, generated: 2, imported: 1 };
 
 /**
  * Merge a freshly bundled bank into the user's bank on app update. Adds new
@@ -52,25 +51,18 @@ export function mergeBundled(bank: WordBank, bundled: WordBank): WordBank {
       libById.set(copy.id, copy);
     }
   }
-  const pairs = bank.pairs.map((p) => ({ ...p, conceptTags: [...p.conceptTags] }));
+  const pairs = bank.pairs.map((p) => ({ ...p, conceptTags: [...p.conceptTags], libraryIds: [...p.libraryIds] }));
   const byId = new Map(pairs.map((p) => [p.id, p]));
   for (const inc of bundled.pairs) {
     const existing = byId.get(inc.id);
     if (!existing) {
-      const copy = { ...inc, conceptTags: [...inc.conceptTags] };
+      const copy = { ...inc, conceptTags: [...inc.conceptTags], libraryIds: [...inc.libraryIds] };
       pairs.push(copy);
       byId.set(copy.id, copy);
       continue;
     }
-    const incLib = libById.get(inc.libraryId);
-    const curLib = libById.get(existing.libraryId);
-    if (
-      incLib?.bundled &&
-      incLib.id !== existing.libraryId &&
-      PRIORITY[incLib.provenance] > (curLib ? PRIORITY[curLib.provenance] : 0)
-    ) {
-      existing.libraryId = incLib.id;
-    }
+    // Already stored: the bundled library gains it too; existing memberships stay.
+    for (const lib of inc.libraryIds) if (!existing.libraryIds.includes(lib)) existing.libraryIds.push(lib);
   }
   return {
     schemaVersion: WORDBANK_SCHEMA_VERSION,
@@ -103,16 +95,18 @@ export function libraryStats(bank: WordBank, playedPairIds: ReadonlySet<string>)
     stats.set(lib.id, { libraryId: lib.id, total: 0, played: 0, unplayed: 0, categories: [], cats: new Map() });
   }
   for (const p of bank.pairs) {
-    const s = stats.get(p.libraryId);
-    if (!s) continue;
     const isPlayed = playedPairIds.has(p.id);
     const key = normalizeCategory(p.category);
-    let c = s.cats.get(key);
-    if (!c) s.cats.set(key, (c = { key, label: p.category, total: 0, played: 0, unplayed: 0 }));
-    for (const t of [s, c]) {
-      t.total++;
-      if (isPlayed) t.played++;
-      else t.unplayed++;
+    for (const libraryId of p.libraryIds) {
+      const s = stats.get(libraryId);
+      if (!s) continue;
+      let c = s.cats.get(key);
+      if (!c) s.cats.set(key, (c = { key, label: p.category, total: 0, played: 0, unplayed: 0 }));
+      for (const t of [s, c]) {
+        t.total++;
+        if (isPlayed) t.played++;
+        else t.unplayed++;
+      }
     }
   }
   return [...stats.values()].map(({ cats, ...rest }) => ({
@@ -121,7 +115,7 @@ export function libraryStats(bank: WordBank, playedPairIds: ReadonlySet<string>)
   }));
 }
 
-/** Remove an imported library and its pairs. Bundled libraries cannot be removed. */
+/** Remove an imported library. Its pairs go too, unless another library still contains them. Bundled libraries cannot be removed. */
 export function removeLibrary(bank: WordBank, libraryId: string): WordBank {
   const lib = bank.libraries.find((l) => l.id === libraryId);
   if (!lib) throw new Error(`Unknown library: ${libraryId}`);
@@ -129,6 +123,16 @@ export function removeLibrary(bank: WordBank, libraryId: string): WordBank {
   return {
     ...bank,
     libraries: bank.libraries.filter((l) => l.id !== libraryId),
-    pairs: bank.pairs.filter((p: WordPair) => p.libraryId !== libraryId),
+    pairs: bank.pairs
+      .map((p: WordPair) => (p.libraryIds.includes(libraryId) ? { ...p, libraryIds: p.libraryIds.filter((l) => l !== libraryId) } : p))
+      .filter((p) => p.libraryIds.length > 0),
   };
+}
+
+/** Older banks stored one `libraryId` per pair; newer ones store `libraryIds`. */
+export function upgradePairLibraries<T extends object>(pair: T): T {
+  const p = pair as T & { libraryId?: unknown; libraryIds?: unknown };
+  if (Array.isArray(p.libraryIds) || typeof p.libraryId !== 'string') return pair;
+  const { libraryId, ...rest } = p;
+  return { ...rest, libraryIds: [libraryId] } as T;
 }

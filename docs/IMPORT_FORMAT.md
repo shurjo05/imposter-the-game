@@ -33,22 +33,30 @@ Malformed records are reported one by one and do not stop the import.
   curly quotes and dash variants unified, trailing periods removed. Meaningful
   punctuation stays, so `C++`, `C#` and `C` are different words.
 - Order does not matter: Cat/Dog equals Dog/Cat.
-- Exact duplicates (same normalized pair) and near duplicates are skipped, both within the
-  file and against your bank. A near duplicate has BOTH words equal modulo plurals, UK/US
-  spelling (aeroplane/airplane), or spacing (ice-cream, ice cream), or a one-letter typo in a
-  long word. Sharing just one word (Coffee/Tea vs Coffee/Espresso) is fine.
-- A pair you have already played is never re-added, even if it was removed.
+- Every file becomes its own library, and a library may contain pairs that other libraries
+  also have. A pair that is already in your bank (exactly, or as a near duplicate) is not
+  copied: the stored pair is added to the new library, keeping its id and play history.
+  The report counts these as "Already in other libraries".
+- When a game is dealt, the switched-on libraries are pooled and each pair appears once, so a
+  pair in several libraries is no more likely to come up and is never dealt twice. Playing it
+  through any library marks it as played everywhere.
+- Within one file, a repeated pair (exact or near) is skipped ("Repeated in this file").
+- A near duplicate has BOTH words equal modulo plurals, UK/US spelling (aeroplane/airplane),
+  spacing (ice-cream, ice cream), or a one-letter typo in a long word. Sharing just one word
+  (Coffee/Tea vs Coffee/Espresso) is fine.
+- A played pair that is no longer in any library is not re-added.
+- Deleting a library removes only its membership; pairs still in another library stay.
 
 ## Limits
 
 5 MB of text and 50,000 records per file; beyond either the whole import is rejected.
-A file with zero acceptable pairs creates no library.
+A file with zero usable pairs creates no library.
 
 ## Exporting
 
 Export produces CSV (RFC 4180, CRLF, no BOM) or JSON with columns
 `word_a, word_b, category, difficulty, concept_tags, library`. No profiles, history or
-sessions are included. Re-importing an export reports every pair as an exact duplicate.
+sessions are included. Re-importing an export creates a new library that shares the same stored pairs.
 
 ## Workflow with an LLM
 

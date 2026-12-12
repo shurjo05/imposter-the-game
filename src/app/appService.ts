@@ -284,6 +284,11 @@ export class AppService {
       const { bank, report } = importPairs({ bank: wordbank, fileName: name, text, format, libraryName, now: this.now(),
         playedPairIds: playedPairIds(history, wordbank.idAliases), playedWordKeySets: history.events.map(e => e.wordKeys) });
       if (bank !== wordbank) await this.save('wordbank', bank);
+      // A new library starts switched on so its words are in the next deal.
+      const settings = this.state.settings;
+      if (report.libraryId && !settings.filters.libraryIds.includes(report.libraryId)) {
+        await this.save('settings', { ...settings, filters: { ...settings.filters, libraryIds: [...settings.filters.libraryIds, report.libraryId] } });
+      }
       const rows = report.skipped.length ? (format === 'csv' ? parseCsv(text) : parseJson(text)) : [];
       return { ...report, skipped: report.skipped.map(entry => {
         const row = rows[entry.index - 1];

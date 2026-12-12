@@ -96,7 +96,7 @@ export function generateSyntheticBank(opts: SyntheticOptions): WordBank {
         category: cat.name,
         difficulty: DIFFICULTIES_USED[Math.floor(rng.next() * DIFFICULTIES_USED.length)] as Difficulty,
         conceptTags: rng.next() < tagged ? [`grp-${opts.seed}-${Math.floor(rng.next() * tagCount)}`] : [],
-        libraryId: 'originals',
+        libraryIds: ['originals'],
         addedAt: now,
       });
       made++;

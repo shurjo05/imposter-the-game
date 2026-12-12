@@ -125,6 +125,8 @@ export function importPairs(params: ImportParams): ImportResult {
 
   const skipped: SkippedRecord[] = [];
   const accepted: WordPair[] = [];
+  /** Pairs already in the bank that this file also contains; they join the new library. */
+  const linkedIds = new Set<string>();
   let exact = 0;
   let near = 0;
   let invalid = 0;
@@ -156,23 +158,18 @@ export function importPairs(params: ImportParams): ImportResult {
 
     const id = pairId(a.value, b.value);
     const check = index.check(a.value, b.value);
-    if (check.kind === 'exact') {
-      return skip(
-        n,
-        fileIds.has(check.pairId) ? 'exact_duplicate_in_file' : 'exact_duplicate_in_bank',
-        'Pair already exists',
-        check.pairId,
-      );
+    if (check.kind !== 'none' && fileIds.has(check.pairId)) {
+      return check.kind === 'exact'
+        ? skip(n, 'exact_duplicate_in_file', 'Pair appears earlier in this file', check.pairId)
+        : skip(n, 'near_duplicate_in_file', 'Nearly identical to a pair earlier in this file', check.pairId);
+    }
+    if (check.kind !== 'none') {
+      // Already in the bank (exact or near): keep the stored pair, its id and its history, and add it to this library.
+      linkedIds.add(check.pairId);
+      fileIds.add(check.pairId);
+      return;
     }
     if (playedPairIds.has(id)) return skip(n, 'previously_played', 'Pair was already played', id, true);
-    if (check.kind === 'near') {
-      return skip(
-        n,
-        fileIds.has(check.pairId) ? 'near_duplicate_in_file' : 'near_duplicate_in_bank',
-        'Nearly identical to an existing pair',
-        check.pairId,
-      );
-    }
     if (playedByKey.size > 0 && nearPlayed(wordKeys(a.value), wordKeys(b.value))) {
       return skip(n, 'previously_played', 'Nearly identical to a played pair');
     }
@@ -185,7 +182,7 @@ export function importPairs(params: ImportParams): ImportResult {
       category: category || 'General',
       difficulty: readDifficulty(r.difficulty),
       conceptTags: tags,
-      libraryId,
+      libraryIds: [libraryId],
       addedAt: now,
     };
     accepted.push(pair);
@@ -198,14 +195,15 @@ export function importPairs(params: ImportParams): ImportResult {
     format,
     totalRecords: records.length,
     accepted: accepted.length,
+    linked: linkedIds.size,
     exactDuplicates: exact,
     nearDuplicates: near,
     invalid,
     skipped,
-    libraryId: accepted.length > 0 ? libraryId : null,
+    libraryId: accepted.length + linkedIds.size > 0 ? libraryId : null,
     bankSizeAfter: bank.pairs.length + accepted.length,
   };
-  if (accepted.length === 0) return { bank, report };
+  if (accepted.length + linkedIds.size === 0) return { bank, report };
 
   const library: WordLibrary = {
     id: libraryId,
@@ -217,7 +215,14 @@ export function importPairs(params: ImportParams): ImportResult {
     createdAt: now,
   };
   return {
-    bank: { ...bank, libraries: [...bank.libraries, library], pairs: [...bank.pairs, ...accepted] },
+    bank: {
+      ...bank,
+      libraries: [...bank.libraries, library],
+      pairs: [
+        ...bank.pairs.map((p) => (linkedIds.has(p.id) ? { ...p, libraryIds: [...p.libraryIds, libraryId] } : p)),
+        ...accepted,
+      ],
+    },
     report,
   };
 }

@@ -3,7 +3,7 @@ import { ImportError } from '../../src/io/errors';
 import { exportCsv, exportJson } from '../../src/io/exporter';
 import { importPairs } from '../../src/io/importer';
 import type { ImportParams } from '../../src/io/importer';
-import { createEmptyBank } from '../../src/words/bank';
+import { createEmptyBank, removeLibrary } from '../../src/words/bank';
 import { pairId } from '../../src/words/pairKey';
 import type { WordBank } from '../../src/words/types';
 
@@ -12,7 +12,7 @@ function run(text: string, format: 'csv' | 'json', extra: Partial<ImportParams> 
   return importPairs({ bank: createEmptyBank(), fileName: 'test.' + format, text, format, playedPairIds: new Set(), now: NOW, ...extra });
 }
 const invariant = (r: ReturnType<typeof run>['report']) =>
-  expect(r.accepted + r.exactDuplicates + r.nearDuplicates + r.invalid).toBe(r.totalRecords);
+  expect(r.accepted + r.linked + r.exactDuplicates + r.nearDuplicates + r.invalid).toBe(r.totalRecords);
 
 describe('CSV import', () => {
   it('handles BOM, CRLF, quoted commas, escaped quotes, blank lines, case-insensitive headers', () => {
@@ -91,14 +91,25 @@ describe('import rules', () => {
   it('uses libraryName when given', () => {
     expect(run(base, 'csv', { libraryName: 'Custom' }).bank.libraries[0]?.name).toBe('Custom');
   });
-  it('re-importing the same file adds nothing', () => {
+  it('re-importing the same file makes a second library sharing the stored pairs', () => {
     const first = run(base, 'csv');
     const second = importPairs({ bank: first.bank, fileName: 'again.csv', text: base, format: 'csv', playedPairIds: new Set(), now: NOW });
     expect(second.report.accepted).toBe(0);
-    expect(second.report.exactDuplicates).toBe(2);
-    expect(second.report.libraryId).toBeNull();
-    expect(second.bank).toBe(first.bank);
+    expect(second.report.linked).toBe(2);
+    expect(second.report.libraryId).not.toBeNull();
+    expect(second.bank.pairs).toHaveLength(first.bank.pairs.length); // stored once
+    expect(second.bank.libraries).toHaveLength(first.bank.libraries.length + 1);
+    for (const p of second.bank.pairs) expect(p.libraryIds).toHaveLength(2);
     invariant(second.report);
+  });
+  it('removing one of two libraries keeps the shared pairs; removing both drops them', () => {
+    const first = run(base, 'csv');
+    const second = importPairs({ bank: first.bank, fileName: 'again.csv', text: base, format: 'csv', playedPairIds: new Set(), now: NOW });
+    const a = first.report.libraryId!, b = second.report.libraryId!;
+    const one = removeLibrary(second.bank, a);
+    expect(one.pairs).toHaveLength(first.bank.pairs.length);
+    expect(one.pairs.every((p) => p.libraryIds.join() === b)).toBe(true);
+    expect(removeLibrary(one, b).pairs).toHaveLength(0);
   });
   it('detects duplicates within the file (exact and near)', () => {
     const { report } = run('word_a,word_b\nCat,Dog\nDog,Cat\nCats,Dogs\nTinder,Bumble\nTinder,Tender\n', 'csv');
@@ -109,9 +120,11 @@ describe('import rules', () => {
   it('detects near duplicates against the bank and keeps existing records', () => {
     const first = run('word_a,word_b,category\nCat,Dog,Animals\n', 'csv');
     const second = importPairs({ bank: first.bank, fileName: 'b.csv', text: 'word_a,word_b,category\nCats,Dogs,Other\n', format: 'csv', playedPairIds: new Set(), now: NOW });
-    expect(second.report.nearDuplicates).toBe(1);
-    expect(second.report.skipped[0]).toMatchObject({ reason: 'near_duplicate_in_bank', matchedPairId: pairId('Cat', 'Dog') });
+    expect(second.report.linked).toBe(1);
+    expect(second.report.skipped).toEqual([]);
+    expect(second.bank.pairs).toHaveLength(1);
     expect(second.bank.pairs[0]?.category).toBe('Animals');
+    expect(second.bank.pairs[0]?.libraryIds).toEqual([first.report.libraryId, second.report.libraryId]);
   });
   it('does not re-add a played pair, even if removed from the bank', () => {
     const played = new Set([pairId('Cat', 'Dog')]);
@@ -185,8 +198,8 @@ describe('export', () => {
       const text = format === 'csv' ? exportCsv(bank) : exportJson(bank);
       const r = importPairs({ bank, fileName: `rt.${format}`, text, format, playedPairIds: new Set(), now: NOW });
       expect(r.report.accepted).toBe(0);
-      expect(r.report.exactDuplicates).toBe(2);
-      expect(r.report.nearDuplicates).toBe(0);
+      expect(r.report.linked).toBe(2);
+      expect(r.report.exactDuplicates + r.report.nearDuplicates).toBe(0);
       // and into an empty bank, it reproduces the same pairs
       const fresh = importPairs({ bank: createEmptyBank(), fileName: `rt.${format}`, text, format, playedPairIds: new Set(), now: NOW });
       expect(fresh.bank.pairs.map((p) => [p.id, p.category, p.difficulty, p.conceptTags])).toEqual(

@@ -147,7 +147,9 @@ function build(): { bank: WordBank; drops: Drop[]; inputCounts: Record<string, n
     const hit = index.check(c.wordA, c.wordB);
     if (hit.kind !== 'none') {
       const other = pairs.find((p) => p.id === hit.pairId);
-      drop(`${hit.kind}_duplicate`, other ? `${other.wordA} / ${other.wordB} (${other.libraryId})` : hit.pairId);
+      // Same pair in another library: one stored pair that belongs to both. Within one library it is a real duplicate.
+      if (other && !other.libraryIds.includes(c.libraryId)) { other.libraryIds.push(c.libraryId); continue; }
+      drop(`${hit.kind}_duplicate`, other ? `${other.wordA} / ${other.wordB} (${other.libraryIds.join(', ')})` : hit.pairId);
       continue;
     }
     const pair: WordPair = {
@@ -157,7 +159,7 @@ function build(): { bank: WordBank; drops: Drop[]; inputCounts: Record<string, n
       category: c.category,
       difficulty: c.difficulty,
       conceptTags: c.conceptTags,
-      libraryId: c.libraryId,
+      libraryIds: [c.libraryId],
       addedAt: ADDED_AT,
     };
     index.add(pair);
@@ -182,9 +184,10 @@ const report = {
   generatedFrom: { masjv: 'MASJV/undercover-game@f6401081721c74ccc131e551ffeea4f0e0b0fd38', originals: 'data/source/originals/*.csv' },
   inputRecords: inputCounts,
   acceptedTotal: bank.pairs.length,
-  acceptedByLibrary: countBy(bank.pairs, (p) => p.libraryId),
+  acceptedByLibrary: Object.fromEntries(bank.libraries.map((l) => [l.id, bank.pairs.filter((p) => p.libraryIds.includes(l.id)).length])),
+  sharedBetweenLibraries: bank.pairs.filter((p) => p.libraryIds.length > 1).length,
   acceptedByLibraryAndCategory: Object.fromEntries(
-    bank.libraries.map((l) => [l.id, countBy(bank.pairs.filter((p) => p.libraryId === l.id), (p) => displayCategory(p.category))]),
+    bank.libraries.map((l) => [l.id, countBy(bank.pairs.filter((p) => p.libraryIds.includes(l.id)), (p) => displayCategory(p.category))]),
   ),
   acceptedByCategoryKey: countBy(bank.pairs, (p) => normalizeCategory(p.category)),
   acceptedByDifficulty: countBy(bank.pairs, (p) => p.difficulty),

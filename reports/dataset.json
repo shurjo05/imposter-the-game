@@ -10,8 +10,9 @@
   "acceptedTotal": 2801,
   "acceptedByLibrary": {
     "masjv": 807,
-    "originals": 1994
+    "originals": 2041
   },
+  "sharedBetweenLibraries": 47,
   "acceptedByLibraryAndCategory": {
     "masjv": {
       "Desi culture": 122,
@@ -29,18 +30,18 @@
       "Animals": 120,
       "College life": 120,
       "Dating and relationships": 120,
-      "Desi culture": 109,
-      "Food and drinks": 115,
-      "Gaming": 120,
+      "Desi culture": 120,
+      "Food and drinks": 119,
+      "Gaming": 121,
       "General": 121,
-      "Movies and television": 115,
+      "Movies and television": 124,
       "Music": 120,
       "Objects": 120,
       "Partying": 120,
-      "Places": 101,
-      "Pop culture": 115,
+      "Places": 120,
+      "Pop culture": 117,
       "Sports": 119,
-      "Technology": 119
+      "Technology": 120
     }
   },
   "acceptedByCategoryKey": {
@@ -68,12 +69,10 @@
     "medium": 900,
     "unrated": 807
   },
-  "droppedTotal": 121,
+  "droppedTotal": 74,
   "droppedByReason": {
     "masjv:exact_duplicate": 73,
-    "masjv:near_duplicate": 1,
-    "originals:exact_duplicate": 45,
-    "originals:near_duplicate": 2
+    "masjv:near_duplicate": 1
   },
   "dropped": [
     {
@@ -593,335 +592,6 @@
       "wordB": "King Kong",
       "reason": "exact_duplicate",
       "matched": "Godzilla / King Kong (masjv)"
-    },
-    {
-      "source": "originals:desi-culture.csv#7",
-      "wordA": "Diwali",
-      "wordB": "Holi",
-      "reason": "exact_duplicate",
-      "matched": "Diwali / Holi (masjv)"
-    },
-    {
-      "source": "originals:desi-culture.csv#8",
-      "wordA": "Garba",
-      "wordB": "Bhangra",
-      "reason": "exact_duplicate",
-      "matched": "Bhangra / Garba (masjv)"
-    },
-    {
-      "source": "originals:desi-culture.csv#44",
-      "wordA": "Poha",
-      "wordB": "Upma",
-      "reason": "exact_duplicate",
-      "matched": "Poha / Upma (masjv)"
-    },
-    {
-      "source": "originals:desi-culture.csv#50",
-      "wordA": "Palak paneer",
-      "wordB": "Matar paneer",
-      "reason": "exact_duplicate",
-      "matched": "Palak Paneer / Matar Paneer (masjv)"
-    },
-    {
-      "source": "originals:desi-culture.csv#51",
-      "wordA": "Rajma",
-      "wordB": "Chole",
-      "reason": "exact_duplicate",
-      "matched": "Rajma / Chole (masjv)"
-    },
-    {
-      "source": "originals:desi-culture.csv#52",
-      "wordA": "Pulao",
-      "wordB": "Biryani",
-      "reason": "exact_duplicate",
-      "matched": "Biryani / Pulao (masjv)"
-    },
-    {
-      "source": "originals:desi-culture.csv#56",
-      "wordA": "Rasgulla",
-      "wordB": "Gulab jamun",
-      "reason": "exact_duplicate",
-      "matched": "Gulab Jamun / Rasgulla (masjv)"
-    },
-    {
-      "source": "originals:desi-culture.csv#59",
-      "wordA": "Ladoo",
-      "wordB": "Modak",
-      "reason": "exact_duplicate",
-      "matched": "Ladoo / Modak (masjv)"
-    },
-    {
-      "source": "originals:desi-culture.csv#60",
-      "wordA": "Jalebi",
-      "wordB": "Imarti",
-      "reason": "exact_duplicate",
-      "matched": "Jalebi / Imarti (masjv)"
-    },
-    {
-      "source": "originals:desi-culture.csv#74",
-      "wordA": "Tabla",
-      "wordB": "Dholak",
-      "reason": "exact_duplicate",
-      "matched": "Tabla / Dholak (masjv)"
-    },
-    {
-      "source": "originals:desi-culture.csv#93",
-      "wordA": "Ghee",
-      "wordB": "Butter",
-      "reason": "exact_duplicate",
-      "matched": "Ghee / Butter (masjv)"
-    },
-    {
-      "source": "originals:food-and-drinks.csv#3",
-      "wordA": "Bacon",
-      "wordB": "Sausage",
-      "reason": "exact_duplicate",
-      "matched": "Bacon / Sausage (masjv)"
-    },
-    {
-      "source": "originals:food-and-drinks.csv#4",
-      "wordA": "Bagel",
-      "wordB": "Croissant",
-      "reason": "exact_duplicate",
-      "matched": "Bagel / Croissant (masjv)"
-    },
-    {
-      "source": "originals:food-and-drinks.csv#15",
-      "wordA": "Milkshake",
-      "wordB": "Smoothie",
-      "reason": "exact_duplicate",
-      "matched": "Milkshake / Smoothie (masjv)"
-    },
-    {
-      "source": "originals:food-and-drinks.csv#31",
-      "wordA": "Donut",
-      "wordB": "Cupcake",
-      "reason": "exact_duplicate",
-      "matched": "Donut / Cupcake (masjv)"
-    },
-    {
-      "source": "originals:food-and-drinks.csv#53",
-      "wordA": "Peanut butter",
-      "wordB": "Nutella",
-      "reason": "exact_duplicate",
-      "matched": "Peanut Butter / Nutella (masjv)"
-    },
-    {
-      "source": "originals:movies-and-television.csv#8",
-      "wordA": "Spider-Man",
-      "wordB": "Batman",
-      "reason": "exact_duplicate",
-      "matched": "Spider-Man / Batman (masjv)"
-    },
-    {
-      "source": "originals:movies-and-television.csv#9",
-      "wordA": "Star Wars",
-      "wordB": "Star Trek",
-      "reason": "exact_duplicate",
-      "matched": "Star Wars / Star Trek (masjv)"
-    },
-    {
-      "source": "originals:movies-and-television.csv#12",
-      "wordA": "Godzilla",
-      "wordB": "King Kong",
-      "reason": "exact_duplicate",
-      "matched": "Godzilla / King Kong (masjv)"
-    },
-    {
-      "source": "originals:movies-and-television.csv#38",
-      "wordA": "The Office",
-      "wordB": "Parks and Recreation",
-      "reason": "exact_duplicate",
-      "matched": "The Office / Parks and Recreation (masjv)"
-    },
-    {
-      "source": "originals:movies-and-television.csv#46",
-      "wordA": "Inception",
-      "wordB": "The Matrix",
-      "reason": "exact_duplicate",
-      "matched": "The Matrix / Inception (masjv)"
-    },
-    {
-      "source": "originals:places.csv#6",
-      "wordA": "Island",
-      "wordB": "Peninsula",
-      "reason": "exact_duplicate",
-      "matched": "Island / Peninsula (masjv)"
-    },
-    {
-      "source": "originals:places.csv#7",
-      "wordA": "Library",
-      "wordB": "Bookstore",
-      "reason": "exact_duplicate",
-      "matched": "Library / Bookstore (masjv)"
-    },
-    {
-      "source": "originals:places.csv#8",
-      "wordA": "Bank",
-      "wordB": "Post office",
-      "reason": "exact_duplicate",
-      "matched": "Post Office / Bank (masjv)"
-    },
-    {
-      "source": "originals:places.csv#9",
-      "wordA": "Hospital",
-      "wordB": "Pharmacy",
-      "reason": "exact_duplicate",
-      "matched": "Hospital / Pharmacy (masjv)"
-    },
-    {
-      "source": "originals:places.csv#13",
-      "wordA": "Airport",
-      "wordB": "Train station",
-      "reason": "exact_duplicate",
-      "matched": "Airport / Train Station (masjv)"
-    },
-    {
-      "source": "originals:places.csv#18",
-      "wordA": "Bus stop",
-      "wordB": "Subway station",
-      "reason": "exact_duplicate",
-      "matched": "Bus Stop / Subway Station (masjv)"
-    },
-    {
-      "source": "originals:places.csv#19",
-      "wordA": "Zoo",
-      "wordB": "Aquarium",
-      "reason": "exact_duplicate",
-      "matched": "Zoo / Aquarium (masjv)"
-    },
-    {
-      "source": "originals:places.csv#25",
-      "wordA": "Attic",
-      "wordB": "Basement",
-      "reason": "exact_duplicate",
-      "matched": "Basement / Attic (masjv)"
-    },
-    {
-      "source": "originals:places.csv#29",
-      "wordA": "Pantry",
-      "wordB": "Closet",
-      "reason": "exact_duplicate",
-      "matched": "Closet / Pantry (masjv)"
-    },
-    {
-      "source": "originals:places.csv#31",
-      "wordA": "Playground",
-      "wordB": "Skate park",
-      "reason": "near_duplicate",
-      "matched": "Skatepark / Playground (masjv)"
-    },
-    {
-      "source": "originals:places.csv#32",
-      "wordA": "Farm",
-      "wordB": "Ranch",
-      "reason": "exact_duplicate",
-      "matched": "Farm / Ranch (masjv)"
-    },
-    {
-      "source": "originals:places.csv#49",
-      "wordA": "Flea market",
-      "wordB": "Thrift store",
-      "reason": "exact_duplicate",
-      "matched": "Flea Market / Thrift Store (masjv)"
-    },
-    {
-      "source": "originals:places.csv#57",
-      "wordA": "Marsh",
-      "wordB": "Swamp",
-      "reason": "exact_duplicate",
-      "matched": "Swamp / Marsh (masjv)"
-    },
-    {
-      "source": "originals:places.csv#60",
-      "wordA": "Glacier",
-      "wordB": "Iceberg",
-      "reason": "exact_duplicate",
-      "matched": "Glacier / Iceberg (masjv)"
-    },
-    {
-      "source": "originals:places.csv#79",
-      "wordA": "Warehouse",
-      "wordB": "Factory",
-      "reason": "exact_duplicate",
-      "matched": "Factory / Warehouse (masjv)"
-    },
-    {
-      "source": "originals:places.csv#83",
-      "wordA": "Courthouse",
-      "wordB": "City hall",
-      "reason": "exact_duplicate",
-      "matched": "City Hall / Courthouse (masjv)"
-    },
-    {
-      "source": "originals:places.csv#85",
-      "wordA": "Las Vegas",
-      "wordB": "Atlantic City",
-      "reason": "exact_duplicate",
-      "matched": "Las Vegas / Atlantic City (masjv)"
-    },
-    {
-      "source": "originals:places.csv#110",
-      "wordA": "Arena",
-      "wordB": "Stadium",
-      "reason": "exact_duplicate",
-      "matched": "Stadium / Arena (masjv)"
-    },
-    {
-      "source": "originals:places.csv#116",
-      "wordA": "Cabin",
-      "wordB": "Cottage",
-      "reason": "exact_duplicate",
-      "matched": "Cabin / Cottage (masjv)"
-    },
-    {
-      "source": "originals:pop-culture.csv#3",
-      "wordA": "Mario",
-      "wordB": "Sonic",
-      "reason": "exact_duplicate",
-      "matched": "Mario / Sonic (masjv)"
-    },
-    {
-      "source": "originals:pop-culture.csv#6",
-      "wordA": "Shrek",
-      "wordB": "The Grinch",
-      "reason": "exact_duplicate",
-      "matched": "Shrek / The Grinch (masjv)"
-    },
-    {
-      "source": "originals:pop-culture.csv#9",
-      "wordA": "Oscars",
-      "wordB": "Grammys",
-      "reason": "near_duplicate",
-      "matched": "Oscar / Grammy (masjv)"
-    },
-    {
-      "source": "originals:pop-culture.csv#63",
-      "wordA": "Marvel",
-      "wordB": "DC",
-      "reason": "exact_duplicate",
-      "matched": "Marvel / DC (masjv)"
-    },
-    {
-      "source": "originals:pop-culture.csv#65",
-      "wordA": "Disney",
-      "wordB": "Pixar",
-      "reason": "exact_duplicate",
-      "matched": "Disney / Pixar (masjv)"
-    },
-    {
-      "source": "originals:sports.csv#22",
-      "wordA": "Cheerleader",
-      "wordB": "Mascot",
-      "reason": "exact_duplicate",
-      "matched": "Cheerleader / Mascot (masjv)"
-    },
-    {
-      "source": "originals:technology.csv#35",
-      "wordA": "Emoji",
-      "wordB": "Sticker",
-      "reason": "exact_duplicate",
-      "matched": "Emoji / Sticker (masjv)"
     }
   ]
 }

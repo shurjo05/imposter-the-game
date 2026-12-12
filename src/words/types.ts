@@ -31,7 +31,8 @@ export interface WordPair {
   difficulty: Difficulty;
   /** Optional narrow concept tags, kebab-case. */
   conceptTags: string[];
-  libraryId: string;
+  /** Every library that contains this pair. A pair is stored once, however many libraries include it. */
+  libraryIds: string[];
   addedAt: string; // ISO timestamp
 }
 
@@ -87,7 +88,9 @@ export interface ImportReport {
   exactDuplicates: number;
   nearDuplicates: number;
   invalid: number;
-  /** accepted + exact + near + invalid === totalRecords (enforced by tests). */
+  /** Rows matching a pair already in the bank: kept by adding this library to that pair. */
+  linked: number;
+  /** accepted + linked + exact + near + invalid === totalRecords (enforced by tests). */
   skipped: SkippedRecord[];
   libraryId: string | null;
   bankSizeAfter: number;

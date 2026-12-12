@@ -22,7 +22,8 @@ export interface SelectionIndex {
   readonly conceptKeyIntern: Map<string, number>;
   readonly categories: string[];
   readonly difficulties: Difficulty[];
-  readonly libraryIds: string[];
+  /** Libraries containing each pair. */
+  readonly libraryIds: readonly (readonly string[])[];
 }
 
 function intern(table: Map<string, number>, keys: readonly string[]): Int32Array {
@@ -46,7 +47,7 @@ export function buildSelectionIndex(bank: WordBank): SelectionIndex {
     conceptKeyIntern: new Map<string, number>(),
     categories: new Array<string>(n),
     difficulties: new Array<Difficulty>(n),
-    libraryIds: new Array<string>(n),
+    libraryIds: new Array<readonly string[]>(n),
   };
   const catCache = new Map<string, string>();
   for (let i = 0; i < n; i++) {
@@ -59,7 +60,7 @@ export function buildSelectionIndex(bank: WordBank): SelectionIndex {
     if (c === undefined) catCache.set(p.category, (c = normalizeCategory(p.category)));
     idx.categories[i] = c;
     idx.difficulties[i] = p.difficulty;
-    idx.libraryIds[i] = p.libraryId;
+    idx.libraryIds[i] = p.libraryIds;
   }
   return idx;
 }
@@ -129,10 +130,9 @@ export function selectPair(params: SelectPairParams): SelectionResult {
   }
   const eligible: number[] = [];
   for (let i = 0; i < idx.size; i++) {
-    const libId = idx.libraryIds[i] as string;
-    if (!libs.has(libId)) continue;
+    // A pair in several libraries is one entry: eligible if any switched-on library that contains it allows its topic.
     const cat = idx.categories[i] as string;
-    if (excluded.get(libId)?.has(cat)) continue;
+    if (!(idx.libraryIds[i] ?? []).some((libId) => libs.has(libId) && !excluded.get(libId)?.has(cat))) continue;
     if (cat === ADULT_CATEGORY_KEY) {
       if (!filters.includeAdult || !(allCats || cats.has(cat))) continue;
     } else if (!allCats && !cats.has(cat)) continue;

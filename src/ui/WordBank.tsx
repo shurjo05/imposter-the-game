@@ -8,9 +8,16 @@ import { Confirm, countLabel, joinNames, NameForm, Provenance, Screen, Toggle, t
 type Report = Awaited<ReturnType<AppService['importFile']>>;
 function ImportReport({ report }: { report: Report }) {
   const [open, setOpen] = useState(false);
+  const { state } = useApp();
+  const library = state.wordbank.libraries.find(l => l.id === report.libraryId);
+  const size = report.accepted + report.linked;
   return <section aria-label="Import report"><h2>Import report</h2><p>{report.fileName}</p>
-    <dl>{Object.entries({ Processed: report.totalRecords, Accepted: report.accepted, 'Exact duplicates': report.exactDuplicates,
-      'Near duplicates': report.nearDuplicates, Invalid: report.invalid, 'New bank size': report.bankSizeAfter }).map(([label,n]) =>
+    <p className="notice" aria-live="polite">{library
+      ? 'Added the library \u201c' + library.name + '\u201d with ' + countLabel(size, 'pair') +
+        (report.linked ? ' (' + report.linked + ' already in other libraries, stored once).' : '.')
+      : 'No library was added: the file had no usable pairs.'}</p>
+    <dl>{Object.entries({ Processed: report.totalRecords, 'New pairs': report.accepted, 'Already in other libraries': report.linked,
+      'Repeated in this file': report.exactDuplicates + report.nearDuplicates, Invalid: report.invalid, 'Unique pairs in bank': report.bankSizeAfter }).map(([label,n]) =>
       <div key={label} className="row"><dt>{label}</dt><dd>{n}</dd></div>)}</dl>
     {!!report.skipped.length && <><button className="text-button" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Hide skipped entries' : 'Show skipped entries'}</button>
     {open && <ul>{report.skipped.map(e => <li key={e.index}>Row {e.index}: {e.detail}<small>{e.words.join(' / ')}</small></li>)}</ul>}</>}</section>;

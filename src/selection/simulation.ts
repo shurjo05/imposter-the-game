@@ -54,7 +54,7 @@ function eligibleIndices(bank: WordBank, filters: SelectionFilters): number[] {
   const cats = new Set(filters.categories.map(normalizeCategory));
   const out: number[] = [];
   bank.pairs.forEach((p, i) => {
-    if (!libs.has(p.libraryId)) return;
+    if (!p.libraryIds.some((l) => libs.has(l))) return;
     const c = normalizeCategory(p.category);
     if (c === ADULT_CATEGORY_KEY) {
       if (!filters.includeAdult || !(cats.size === 0 || cats.has(c))) return;
