@@ -134,6 +134,7 @@ summary small { display: inline; padding-left: 6px; font-weight: 400; }
   background: var(--color-paper); color: var(--color-night); padding: 16px 24px; text-align: center; container-type: inline-size; }
 .card-face small { color: #625469; }
 .card-face h2 { font-size: 32px; }
+.card-face h2 .role { flex-direction: column; align-items: center; gap: 10px; }
 .card-face.with-role { justify-content: safe center; overflow-y: auto; gap: 8px; }
 .card-face.with-role > * { flex-shrink: 0; }
 .card-role { width: 100%; border-top: 1px solid #2a1f3324; padding-top: 8px; }

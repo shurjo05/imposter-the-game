@@ -38,12 +38,12 @@ a command that was run; none are estimated.
 - [x] Phase 1 checkpoint commit
 
 ## Phase 2 checklist
-- [ ] Lovers, Revenger, Mr. Meme, Ghost, Duelists
-- [ ] Chained eliminations, pending actions, victory ordering
-- [ ] Duelist scoring exactly once in sessions
-- [ ] Classic unchanged with roles off
-- [ ] All tests, simulations, builds rerun
-- [ ] Final APK, docs, V1.0.0 checkpoint
+- [x] Lovers, Revenger, Mr. Meme, Ghost, Duelists
+- [x] Chained eliminations, pending actions, victory ordering
+- [x] Duelist scoring exactly once in sessions
+- [x] Classic unchanged with roles off
+- [x] All tests, simulations, builds rerun
+- [x] Final debug APK and docs. A signed release APK and the V1.0.0 release wait on the locally generated keystore.
 
 ## Progress log
 - Scaffold: configs, shared domain types (`src/**/types.ts`), seedable RNG, and the vendored MASJV source.
@@ -65,3 +65,22 @@ a command that was run; none are estimated.
   - CSV import with BOM, quotes, a reversed duplicate, an empty cell and identical words: report 7 processed, 2 accepted, 3 exact duplicates, 2 invalid.
   - Topic switch persists and appears in the summary.
 - Not verified: native Android behaviour (FLAG_SECURE / recent-apps preview, back button, native file picker and share sheet) needs a device.
+- Phase 2 engine (Codex Astra; reviewed and merged). Roles are independent of faction. The single resolution queue works like this:
+  - Automatic eliminations (Lovers) drain first, FIFO.
+  - Interactive items follow in enqueue order: Mr. White guess, then Revenger pick.
+  - The duel is settled once per vote sequence, then victory is checked.
+  - Ghosts are excluded from victory counts but keep their faction for scoring.
+  - Saved-game schema v2, with a v1 migration.
+- Phase 2 UI (Codex Astra; partial run cut off by a usage limit, reviewed as complete against the brief, then merged):
+  - Special roles setup (Off / All / Random) and role blocks on the reveal card.
+  - Mr. Meme notice, Ghosts group and elimination causes.
+  - Chain announcement sheets and the Revenger picker.
+  - Duel outcome and adjustments on results; duelist scoring in sessions; role rules in Settings.
+- Phase 2 gate (2026-12-11):
+  - `typecheck` and `lint` clean; 205/205 tests across 20 files; `simulate` PASS; `build` OK; `assembleDebug` BUILD SUCCESSFUL (5.5 MB).
+  - Browser end-to-end with 7 players, all roles on and Mr. White on:
+    - Ghost voted out round 1 (still listed under Ghosts).
+    - Revenger voted out round 2, picked Lover Arjun. A reload with the chain pending resumed on the announcement sheet.
+    - Arjun's partner Priya (Mr. White) followed, then made a wrong guess.
+    - Duelist Maya voted out round 3: Undercover wins, Leo +2 and Maya −2 for the duel.
+- Not verified on a device: same native items as Phase 1.

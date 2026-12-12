@@ -170,7 +170,7 @@ export function Results({ record, live }: { record: GameRecord; live?: boolean }
     <section><h2>Table results</h2>{record.players.map(p => <div key={p.profileId} className="row"><div><strong>{p.name}</strong>{p.role && <span className="count">{roleNames[p.role]}</span>}
       <small><Role faction={p.faction} />{showWords && p.word && ', ' + p.word}</small></div>
       <div className="numeric"><b className={p.totalPoints ? 'accent' : 'dim'}>{signedPoints(p.totalPoints)}</b>
-        {p.adjustments.length > 0 && <small>{p.basePoints} base {p.adjustments.map(a => signedPoints(a.points)).join(' ')} adjustment</small>}
+        {p.adjustments.length > 0 && <small>{p.basePoints} for the game, {p.adjustments.map(a => signedPoints(a.points)).join(' ')} for the duel</small>}
         {record.sessionId && <small>{totals.find(t => t.profileId === p.profileId)?.points ?? 0} in session</small>}</div></div>)}</section>
     <section><h2>Elimination order</h2>{record.eliminations.length ? <ol>{record.eliminations.map(e => <li key={e.order}>
       {playerName(record.players, e.profileId)} <small>Round {e.round}, {eliminationCause(e, record.players)}</small></li>)}</ol> : <p>No one was eliminated.</p>}</section></Screen>;
