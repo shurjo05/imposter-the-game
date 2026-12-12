@@ -4,6 +4,12 @@ All notable changes to this project. Versions follow [Semantic Versioning](https
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-11
+- Libraries may share pairs. Importing a file always creates a full library with its own toggle; pairs already in other libraries are stored once and shared.
+- Games pool the switched-on libraries and deal each pair once; play history stays per pair.
+- New imports start switched on, and the import report explains what was added.
+- Undercover Originals now lists all 2,041 of its pairs (47 shared with Community Classics).
+
 ## [1.0.2] - 2026-12-11
 - Change special roles from inside a session game (discussion and results); changes apply from the next game.
 - Hold to reveal shortened to 0.4 seconds.
