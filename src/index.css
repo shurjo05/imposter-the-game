@@ -146,7 +146,7 @@ summary small { display: inline; padding-left: 6px; font-weight: 400; }
 .reveal-progress { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; transform: rotate(-90deg); }
 .reveal-progress circle:first-child { opacity: .25; }
 .reveal-progress .fill { stroke-dasharray: 100; stroke-dashoffset: 100; }
-.holding .fill { stroke-dashoffset: 0; transition: stroke-dashoffset 600ms linear; }
+.holding .fill { stroke-dashoffset: 0; transition: stroke-dashoffset 400ms linear; }
 .countdown { display: none; }
 .pair-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
 .pair-cards > div { padding: 16px 12px; border-radius: 12px; background: var(--color-paper); color: var(--color-night); border: 1px solid #d9cddd; }

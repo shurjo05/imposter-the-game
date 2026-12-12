@@ -6,7 +6,21 @@ import { onBackground, setPrivacy } from '../app/platform';
 import { DEFAULT_SCORING, leaderboard, withScoringDefaults, type GameRecord } from '../sessions';
 import { useApp } from './context';
 import { Confirm, Primary, Role, Screen, Sheet } from './pieces';
+import { rolesSummary, SpecialRolesEditor } from './SpecialRolesEditor';
 import { eliminationCause, playerName, roleNames, signedPoints } from './specialRoles';
+
+/** How long a player holds the button before their card turns. */
+const HOLD_MS = 400;
+
+/** In a session, change the special roles for the next game without leaving the table. */
+function NextGameRoles({ playerCount }: { playerCount: number }) {
+  const { state } = useApp();
+  const [open, setOpen] = useState(false);
+  return <><button className="text-button" onClick={() => setOpen(true)}>Special roles for next game: {rolesSummary(state.settings.game.specialRoles)}</button>
+    {open && <Sheet title="Special roles for the next game" close={() => setOpen(false)}>
+      <SpecialRolesEditor playerCount={playerCount} note="This game keeps its roles. Changes apply from the next game." />
+      <Primary onClick={() => setOpen(false)}>Done</Primary></Sheet>}</>;
+}
 
 function Abandon() {
   const { service } = useApp();
@@ -44,7 +58,7 @@ function PrivateCard({ name, progress, word, role, host, reveal, advance }: {
     if (busy || visible || timer.current !== undefined || document.hidden) return;
     const generation = epoch.current;
     setHolding(true);
-    setCount(6);
+    setCount(4);
     countdown.current = setInterval(() => setCount(c => Math.max(0,c - 1)),100);
     timer.current = setTimeout(() => {
       cancel();
@@ -54,7 +68,7 @@ function PrivateCard({ name, progress, word, role, host, reveal, advance }: {
         await reveal();
         if (generation === epoch.current && !document.hidden) { setSnap(false); setVisible(true); }
       });
-    },600);
+    },HOLD_MS);
   }
   function hideNext() {
     setVisible(false);
@@ -96,7 +110,7 @@ function Discussion({ game }: { game: GameState }) {
       {p.faction && <Role faction={p.faction} />}</div>;
   }
   return <Screen title={'Round ' + view.round} context="Give a clue about your word. Listen for the odd one out, then vote together." back={false}
-    actions={<><Primary onClick={() => select(true)}>Record elimination</Primary><Abandon /></>}>
+    actions={<><Primary onClick={() => select(true)}>Record elimination</Primary>{game.sessionId && <NextGameRoles playerCount={game.players.length} />}<Abandon /></>}>
     {view.memePerformerId && <p className="notice"><strong>{playerName(view.players, view.memePerformerId)} mimes their clue this round</strong><small>No talking during the mime.</small></p>}
     <section><h2>At the table <span className="count">{alive.length} playing</span></h2>{alive.map(p => <div className="row" key={p.profileId}>
       <span>{p.name}</span>{p.profileId === view.startingPlayerId && <span className="accent">Starts the round</span>}</div>)}</section>
@@ -160,7 +174,7 @@ export function Results({ record, live }: { record: GameRecord; live?: boolean }
     actions={<>{live && <Primary onClick={() => run(async () => {
       const result = await service.rematch();
       if (result.ok) go({ page: 'game' }); else go({ page: 'setup', failure: result.reason, sessionId: record.sessionId });
-    })}>Play again</Primary>}<button className="text-button" onClick={home}>Home</button></>}>
+    })}>Play again</Primary>}{live && record.sessionId && <NextGameRoles playerCount={record.players.length} />}<button className="text-button" onClick={home}>Home</button></>}>
     {showWords && <div className="pair-cards">{(['civilian','undercover'] as const).map(f =>
       <div key={f}><Role faction={f}>{f === 'civilian' ? 'Civilian word' : 'Undercover word'}</Role><strong>{f === 'civilian' ? record.pair.civilianWord : record.pair.undercoverWord}</strong></div>)}</div>}
     {duel && <section><h2>Duel outcome</h2>{'winnerId' in duel ?
