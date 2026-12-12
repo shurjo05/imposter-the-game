@@ -9,6 +9,10 @@ const rules = {
   mrmeme: { slots: 0, minimum: 3, requirement: 'Mr. Meme needs' },
 } as const;
 
+export function roleMinimum(role: RoleType): number {
+  return rules[role].minimum;
+}
+
 function seats(roles: RoleType[]) {
   return roles.reduce((total, role) => total + rules[role].slots, 0);
 }

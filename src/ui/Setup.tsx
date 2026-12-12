@@ -1,15 +1,12 @@
 import { useState } from 'react';
-import { planRoles, validateRoles, validateSetup, type SpecialRoleConfig } from '../core/game';
-import { seededRng } from '../core/rng';
+import { validateRoles, validateSetup } from '../core/game';
 import { ADULT_CATEGORY_KEY } from '../selection';
 import { DIFFICULTIES } from '../words/types';
 import { useApp, type Failure } from './context';
 import { LibraryTopics } from './LibraryTopics';
-import { GameOptions, joinNames, NameForm, Primary, Provenance, Screen, Stepper, Toggle, toggleItem } from './pieces';
-import { roleRules } from './specialRoles';
+import { GameOptions, joinNames, NameForm, Primary, Provenance, Screen, Toggle, toggleItem } from './pieces';
+import { currentRoles, rolesSummary, SpecialRolesEditor } from './SpecialRolesEditor';
 
-const defaultRoles: SpecialRoleConfig = { mode: 'off', enabled: roleRules.map(r => r.type), randomCount: 1 };
-const modeNames = { off: 'Off', all: 'All enabled', random: 'Random' } as const;
 
 const messages: Record<Failure,string> = {
   no_libraries: 'Turn on a word library to deal a pair.',
@@ -17,20 +14,15 @@ const messages: Record<Failure,string> = {
   exhausted: 'Every matching pair has been played. Widen your filters, import pairs or reset word history.',
 };
 export function Setup({ failure, sessionId }: { failure?: Failure; sessionId?: string | null }) {
-  const { state, service, go, run, busy } = useApp();
+  const { state, service, go, run } = useApp();
   const { competitive, settings } = state;
   const active = competitive.sessions.find(s => s.id === competitive.activeSessionId);
   const profiles = competitive.profiles.filter(p => !p.archived);
   const [ids, setIds] = useState(competitive.lastRoster.filter(id => profiles.some(p => p.id === id)));
   const [options, setGame] = useState(settings.game);
   const game = { ...options, specialRoles: settings.game.specialRoles };
-  const roles = game.specialRoles ?? defaultRoles;
+  const roles = currentRoles(game.specialRoles);
   const roleErrors = validateRoles(ids.length, roles);
-  // The preview uses a separate RNG so opening setup never changes the deal.
-  const roleNotes = [...new Set([...roleErrors, ...planRoles(ids.length, roles, seededRng(0)).notes])];
-  function changeRoles(patch: Partial<SpecialRoleConfig>) {
-    run(() => service.updateSettings({ game: { ...settings.game, specialRoles: { ...roles, ...patch } } }));
-  }
   const [draft, setFilters] = useState(settings.filters);
   const filters = { ...draft, excludedTopics: settings.filters.excludedTopics };
   const [session, setSession] = useState(sessionId === undefined ? active?.id ?? null : sessionId);
@@ -55,20 +47,8 @@ export function Setup({ failure, sessionId }: { failure?: Failure; sessionId?: s
       <option value={active.id}>Session: {active.name}</option><option value="">Standalone (not scored)</option></select></label></section>}
     <section><h2>Game settings</h2><GameOptions value={game} change={setGame} />
     {errors.length > 0 && <p className="notice" aria-live="polite">{errors.join(' ')}</p>}</section>
-    <details><summary>Special roles <small>{modeNames[roles.mode]}</small></summary>
-      <fieldset disabled={busy}><legend className="sr-only">Special role mode</legend>
-        <div className="chips">{(['off', 'all', 'random'] as const).map(mode =>
-          <button key={mode} aria-pressed={roles.mode === mode} onClick={() => changeRoles({ mode })}>{modeNames[mode]}</button>)}</div>
-        {roles.mode === 'random' && <Stepper label="Number of roles" name="role count" value={roles.randomCount}
-          max={roleRules.length} change={randomCount => changeRoles({ randomCount })} />}
-        <fieldset disabled={roles.mode === 'off'}><legend className="sr-only">Enabled roles</legend>
-          {roleRules.map(role => <Toggle key={role.type} label={role.name} hint={role.rule}
-            value={roles.mode !== 'off' && roles.enabled.includes(role.type)}
-            onChange={() => changeRoles({ enabled: toggleItem(roles.enabled, role.type) })} />)}
-        </fieldset>
-      </fieldset>
-    </details>
-    {roleNotes.length > 0 && <div className="notice" aria-live="polite">{roleNotes.map(note => <p key={note}>{note}</p>)}</div>}
+    <details><summary>Special roles <small>{rolesSummary(game.specialRoles)}</small></summary>
+      <SpecialRolesEditor playerCount={ids.length} /></details>
     <section><h2>Word libraries</h2>{state.wordbank.libraries.map(l => {
       const counts = stats.libraries.find(c => c.libraryId === l.id)!;
       return <div key={l.id}><Toggle label={<>{l.name}<Provenance value={l.provenance} /></>} hint={counts.unplayed + ' unplayed of ' + counts.total}

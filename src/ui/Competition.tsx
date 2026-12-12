@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { inProgress } from '../app/appService';
 import { DEFAULT_SCORING, defaultSessionName, leaderboard, playerStats, sessionSummary, withScoringDefaults, type ScoringConfig } from '../sessions';
 import { useApp } from './context';
+import { rolesSummary, SpecialRolesEditor } from './SpecialRolesEditor';
 import { outcome } from './Game';
 import { Confirm, countLabel, date, Icon, joinNames, NameForm, percent, Primary, Role, Screen } from './pieces';
 import { roleNames, signedPoints } from './specialRoles';
@@ -78,6 +79,9 @@ export function SessionDetail({ id }: { id: string }) {
         <td className="accent">{p.points}</td><td>{p.games}</td><td>{p.wins}</td><td>{percent(p.winRate)}</td></tr>)}</tbody></table>}</section>
     <section><h2>Game history</h2>{records.length ? records.map((r,i) => <button className="row link" key={r.gameId} onClick={() => go({ page: 'result', id: r.gameId })}>
       <span>Game {records.length - i}<small>{r.winner && r.winner !== 'draw' ? <Role faction={r.winner}>{outcome(r)}</Role> : outcome(r)}</small></span><Icon name="next" /></button>) : <p>No games recorded yet.</p>}</section>
+    {!archived && <details><summary>Special roles <small>{rolesSummary(state.settings.game.specialRoles)}</small></summary>
+      <SpecialRolesEditor playerCount={current?.sessionId === id ? current.players.length : data.lastRoster.length}
+        note={playing && current?.sessionId === id ? 'Changes apply from the next game. The game in progress keeps its roles.' : 'Changes apply from the next game.'} /></details>}
     <details><summary>Session scoring {session.scoringLocked && <small>Locked</small>}</summary>
       {!archived && !session.scoringLocked ? <><Scoring value={scoring} change={change} /><button className="outline" disabled={!Object.values(scoring).every(Number.isInteger)}
         onClick={() => run(async () => { await service.updateSessionScoring(id,scoring); notify('Session scoring saved.'); })}>Save scoring</button></> :

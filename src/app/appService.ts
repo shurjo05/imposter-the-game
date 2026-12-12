@@ -228,7 +228,8 @@ export class AppService {
         if (!game) throw new Error('Choose a roster in game setup.');
         if (inProgress(game)) return { ok: true, game };
         return this.start({ profileIds: game.players.map(p => p.profileId), sessionId: game.sessionId,
-          settings: game.settings, filters: game.filters ?? this.state.settings.filters }, game);
+          // Special roles follow the latest choice (setup or the session screen); the rest repeats the last game.
+          settings: { ...game.settings, specialRoles: this.state.settings.game.specialRoles }, filters: game.filters ?? this.state.settings.filters }, game);
       }).finally(() => { this.rematching = undefined; });
     }
     return this.rematching;

@@ -47,9 +47,9 @@ export function Primary({ children, onClick, disabled }: { children: ReactNode; 
   const { busy } = useApp();
   return <button className="primary" disabled={busy || disabled} onClick={onClick}>{children}</button>;
 }
-export function Toggle({ label, value, onChange, hint }: { label: ReactNode; value: boolean; onChange: (v: boolean) => void; hint?: ReactNode }) {
-  return <label className="toggle row"><span>{label}{hint && <small>{hint}</small>}</span>
-    <input type="checkbox" role="switch" checked={value} onChange={e => onChange(e.target.checked)} /></label>;
+export function Toggle({ label, value, onChange, hint, disabled }: { label: ReactNode; value: boolean; onChange: (v: boolean) => void; hint?: ReactNode; disabled?: boolean }) {
+  return <label className={'toggle row' + (disabled ? ' unavailable' : '')}><span>{label}{hint && <small>{hint}</small>}</span>
+    <input type="checkbox" role="switch" checked={value} disabled={disabled} onChange={e => onChange(e.target.checked)} /></label>;
 }
 export function Sheet({ title, close, children }: { title: ReactNode; close?: () => void; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);

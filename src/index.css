@@ -179,3 +179,6 @@ dialog[open] { animation: sheet-up 200ms ease-out; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal-progress { display: none; } .countdown { display: inline; }
 }
+.toggle.unavailable > span { opacity: .55; }
+.toggle input:disabled { opacity: .4; cursor: not-allowed; }
+p.hint { color: var(--color-chalk-dim); font-size: 14px; margin: 4px 0 8px; }
